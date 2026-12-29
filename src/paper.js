@@ -75,33 +75,6 @@ function scroll(s) {
     </g>`;
 }
 
-function concertina(s) {
-  return `
-  <g filter="url(#shadow-paper)">
-    <g transform="matrix(1 -.16 0 1 43 70)">
-      <path d="M0 0 H181 V237 H0Z" fill="url(#fold-left)"/>
-      ${logo(18,19,119)}
-      ${line(19,87,64,87,orange,3)}
-      ${copy(s,18,151,141,108,20)}
-      ${label('THE NETHERLANDS',18,219,10,'#88552c','start',1.15)}
-    </g>
-    <g transform="matrix(1 .205 0 1 224 41.04)">
-      <path d="M0 0 H174 V237 H0Z" fill="url(#fold-orange)"/>
-      ${use('light-mark',57,27,60,74)}
-      ${label('SORTED &',87,143,20,'#fff','middle',.5,800)}
-      ${label('PACKED',87,167,20,'#fff','middle',.5,800)}
-      ${label('IN KAPELLE',87,206,12,'#fff','middle',1.7,700)}
-    </g>
-    <g transform="matrix(1 -.16 0 1 398 76.71)">
-      <path d="M0 0 H194 V237 H0Z" fill="url(#fold-right)"/>
-      ${label('LET’S TALK',97,39,14,ink,'middle',1.6)}
-      ${qr(36,51,122)}
-      ${label('Rinus Wisse',97,194,16,ink,'middle')}
-      ${label('rinus@wiscomex.com',97,213,13,ink,'middle',0,500)}
-    </g>
-  </g>`;
-}
-
 function golden(s) {
   return `
    <g transform="translate(68 68) rotate(-8 205 96)" filter="url(#shadow-paper)">
@@ -126,48 +99,23 @@ function golden(s) {
    </g>`;
 }
 
-function bifold(s) {
-  return `
-    <g filter="url(#shadow-paper)">
-      <path d="M116 57 L329 35 L490 243 L311 284 L145 291Z" fill="#aa9678"/>
-      <g transform="matrix(1 -.14 0 1 124 64)">
-        <path d="M0 0H198V247H0Z" fill="url(#fold-ink)"/>
-        ${logo(21,24,138,true)}
-        ${line(22,99,66,99,'#fc9139',3.3)}
-        ${copy(s,21,166,149,117,21,cream)}
-      </g>
-      <g transform="matrix(1 .14 0 1 322 36.28)">
-        <path d="M0 0H198V247H0Z" fill="url(#fold-right)"/>
-        <path d="M0 235H198V247H0Z" fill="${orange}"/>
-        ${label('Rinus Wisse',99,39,21,ink,'middle')}
-        ${label('rinus@wiscomex.com',99,60,14,ink,'middle',0,500)}
-        ${qr(35,72,128)}
-        ${label('GET IN TOUCH',99,217,12,'#78401d','middle',1.6)}
-      </g>
-    </g>`;
-}
-
-function round(s) {
-  return `
-    <g filter="url(#shadow-paper)">
-      <circle cx="441" cy="170" r="127" fill="#d6b98c"/>
-      <circle cx="441" cy="167" r="127" fill="url(#fold-ink)"/>
-      <circle cx="441" cy="167" r="118" fill="none" stroke="#d89152" stroke-width="1.6"/>
-      ${label('CONTACT',441,83,14,'#ffb476','middle',2.4)}
-      ${qr(374,99,134)}
-      ${label('Rinus Wisse',441,258,16,'#fff','middle',.35)}
+// Mock-up of the wrapped mini roll, and the flat wrapper next to it.
+export function wrapperArt() {
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Pepermuntrolletje met een wikkel in de stijl van Wisse Onions" class="paper-art" viewBox="0 0 640 350" width="640" height="350">
+    <g filter="url(#shadow-paper)" transform="rotate(-7 320 175)">
+      <path d="M84 121 L62 112 Q50 175 62 238 L84 229Z M556 121 L578 112 Q590 175 578 238 L556 229Z" fill="url(#roll-end)"/>
+      <rect x="80" y="112" width="480" height="126" rx="9" fill="url(#roll-body)"/>
+      <rect x="80" y="112" width="58" height="126" rx="9" fill="url(#roll-band)"/>
+      <rect x="502" y="112" width="58" height="126" rx="9" fill="url(#roll-band)"/>
+      ${use('light-mark',93,155,32,39)}
+      ${use('light-mark',515,155,32,39)}
+      ${logo(205,127,196)}
+      ${label('SORTED & PACKED IN ZEELAND',320,225,11,'#7b4b22','middle',2)}
     </g>
-    <g filter="url(#shadow-paper)" transform="rotate(-6 198 174)">
-      <circle cx="198" cy="177" r="127" fill="#c1a982"/>
-      <circle cx="198" cy="174" r="127" fill="url(#sheet)"/>
-      <circle cx="198" cy="174" r="117" stroke="#ec842f" stroke-width="2" fill="none"/>
-      ${logo(134,81,128)}
-      ${copy(s,198,190,180,99,21,ink,true)}
-      ${line(174,254,222,254,orange,3)}
-    </g>`;
+  </svg>`;
 }
 
-const arts={rolletje:scroll,harmonica:concertina,golden,gevouwen:bifold,medaillon:round};
+const arts={rolletje:scroll,golden};
 export function paperArt(paper, quote) {
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="${xml(paper.alt+' '+quote)}" class="paper-art" viewBox="0 0 640 350" width="640" height="350">${arts[paper.id](quote)}</svg>`;
 }

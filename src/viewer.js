@@ -35,7 +35,7 @@ async function loadTexture(color) {
 export function viewer(canvas,fail) {
   const ctx=canvas.getContext('2d',{alpha:true});
   if(!ctx)throw new Error('Canvas unavailable');
-  const modelState={tilt:12.5,yaw:244,zoom:1,progress:0,color:'geel',model:1};
+  const modelState={tilt:12.5,yaw:244,zoom:1,progress:0,color:'geel'};
   const points=new Map();
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   let model,texture,frame,image,requested=0,generation=0,spin,travel;
@@ -130,7 +130,7 @@ export function viewer(canvas,fail) {
     const fresh=model!==next || canvas.hidden;
     model=next;texture=map;
     const end=s.open?1:0;
-    Object.assign(modelState,{model:s.model,color:s.color});
+    modelState.color=s.color;
     if(fresh || reduce.matches) {
       home();
       travel=null;
@@ -138,7 +138,7 @@ export function viewer(canvas,fail) {
     } else if((travel?.b??modelState.progress)!==end) {
       // Walk exactly the tested path, in either direction. Never lift through a wall.
       spin=null;
-      const duration=clamp(model.route.length*75,1900,4000);
+      const duration=clamp(model.route.length*75,1900,7000);
       travel={a:modelState.progress,b:end,time:Math.max(100,Math.abs(modelState.progress-end)*duration),start:performance.now()};
       modelState.zoom=1;
     }

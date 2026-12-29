@@ -42,10 +42,9 @@ export const defs=`<defs>
   ${gradient('rolled',[[0,'baa88c'],[9,'e4d8c6'],[40,'fffffd'],[71,'f5efe6'],[97,'cabaa0'],[100,'ad9571']])}
   ${gradient('tunnel',[[0,'aa916d'],[31,'6f5334'],[67,'9f8054'],[100,'e7d4be']])}
   ${gradient('sleeve',[[0,'aa400f'],[16,'dd6015'],[46,'ff9537'],[77,'f27a1b'],[100,'b54208']])}
-  ${gradient('fold-left',[[0,'fffffc'],[55,'fdfaf4'],[92,'eee5d9'],[100,'d0c3b0']])}
-  ${gradient('fold-orange',[[0,'c7510b'],[8,'e76b10'],[76,'f58220'],[100,'ffa757']])}
-  ${gradient('fold-right',[[0,'cebfaa'],[8,'ece3d5'],[29,'fcf9f1'],[90,'fffefb'],[100,'f8f2e7']])}
-  ${gradient('fold-ink',[[0,'3a3532'],[58,'211e1d'],[97,'181514'],[100,'322e29']],true)}
+  <linearGradient id="roll-body" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d9cfbf"/><stop offset=".22" stop-color="#fffefb"/><stop offset=".6" stop-color="#fbf6ec"/><stop offset="1" stop-color="#bfae94"/></linearGradient>
+  <linearGradient id="roll-band" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c04f10"/><stop offset=".24" stop-color="#ff9a40"/><stop offset=".6" stop-color="#f07a1c"/><stop offset="1" stop-color="#a8410a"/></linearGradient>
+  <linearGradient id="roll-end" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#bdb5a8"/><stop offset=".3" stop-color="#fbfaf7"/><stop offset="1" stop-color="#9e958a"/></linearGradient>
   ${gradient('foil',[[0,'b87922'],[12,'e3b457'],[28,'fff3be'],[42,'edc673'],[65,'ebc36a'],[76,'ffe8a0'],[90,'d6a245'],[100,'b0842e']],true)}
 </defs>`;
 export const symbols=`<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;overflow:hidden">${defs}</svg>`;

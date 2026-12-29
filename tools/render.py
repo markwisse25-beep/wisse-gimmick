@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
 OUT = Path(os.environ.get("OUT", str(ASSETS)))
 S = int(os.environ.get("SIZE", 720))
-model = os.environ.get("MODEL", "optie2_standaard")
+model = "golden_onion"
 params = json.loads((ROOT / "models_summary.json").read_text())[model]
 width = params["outer_diam_mm"]
 
@@ -115,7 +115,6 @@ def print_mat(col):
     colors = {
         "geel": (0.56, 0.211, 0.024),
         "rood": (0.25, 0.023, 0.052),
-        "wit": (0.795, 0.733, 0.59),
     }
     m, p = mat("PLA " + col, colors[col], 0.49)
     nt = m.node_tree
@@ -199,10 +198,9 @@ def render(angle, color, style, opened, name):
 
 def product_set():
     for style in ("skin", "print"):
-        for color in ("geel", "rood", "wit"):
-            if model == "optie2_standaard":
-                render(244, color, style, False, f"{color}-{style}")
-            render(244, color, style, True, f"{color}-{style}-{model[5]}")
+        for color in ("geel", "rood"):
+            render(244, color, style, False, f"{color}-{style}")
+            render(244, color, style, True, f"{color}-{style}-open")
 
 
 if os.environ.get("VIEWS"):

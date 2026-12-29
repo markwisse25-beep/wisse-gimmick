@@ -136,11 +136,12 @@ def verify_maze(grid_top_down):
 
 
 # Width, chamber radius, depth of a track, wall under track, maze rows/columns, seed
-SIZES = {
-    "optie1_compact": (58, 10.7, 2.0, 1.8, 3, 6, 42),
-    "optie2_standaard": (68, 12.7, 2.1, 2.0, 4, 7, 108),
-    "optie3_deluxe": (78, 14.8, 2.2, 2.2, 5, 8, 2027),
-}
+SIZES = {"golden_onion": (59.3, 13.0, 2.0, 1.8, 4, 13, 1682)}
+SEAM_HEIGHT = 16.3
+ROLL_FLOOR = 1.8
+CEILING = 52.9
+SEAT_R = 8.0
+PIN_ARC = 9.5  # ~2.54 mm across at the tip, in a 13.85 degree track
 RADIAL_PLAY = 0.40
 PIN_HEIGHT = 1.96
 PIN_CENTER = 2.55
@@ -422,8 +423,8 @@ def mechanism(grid, stats, chamber, depth, wall):
             (bore + 0.55, 0),
             (bore, 0.55),
             (bore, h + 1.0),
-            (4.0, h + 10.0),
-            (0, h + 10.0),
+            (SEAT_R, CEILING - SEAM_HEIGHT),
+            (0, CEILING - SEAM_HEIGHT),
         ]
     )
     # Chamfer all four edges of the guide. The body of the pin is 1.96 mm high,
@@ -440,8 +441,8 @@ def mechanism(grid, stats, chamber, depth, wall):
             (tip, hi - 0.27),
         ],
         240,
-        14.0,
-    ).rotate((0, 0, -7.0))
+        PIN_ARC,
+    ).rotate((0, 0, -PIN_ARC / 2))
     return sleeve, socket, pin, radius, h
 
 
@@ -513,11 +514,11 @@ def solution_path(route, grid):
     return result
 
 
-def seam_bevel(solid, z, sign):
+def seam_bevel(solid, z):
     # Break the lower perimeter edge without rounding the inner socket.
     def inset(p):
         r = np.linalg.norm(p[:, :2], axis=1)
-        w = 0.205 * np.maximum(1.0 - (p[:, 2] - z) * sign / 0.73, 0.0) ** 2
+        w = 0.205 * np.maximum(1.0 - np.abs(p[:, 2] - z) / 0.85, 0.0) ** 2
         p[:, :2] *= (1.0 - w / np.maximum(r, 1e-5))[:, None]
         return p
 
@@ -526,17 +527,26 @@ def seam_bevel(solid, z, sign):
 
 def build(which, bulb):
     width, cavity, depth, wall, m, n, seed = SIZES[which]
-    seam = round(width * 0.335, 1)
+    seam = SEAM_HEIGHT
     grid, route, stats = verify_maze(generate_cylindrical_maze(m, n, seed))
     sleeve, socket, pin, radius, height = mechanism(grid, stats, cavity, depth, wall)
-    shell = bulb.scale(width)
+    def shoulder(p):
+        # Higher shoulders make room for a wrapped mini roll inside the cap.
+        # Compress only the dry stalk. Keep a monotonic height profile.
+        p[:, 2] = np.interp(
+            p[:, 2],
+            [0, 15, 30, 42, 47, 49.4, 51, 53, width],
+            [0, 15, 30.8, 43.9, 50.3, 53.3, 54.75, 56.0, 59.65],
+        )
+        return p
+
+    shell = bulb.scale(width).warp_batch(shoulder)
     # The outer skin sweeps down to a tiny shadow line. Both pieces bear against
     # a flat annulus just inside that lip, so the pin is centred when seated.
     top = shell.trim_by_plane((0, 0, 1), seam + SEAM_TRIM).translate(
         (0, 0, -seam - SEAM_TRIM)
     )
-    bottom = shell.trim_by_plane((0, 0, -1), -seam)
-    bottom = seam_bevel(bottom, seam, -1)
+    bottom = seam_bevel(shell, seam).trim_by_plane((0, 0, -1), -seam)
     spigot = lathe(
         [(0, -0.8), (radius, -0.8), (radius, 1.0), (0, 1.0)], len(grid[0]) * 12
     )
@@ -544,7 +554,9 @@ def build(which, bulb):
     floor = 2.4
     cutter = lathe(
         [
-            (0, floor),
+            (0, ROLL_FLOOR),
+            (SEAT_R, ROLL_FLOOR),
+            (SEAT_R + 0.6, floor),
             (cavity - 0.55, floor),
             (cavity, floor + 0.55),
             (cavity, seam + height - 0.6),
@@ -565,7 +577,7 @@ def build(which, bulb):
         "cap",
         cap.num_tri(),
         "top margin",
-        round(width - seam - SEAM_TRIM - height - 10, 2),
+        round(59.65 - SEAM_TRIM - CEILING, 2),
     )
     assert (base ^ cap.translate((0, 0, seam))).volume() < 1e-5
     assert (sleeve ^ pin).volume() < 1e-5
@@ -577,6 +589,8 @@ def build(which, bulb):
     (ASSETS / (which + ".bin")).write_bytes(view)
     dims = np.array([base.bounding_box(), cap.translate((0, 0, seam)).bounding_box()])
     xyz = np.round(dims[:, 3:].max(0) - dims[:, :3].min(0), 1).tolist()
+    assert max(xyz) <= 60
+    assert stats["shortest_steps"] >= 75 and stats["turns"] >= 24
     return dict(
         outer_diam_mm=xyz[0],
         size_mm=xyz,
@@ -585,9 +599,14 @@ def build(which, bulb):
         H_core=round(height, 2),
         cavity_diam_mm=cavity * 2,
         cavity_height_mm=round(seam + height - floor, 2),
+        axial_space_mm=round(CEILING - ROLL_FLOOR, 2),
+        seat_diam_mm=SEAT_R * 2,
         radial_gap_mm=RADIAL_PLAY,
         channel_height_mm=TRACK_HEIGHT,
         pin_height_mm=PIN_HEIGHT,
+        pin_angle_deg=PIN_ARC,
+        wall_mm=wall,
+        groove_depth_mm=depth,
         volume_cm3=round((base.volume() + cap.volume()) / 1000.0, 2),
         maze=stats,
         route=solution_path(route, grid),

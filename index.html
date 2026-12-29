@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#faf9f6">
   <title>De puzzelui · Wisse Onions</title>
-  <meta name="description" content="Bekijk de puzzelui voor Fruit Logistica en kies het formaat, het kaartje en de tekst.">
+  <meta name="description" content="De puzzelui en de Golden Onion-actie voor Fruit Logistica 2027.">
   <style>:root {
   --bg:#faf9f6; --ink:#24221e; --quiet:#68645e; --line:#dedbd4; --white:#fff;
   --orange:#f58223; --action:#a94308; --soft:#fff6e9; --round:18px;
@@ -86,7 +86,6 @@ section+section {margin-top:42px;padding-top:34px;border-top:1px solid var(--lin
 .swatch {height:19px;width:19px;border-radius:50%;box-shadow:inset 0 0 0 1px #0001}
 [data-color="geel"] .swatch {background:#ce8531}
 [data-color="rood"] .swatch {background:#8c2841}
-[data-color="wit"] .swatch {background:#f4ecd8}
 .options {display:grid;gap:10px}
 .pick,.paper {border:1px solid var(--line);border-radius:16px;background:white;position:relative;transition:border-color .15s,background .15s}
 .pick {display:flex;align-items:center;text-align:left;width:100%;gap:12px;padding:16px}
@@ -258,6 +257,64 @@ dialog .section-top {padding:0 0 14px 5px}
   #models-grid .info {min-width:0}
   .size-note {font-size:12px}
 }
+
+/* Golden Onion */
+.lead {display:block}
+.intro {font-size:18px;color:var(--quiet);margin-top:12px;max-width:620px}
+h3 {font-size:16px;letter-spacing:-.02em}
+.mix {display:flex;gap:3px;border-radius:12px;overflow:hidden;font-size:14px;font-weight:650;color:white}
+.mix span {padding:10px 14px}
+.mix .geel {background:#a35a10}
+.mix .rood {background:#8c2841}
+.specs {margin:0;border-top:1px solid var(--line)}
+.specs div {display:grid;grid-template-columns:130px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.specs dt {color:var(--quiet)}
+.specs dd {margin:0}
+.stls {font-size:14px}
+.steps,.plan {list-style:none;margin:20px 0 0;padding:0}
+.steps {display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+.steps li {counter-increment:s;background:white;border:1px solid var(--line);border-radius:16px;padding:16px}
+.steps li:before {content:counter(s);display:block;color:var(--action);font-weight:700;font-size:14px;margin-bottom:6px}
+.steps li:last-child {background:linear-gradient(140deg,#f7dc93,#eec465);border-color:#d9a83f}
+.steps li:last-child:before,.steps li:last-child span {color:#4a3110}
+.steps b,.steps span {display:block}
+.steps span {font-size:14px;color:#555048;margin-top:4px}
+.sets,.leads {display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.set {display:flex;flex-direction:column;gap:5px;background:white;border:1px solid var(--line);border-radius:16px;padding:16px}
+.set>b {font-size:18px;letter-spacing:-.02em}
+.set[aria-pressed=true] {border-color:var(--orange);box-shadow:inset 0 0 0 1.2px var(--orange);background:#fff9f1}
+.tag {font-size:12.5px;font-weight:650;color:var(--action)}
+.items {display:block;margin-top:8px;font-size:14px}
+.items>span {display:grid;grid-template-columns:24px 1fr auto;gap:6px;padding:7px 0;border-top:1px solid var(--line)}
+.items i,.items em {font-style:normal;font-variant-numeric:tabular-nums}
+.items i {font-weight:650}
+.items em {color:var(--quiet)}
+.sum {display:flex;justify-content:space-between;margin-top:auto;padding-top:9px;border-top:1px solid var(--ink)}
+.paper-grid {margin-top:20px}
+.paper,.paper:nth-child(4) {grid-column:span 2}
+.paper-choice {position:relative;cursor:zoom-in}
+.name-row:before {display:none}
+#quotes-grid {margin-top:0}
+.leads {margin-top:20px}
+.leads>div {border-top:2px solid var(--ink);padding-top:12px}
+.leads p {font-size:15px;color:#555048;margin-top:5px}
+.totals small {display:block;color:#bdb7ac;font-size:12.5px}
+.totals>div {align-items:baseline}
+.plan li {display:grid;grid-template-columns:90px 1fr;gap:14px;padding:11px 0;border-top:1px solid var(--line)}
+@media (hover:hover) {.set:hover {border-color:#f59849}}
+@media (max-width:890px) {
+  .steps {grid-template-columns:1fr 1fr}
+  .sets,.leads {grid-template-columns:1fr}
+  .paper-grid {grid-template-columns:1fr}
+  .paper,.paper:nth-child(4) {grid-column:auto}
+}
+@media (max-width:610px) {
+  .intro {font-size:16px}
+  .steps {gap:9px}
+  .steps li {padding:13px}
+  .specs div {grid-template-columns:104px 1fr}
+  .plan li {grid-template-columns:72px 1fr}
+}
 </style>
 </head>
 <body>
@@ -278,10 +335,9 @@ dialog .section-top {padding:0 0 14px 5px}
   <linearGradient id="rolled" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#baa88c" stop-opacity="1"/><stop offset="9%" stop-color="#e4d8c6" stop-opacity="1"/><stop offset="40%" stop-color="#fffffd" stop-opacity="1"/><stop offset="71%" stop-color="#f5efe6" stop-opacity="1"/><stop offset="97%" stop-color="#cabaa0" stop-opacity="1"/><stop offset="100%" stop-color="#ad9571" stop-opacity="1"/></linearGradient>
   <linearGradient id="tunnel" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#aa916d" stop-opacity="1"/><stop offset="31%" stop-color="#6f5334" stop-opacity="1"/><stop offset="67%" stop-color="#9f8054" stop-opacity="1"/><stop offset="100%" stop-color="#e7d4be" stop-opacity="1"/></linearGradient>
   <linearGradient id="sleeve" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#aa400f" stop-opacity="1"/><stop offset="16%" stop-color="#dd6015" stop-opacity="1"/><stop offset="46%" stop-color="#ff9537" stop-opacity="1"/><stop offset="77%" stop-color="#f27a1b" stop-opacity="1"/><stop offset="100%" stop-color="#b54208" stop-opacity="1"/></linearGradient>
-  <linearGradient id="fold-left" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#fffffc" stop-opacity="1"/><stop offset="55%" stop-color="#fdfaf4" stop-opacity="1"/><stop offset="92%" stop-color="#eee5d9" stop-opacity="1"/><stop offset="100%" stop-color="#d0c3b0" stop-opacity="1"/></linearGradient>
-  <linearGradient id="fold-orange" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#c7510b" stop-opacity="1"/><stop offset="8%" stop-color="#e76b10" stop-opacity="1"/><stop offset="76%" stop-color="#f58220" stop-opacity="1"/><stop offset="100%" stop-color="#ffa757" stop-opacity="1"/></linearGradient>
-  <linearGradient id="fold-right" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#cebfaa" stop-opacity="1"/><stop offset="8%" stop-color="#ece3d5" stop-opacity="1"/><stop offset="29%" stop-color="#fcf9f1" stop-opacity="1"/><stop offset="90%" stop-color="#fffefb" stop-opacity="1"/><stop offset="100%" stop-color="#f8f2e7" stop-opacity="1"/></linearGradient>
-  <linearGradient id="fold-ink" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#3a3532" stop-opacity="1"/><stop offset="58%" stop-color="#211e1d" stop-opacity="1"/><stop offset="97%" stop-color="#181514" stop-opacity="1"/><stop offset="100%" stop-color="#322e29" stop-opacity="1"/></linearGradient>
+  <linearGradient id="roll-body" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d9cfbf"/><stop offset=".22" stop-color="#fffefb"/><stop offset=".6" stop-color="#fbf6ec"/><stop offset="1" stop-color="#bfae94"/></linearGradient>
+  <linearGradient id="roll-band" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c04f10"/><stop offset=".24" stop-color="#ff9a40"/><stop offset=".6" stop-color="#f07a1c"/><stop offset="1" stop-color="#a8410a"/></linearGradient>
+  <linearGradient id="roll-end" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#bdb5a8"/><stop offset=".3" stop-color="#fbfaf7"/><stop offset="1" stop-color="#9e958a"/></linearGradient>
   <linearGradient id="foil" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#b87922" stop-opacity="1"/><stop offset="12%" stop-color="#e3b457" stop-opacity="1"/><stop offset="28%" stop-color="#fff3be" stop-opacity="1"/><stop offset="42%" stop-color="#edc673" stop-opacity="1"/><stop offset="65%" stop-color="#ebc36a" stop-opacity="1"/><stop offset="76%" stop-color="#ffe8a0" stop-opacity="1"/><stop offset="90%" stop-color="#d6a245" stop-opacity="1"/><stop offset="100%" stop-color="#b0842e" stop-opacity="1"/></linearGradient>
 </defs></svg>
 <header class="wrap masthead">
@@ -290,12 +346,12 @@ dialog .section-top {padding:0 0 14px 5px}
 </header>
 <main class="wrap">
   <div class="lead">
-    <h1>Stel je puzzelui samen<span>.</span></h1>
-    <a class="skip" href="#kaartjes">Bekijk de 5 kaartjes ↓</a>
+    <h1>Vind de Golden Onion<span>.</span></h1>
+    <p class="intro">100 puzzeluien voor mensen die klant kunnen worden. In 5 ervan zit een gouden kaartje.</p>
   </div>
-  <noscript>Je ziet de standaarduitvoering. Schakel JavaScript in om je keuze te veranderen.</noscript>
+  <noscript>Je ziet de standaardweergave. Schakel JavaScript in om te kiezen en te draaien.</noscript>
   <section id="ui" aria-labelledby="ui-title">
-    <h2 id="ui-title"><span>1</span>Kies de ui</h2>
+    <h2 id="ui-title"><span>1</span>De ui</h2>
     <div class="config">
       <div class="product">
         <div class="stage" id="stage">
@@ -318,42 +374,44 @@ dialog .section-top {padding:0 0 14px 5px}
         <p id="viewer-status" class="small" role="status"></p>
       </div>
       <div class="config-options">
-        <div class="colors" id="colors" role="group" aria-label="Kleur van de ui"><button type="button" aria-pressed="true" data-color="geel"><span class="swatch"></span>Geel</button><button type="button" aria-pressed="false" data-color="rood"><span class="swatch"></span>Rood</button><button type="button" aria-pressed="false" data-color="wit"><span class="swatch"></span>Wit</button></div>
-        <div class="options" id="models-grid" role="group" aria-label="Formaat en doolhof"><button type="button" aria-pressed="false" data-model="0" class="pick">
-      <span class="info"><b>Compact · Ø 58 mm</b>
-      <span class="small">26 stappen · 8 bochten</span>
-      <span class="small">2 doodlopende gangen</span></span>
-      <span class="price"><strong>€ 2,10 – € 2,90</strong>per stuk</span>
-    </button><button type="button" aria-pressed="true" data-model="1" class="pick">
-      <span class="info"><b>Standaard · Ø 68 mm</b>
-      <span class="small">44 stappen · 16 bochten</span>
-      <span class="small">4 doodlopende gangen</span></span>
-      <span class="price"><strong>€ 2,60 – € 3,50</strong>per stuk</span>
-    </button><button type="button" aria-pressed="false" data-model="2" class="pick">
-      <span class="info"><b>Deluxe · Ø 78 mm</b>
-      <span class="small">52 stappen · 16 bochten</span>
-      <span class="small">7 doodlopende gangen</span></span>
-      <span class="price"><strong>€ 3,40 – € 4,60</strong>per stuk</span>
-    </button></div>
-        <div class="size-note"><span id="chamber">Binnenruimte Ø 25,4 × 43,7 mm</span>
-          <details class="stls">
-            <summary>Printbestanden</summary>
-            <div><a id="base" download href="stl/optie2_standaard_onderkant.stl">Onderkant</a><a id="cap" download href="stl/optie2_standaard_bovenkap.stl">Bovenkap</a></div>
-          </details>
-        </div>
-        <p id="measurements" class="small">Hoogte 67,8 mm · geschatte puzzeltijd 45–75 sec.</p>
+        <div class="colors" id="colors" role="group" aria-label="Kleur van de ui"><button type="button" aria-pressed="true" data-color="geel"><span class="swatch"></span>Geel</button><button type="button" aria-pressed="false" data-color="rood"><span class="swatch"></span>Rood</button></div>
+        <div class="mix" role="img" aria-label="60 gele en 40 rode uien"><span class="geel" style="flex:60">60 geel</span><span class="rood" style="flex:40">40 rood</span></div>
+        <dl class="specs"><div><dt>Formaat</dt><dd>59,3 × 56,5 × 59,5 mm</dd></div><div><dt>Doolhof</dt><dd>84 stappen, 30 bochten, 7 doodlopende gangen</dd></div><div><dt>Binnenin</dt><dd>Pepermuntrolletje tot Ø 15 × 50 mm, met het kaartje eromheen</dd></div></dl>
+        <details class="stls">
+          <summary>Printbestanden</summary>
+          <div><a download href="stl/golden_onion_onderkant.stl">Onderkant</a><a download href="stl/golden_onion_bovenkap.stl">Bovenkap</a></div>
+        </details>
+        <p class="small">Digitaal gecontroleerd. Eerst een proefprint: die bepaalt of hij soepel draait en hoe lang de puzzel echt duurt.</p>
       </div>
     </div>
   </section>
+  <section id="actie" aria-labelledby="action-title">
+    <h2 id="action-title"><span>2</span>Zo werkt het op de stand</h2>
+    <ol class="steps">
+      <li><b>Gegevens achterlaten</b><span>Scan de QR-code bij de bak of vul het in op onze tablet.</span></li>
+      <li><b>Een ui pakken</b><span>Zelf kiezen uit de bak. Van buiten zijn ze allemaal gewoon.</span></li>
+      <li><b>Puzzelen</b><span>Op de stand of later. Wij hebben de oplossing bij de hand.</span></li>
+      <li><b>Goud? Inleveren</b><span>Wij tekenen het kaartje af en sturen de prijs na.</span></li>
+    </ol>
+    <p class="small note">Elk gouden kaartje krijgt een eigen nummer. Zo kan een winnaar die thuis pas klaar is, zich ook nog melden.</p>
+  </section>
+  <section id="prijzen" aria-labelledby="prize-title">
+    <h2 id="prize-title"><span>3</span>Vijf prijzen voor € 1.500</h2>
+    <p class="help">Ideeën om uit te kiezen. De bedragen zijn geschat, inclusief verzenden.</p>
+    <div class="sets" id="sets" role="group" aria-label="Prijzenpakket"><button type="button" aria-pressed="true" data-set="0" class="set"><span class="tag">Ons voorstel</span><b>Gemengd</b><span class="small">De hoofdprijs haalt een prospect naar Kapelle.</span>
+    <span class="items"><span><i>1×</i><span>Weekend Zeeland voor twee, met bezoek aan de paklijn in Kapelle</span><em>€ 500</em></span><span><i>1×</i><span>Gietijzeren pan met recept voor uiensoep</span><em>€ 250</em></span><span><i>1×</i><span>Koksmes met naam gegraveerd</span><em>€ 200</em></span><span><i>2×</i><span>Diner voor twee in eigen stad, € 150 per stuk</span><em>€ 300</em></span><span><i></i><span>Verzenden en inpakken</span><em>€ 250</em></span></span>
+    <span class="sum"><span>Samen</span><strong>€ 1.500</strong></span></button><button type="button" aria-pressed="false" data-set="1" class="set"><span class="tag">Simpelst</span><b>Vijf gelijke prijzen</b><span class="small">Iedere winnaar krijgt hetzelfde. Eén bestelling, geen discussie.</span>
+    <span class="items"><span><i>5×</i><span>Koksmes met naam gegraveerd en snijplank, € 250 per set</span><em>€ 1.250</em></span><span><i></i><span>Verzenden en inpakken</span><em>€ 250</em></span></span>
+    <span class="sum"><span>Samen</span><strong>€ 1.500</strong></span></button><button type="button" aria-pressed="false" data-set="2" class="set"><span class="tag">Meeste aandacht</span><b>Eén grote prijs</b><span class="small">Een hoofdprijs die je groot op de stand kunt zetten.</span>
+    <span class="items"><span><i>1×</i><span>Pizzaoven voor buiten</span><em>€ 600</em></span><span><i>2×</i><span>Koptelefoon met ruisonderdrukking, € 225 per stuk</span><em>€ 450</em></span><span><i>2×</i><span>Diner voor twee in eigen stad, € 100 per stuk</span><em>€ 200</em></span><span><i></i><span>Verzenden en inpakken</span><em>€ 250</em></span></span>
+    <span class="sum"><span>Samen</span><strong>€ 1.500</strong></span></button></div>
+    <p class="small note">Verse producten vallen af: die geven gedoe bij de douane buiten de EU.</p>
+  </section>
   <section id="kaartjes" aria-labelledby="paper-title">
-    <div class="section-top">
-      <h2 id="paper-title"><span>2</span>Kies het kaartje</h2>
-      <a class="skip" href="#tekst">Andere uitspraak ↓</a>
-    </div>
-    <p class="help">Tik op een kaartje om het te kiezen. Met het vergrootglas zie je de details.</p>
-    <div class="paper-grid" id="cards-grid" role="group" aria-label="Vijf verschillende papiertjes"><article class="paper selected">
-    <button type="button" aria-pressed="true" data-paper="0" class="paper-choice">
-      <span class="art"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Een rol met oranje wikkel naast het uitgerolde kaartje. You solved the puzzle. With us, you never have to." class="paper-art" viewBox="0 0 640 350" width="640" height="350">
+    <h2 id="paper-title"><span>4</span>In de ui</h2>
+    <div class="paper-grid" id="cards-grid"><article class="paper">
+    <button type="button" class="paper-choice" data-zoom="0" aria-haspopup="dialog" aria-label="Gewoon kaartje vergroten">
+      <span class="art" data-art="0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Een rol met oranje bandje naast het uitgerolde kaartje. You solved the puzzle. With us, you never have to." class="paper-art" viewBox="0 0 640 350" width="640" height="350">
     <g transform="rotate(-5 340 177)">
       <g filter="url(#shadow-paper)">
         <path d="M120 59 Q146 69 242 68 H597 L597 273 H199 Q144 272 120 265Z" fill="url(#sheet)"/>
@@ -377,43 +435,11 @@ dialog .section-top {padding:0 0 14px 5px}
       <path d="M54 136 C55 155 139 155 140 136 V203 C139 222 55 222 54 203Z" fill="url(#sleeve)"/>
       <use href="#light-mark" xlink:href="#light-mark" x="80" y="157" width="34" height="41"/>
     </g></svg></span>
-      <span class="info"><span class="name-row"><b>Rolletje</b><span class="price">€ 0,14 / stuk</span></span>
-      <span class="desc">Dun papier met een oranje bandje. Rol het open om de tekst te lezen.</span><span class="size">85 × 34 mm</span></span>
-    </button>
-    <button type="button" class="zoom" data-zoom="0" aria-label="Rolletje vergroten" aria-haspopup="dialog"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></svg></button>
-  </article><article class="paper">
-    <button type="button" aria-pressed="false" data-paper="1" class="paper-choice">
-      <span class="art"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Drie panelen in een Z-vouw met oranje middenvlak. You solved the puzzle. With us, you never have to." class="paper-art" viewBox="0 0 640 350" width="640" height="350">
-  <g filter="url(#shadow-paper)">
-    <g transform="matrix(1 -.16 0 1 43 70)">
-      <path d="M0 0 H181 V237 H0Z" fill="url(#fold-left)"/>
-      <use href="#wisse-logo" xlink:href="#wisse-logo" x="18" y="19" width="119" height="49.39969135802469"/>
-      <path d="M19 87 L64 87" fill="none" stroke="#ed741a" stroke-width="3"/>
-      <text class="paper-copy" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="20" fill="#201d18" text-anchor="start"><tspan x="18" y="123.40">You solved</tspan> <tspan x="18" y="146.20">the puzzle.</tspan> <tspan x="18" y="169.00">With us, you</tspan> <tspan x="18" y="191.80">never have to.</tspan></text>
-      <text font-family="Arial, Helvetica, sans-serif" font-weight="650" letter-spacing="1.15" font-size="10" fill="#88552c" text-anchor="start" x="18" y="219">THE NETHERLANDS</text>
-    </g>
-    <g transform="matrix(1 .205 0 1 224 41.04)">
-      <path d="M0 0 H174 V237 H0Z" fill="url(#fold-orange)"/>
-      <use href="#light-mark" xlink:href="#light-mark" x="57" y="27" width="60" height="74"/>
-      <text font-family="Arial, Helvetica, sans-serif" font-weight="800" letter-spacing="0.5" font-size="20" fill="#fff" text-anchor="middle" x="87" y="143">SORTED &amp;</text>
-      <text font-family="Arial, Helvetica, sans-serif" font-weight="800" letter-spacing="0.5" font-size="20" fill="#fff" text-anchor="middle" x="87" y="167">PACKED</text>
-      <text font-family="Arial, Helvetica, sans-serif" font-weight="700" letter-spacing="1.7" font-size="12" fill="#fff" text-anchor="middle" x="87" y="206">IN KAPELLE</text>
-    </g>
-    <g transform="matrix(1 -.16 0 1 398 76.71)">
-      <path d="M0 0 H194 V237 H0Z" fill="url(#fold-right)"/>
-      <text font-family="Arial, Helvetica, sans-serif" font-weight="650" letter-spacing="1.6" font-size="14" fill="#201d18" text-anchor="middle" x="97" y="39">LET’S TALK</text>
-      <use href="#contact-qr" xlink:href="#contact-qr" x="36" y="51" width="122" height="122"/>
-      <text font-family="Arial, Helvetica, sans-serif" font-weight="650" letter-spacing="0" font-size="16" fill="#201d18" text-anchor="middle" x="97" y="194">Rinus Wisse</text>
-      <text font-family="Arial, Helvetica, sans-serif" font-weight="500" letter-spacing="0" font-size="13" fill="#201d18" text-anchor="middle" x="97" y="213">rinus@wiscomex.com</text>
-    </g>
-  </g></svg></span>
-      <span class="info"><span class="name-row"><b>Harmonica</b><span class="price">€ 0,24 / stuk</span></span>
-      <span class="desc">Drie luikjes met de uitspraak, de paklijn in Kapelle en de QR-code.</span><span class="size">22 × 34 mm gevouwen</span></span>
-    </button>
-    <button type="button" class="zoom" data-zoom="1" aria-label="Harmonica vergroten" aria-haspopup="dialog"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></svg></button>
-  </article><article class="paper">
-    <button type="button" aria-pressed="false" data-paper="2" class="paper-choice">
-      <span class="art"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Een goudkleurig winkaartje boven op gewone kaartjes. You solved the puzzle. With us, you never have to." class="paper-art" viewBox="0 0 640 350" width="640" height="350">
+      <span class="info"><span class="name-row"><b>Gewoon kaartje</b><span class="price">95 stuks</span></span><span class="desc">Zit om het pepermuntrolletje. Met de uitspraak en de QR-code. 85 × 34 mm.</span></span>
+      <span class="zoom"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></svg></span>
+    </button></article><article class="paper">
+    <button type="button" class="paper-choice" data-zoom="1" aria-haspopup="dialog" aria-label="Gouden kaartje vergroten">
+      <span class="art" data-art="1"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Een goudkleurig winkaartje boven op een gewoon kaartje. You solved the puzzle. With us, you never have to." class="paper-art" viewBox="0 0 640 350" width="640" height="350">
    <g transform="translate(68 68) rotate(-8 205 96)" filter="url(#shadow-paper)">
      <rect x="0" y="0" width="460" height="197" fill="#f3ede1"/>
      <rect x="0" y="0" width="460" height="197" fill="#fffefa" transform="rotate(5 81 200)"/>
@@ -434,181 +460,104 @@ dialog .section-top {padding:0 0 14px 5px}
      <text font-family="Arial, Helvetica, sans-serif" font-weight="650" letter-spacing="1.2" font-size="10" fill="#472b18" text-anchor="middle" x="480" y="101">WISSE ONIONS</text>
      <text font-family="Arial, Helvetica, sans-serif" font-weight="650" letter-spacing="1.2" font-size="11" fill="#472b18" text-anchor="middle" x="480" y="241">CONTACT</text>
    </g></svg></span>
-      <span class="info"><span class="name-row"><b>Golden Onion</b><span class="price">€ 0,19 / stuk</span></span>
-      <span class="desc">Tien gouden winkaartjes tussen de gewone rolletjes. De prijs bepaal je zelf.</span><span class="size">85 × 34 mm</span></span>
-    </button>
-    <button type="button" class="zoom" data-zoom="2" aria-label="Golden Onion vergroten" aria-haspopup="dialog"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></svg></button>
-  </article><article class="paper">
-    <button type="button" aria-pressed="false" data-paper="3" class="paper-choice">
-      <span class="art"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Een opengevouwen kaart met een donkere linkerhelft en een witte rechterhelft. You solved the puzzle. With us, you never have to." class="paper-art" viewBox="0 0 640 350" width="640" height="350">
-    <g filter="url(#shadow-paper)">
-      <path d="M116 57 L329 35 L490 243 L311 284 L145 291Z" fill="#aa9678"/>
-      <g transform="matrix(1 -.14 0 1 124 64)">
-        <path d="M0 0H198V247H0Z" fill="url(#fold-ink)"/>
-        <use href="#light-logo" xlink:href="#light-logo" x="21" y="24" width="138" height="57.28703703703704"/>
-        <path d="M22 99 L66 99" fill="none" stroke="#fc9139" stroke-width="3.3"/>
-        <text class="paper-copy" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="21" fill="#fffcf5" text-anchor="start"><tspan x="21" y="137.02">You solved</tspan> <tspan x="21" y="160.96">the puzzle.</tspan> <tspan x="21" y="184.90">With us, you</tspan> <tspan x="21" y="208.84">never have to.</tspan></text>
-      </g>
-      <g transform="matrix(1 .14 0 1 322 36.28)">
-        <path d="M0 0H198V247H0Z" fill="url(#fold-right)"/>
-        <path d="M0 235H198V247H0Z" fill="#ed741a"/>
-        <text font-family="Arial, Helvetica, sans-serif" font-weight="650" letter-spacing="0" font-size="21" fill="#201d18" text-anchor="middle" x="99" y="39">Rinus Wisse</text>
-        <text font-family="Arial, Helvetica, sans-serif" font-weight="500" letter-spacing="0" font-size="14" fill="#201d18" text-anchor="middle" x="99" y="60">rinus@wiscomex.com</text>
-        <use href="#contact-qr" xlink:href="#contact-qr" x="35" y="72" width="128" height="128"/>
-        <text font-family="Arial, Helvetica, sans-serif" font-weight="650" letter-spacing="1.6" font-size="12" fill="#78401d" text-anchor="middle" x="99" y="217">GET IN TOUCH</text>
-      </g>
-    </g></svg></span>
-      <span class="info"><span class="name-row"><b>Vouwkaartje</b><span class="price">€ 0,16 / stuk</span></span>
-      <span class="desc">Steviger papier met één vouw. Links de tekst, rechts de contactgegevens.</span><span class="size">22 × 34 mm gevouwen</span></span>
-    </button>
-    <button type="button" class="zoom" data-zoom="3" aria-label="Vouwkaartje vergroten" aria-haspopup="dialog"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></svg></button>
-  </article><article class="paper">
-    <button type="button" aria-pressed="false" data-paper="4" class="paper-choice">
-      <span class="art"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Voor- en achterkant van één rond kaartje. You solved the puzzle. With us, you never have to." class="paper-art" viewBox="0 0 640 350" width="640" height="350">
-    <g filter="url(#shadow-paper)">
-      <circle cx="441" cy="170" r="127" fill="#d6b98c"/>
-      <circle cx="441" cy="167" r="127" fill="url(#fold-ink)"/>
-      <circle cx="441" cy="167" r="118" fill="none" stroke="#d89152" stroke-width="1.6"/>
-      <text font-family="Arial, Helvetica, sans-serif" font-weight="650" letter-spacing="2.4" font-size="14" fill="#ffb476" text-anchor="middle" x="441" y="83">CONTACT</text>
-      <use href="#contact-qr" xlink:href="#contact-qr" x="374" y="99" width="134" height="134"/>
-      <text font-family="Arial, Helvetica, sans-serif" font-weight="650" letter-spacing="0.35" font-size="16" fill="#fff" text-anchor="middle" x="441" y="258">Rinus Wisse</text>
+      <span class="info"><span class="name-row"><b>Gouden kaartje</b><span class="price">5 stuks</span></span><span class="desc">Zit in 5 van de 100 uien. Inleveren op de stand is prijs. 85 × 34 mm.</span></span>
+      <span class="zoom"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></svg></span>
+    </button></article><article class="paper">
+    <button type="button" class="paper-choice" data-zoom="wikkel" aria-haspopup="dialog" aria-label="Pepermunt vergroten">
+      <span class="art" data-art="wikkel"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Pepermuntrolletje met een wikkel in de stijl van Wisse Onions" class="paper-art" viewBox="0 0 640 350" width="640" height="350">
+    <g filter="url(#shadow-paper)" transform="rotate(-7 320 175)">
+      <path d="M84 121 L62 112 Q50 175 62 238 L84 229Z M556 121 L578 112 Q590 175 578 238 L556 229Z" fill="url(#roll-end)"/>
+      <rect x="80" y="112" width="480" height="126" rx="9" fill="url(#roll-body)"/>
+      <rect x="80" y="112" width="58" height="126" rx="9" fill="url(#roll-band)"/>
+      <rect x="502" y="112" width="58" height="126" rx="9" fill="url(#roll-band)"/>
+      <use href="#light-mark" xlink:href="#light-mark" x="93" y="155" width="32" height="39"/>
+      <use href="#light-mark" xlink:href="#light-mark" x="515" y="155" width="32" height="39"/>
+      <use href="#wisse-logo" xlink:href="#wisse-logo" x="205" y="127" width="196" height="81.3641975308642"/>
+      <text font-family="Arial, Helvetica, sans-serif" font-weight="650" letter-spacing="2" font-size="11" fill="#7b4b22" text-anchor="middle" x="320" y="225">SORTED &amp; PACKED IN ZEELAND</text>
     </g>
-    <g filter="url(#shadow-paper)" transform="rotate(-6 198 174)">
-      <circle cx="198" cy="177" r="127" fill="#c1a982"/>
-      <circle cx="198" cy="174" r="127" fill="url(#sheet)"/>
-      <circle cx="198" cy="174" r="117" stroke="#ec842f" stroke-width="2" fill="none"/>
-      <use href="#wisse-logo" xlink:href="#wisse-logo" x="134" y="81" width="128" height="53.135802469135804"/>
-      <text class="paper-copy" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="20" fill="#201d18" text-anchor="middle"><tspan x="198" y="173.80">You solved the</tspan> <tspan x="198" y="196.60">puzzle. With us,</tspan> <tspan x="198" y="219.40">you never have to.</tspan></text>
-      <path d="M174 254 L222 254" fill="none" stroke="#ed741a" stroke-width="3"/>
-    </g></svg></span>
-      <span class="info"><span class="name-row"><b>Rond kaartje</b><span class="price">€ 0,20 / stuk</span></span>
-      <span class="desc">Ligt plat op de bodem. De tekst staat voorop, de QR-code achterop.</span><span class="size">Ø 23 mm</span></span>
-    </button>
-    <button type="button" class="zoom" data-zoom="4" aria-label="Rond kaartje vergroten" aria-haspopup="dialog"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></svg></button>
-  </article></div>
-    <p class="small note">De maten passen zich aan de ui aan. De QR-code opent de <a href="https://www.wiscomex.com/contact" target="_blank" rel="noopener">contactpagina van Wiscomex</a>.</p>
+  </svg></span>
+      <span class="info"><span class="name-row"><b>Pepermunt</b><span class="price">eigen wikkel</span></span><span class="desc">Mini-rolletje KING met het logo van Wisse Onions. Offerteteksten staan klaar.</span></span>
+      <span class="zoom"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></svg></span>
+    </button></article></div>
+    <p class="small note">Tik op een ontwerp om het te vergroten. De QR-code opent nu de <a href="https://www.wiscomex.com/contact" target="_blank" rel="noopener">contactpagina van Wiscomex</a>.</p>
   </section>
   <section id="tekst" aria-labelledby="text-title">
-    <h2 id="text-title"><span>3</span>Kies de uitspraak</h2>
-    <div class="statement">
-      <div class="proof">
-        <button type="button" id="chosen-art" class="art" aria-label="Gekozen kaartje vergroten"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Een rol met oranje wikkel naast het uitgerolde kaartje. You solved the puzzle. With us, you never have to." class="paper-art" viewBox="0 0 640 350" width="640" height="350">
-    <g transform="rotate(-5 340 177)">
-      <g filter="url(#shadow-paper)">
-        <path d="M120 59 Q146 69 242 68 H597 L597 273 H199 Q144 272 120 265Z" fill="url(#sheet)"/>
-        <path d="M120 59 Q146 69 242 68 H597" fill="none" stroke="#fff" stroke-width="2.5"/>
-        <path d="M120 59 Q146 69 242 68 H597 L597 273 H199 Q144 272 120 265Z" fill="url(#curl)"/>
-        <path d="M588 68h9v205h-9z" fill="#ed741a"/>
-      </g>
-      <use href="#wisse-logo" xlink:href="#wisse-logo" x="172" y="88" width="124" height="51.47530864197531"/>
-      <text font-family="Arial, Helvetica, sans-serif" font-weight="650" letter-spacing="1.8" font-size="12" fill="#946036" text-anchor="end" x="563" y="105">DUTCH ONIONS</text>
-      <text class="paper-copy" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="25" fill="#201d18" text-anchor="start"><tspan x="173" y="165.75">You solved the</tspan> <tspan x="173" y="194.25">puzzle. With us,</tspan> <tspan x="173" y="222.75">you never have to.</tspan></text>
-      <path d="M174 240 L240 240" fill="none" stroke="#ed741a" stroke-width="3"/>
-      <text font-family="Arial, Helvetica, sans-serif" font-weight="500" letter-spacing="0.1" font-size="14" fill="#635646" text-anchor="start" x="255" y="245">rinus@wiscomex.com</text>
-      <use href="#contact-qr" xlink:href="#contact-qr" x="458" y="122" width="109" height="109"/>
-      <text font-family="Arial, Helvetica, sans-serif" font-weight="650" letter-spacing="2" font-size="12" fill="#201d18" text-anchor="middle" x="512" y="249">CONTACT</text>
-    </g>
-    <g filter="url(#shadow-paper)" transform="rotate(10 100 171)">
-      <path d="M54 68 Q54 45 97 45 Q140 45 140 68 V272 C139 293 55 293 54 272Z" fill="url(#rolled)"/>
-      <ellipse cx="97" cy="65" rx="43" ry="17" fill="#fffdf7"/>
-      <ellipse cx="97" cy="66" rx="38.5" ry="14.4" fill="url(#tunnel)"/>
-      <path d="M135 65 C136 82 54 84 60 64 Q63 53 99 53 C145 53 144 77 94 77 C54 77 53 54 101 55 C142 56 135 75 93 75" stroke="#e9ddc9" stroke-width="1.7" fill="none"/>
-      <path d="M54 136 C55 155 139 155 140 136 V203 C139 222 55 222 54 203Z" fill="url(#sleeve)"/>
-      <use href="#light-mark" xlink:href="#light-mark" x="80" y="157" width="34" height="41"/>
-    </g></svg></button>
-        <div class="caption"><b id="chosen-title">Rolletje</b><span id="chosen-size">85 × 34 mm</span></div>
-      </div>
-      <div class="quote-controls">
-        <div class="pager">
-          <button type="button" data-cycle="-1" aria-label="Vorige uitspraak">←</button>
-          <b id="counter">Uitspraak 1 van 10</b>
-          <button type="button" data-cycle="1" aria-label="Volgende uitspraak">→</button>
-        </div>
-        <blockquote id="quote-en" lang="en" aria-live="polite">You solved the puzzle. With us, you never have to.</blockquote>
-        <p id="quote-nl">Jij loste de puzzel op. Bij ons hoeft dat nooit.</p>
-        <button type="button" class="text-btn" id="all-quotes" aria-expanded="false" aria-controls="quotes-grid">Toon alle 10 uitspraken ↓</button>
-      </div>
-    </div>
-    <div id="quotes-grid" hidden><button type="button" aria-pressed="true" data-quote="0" class="quote"><span class="index">01</span>
+    <h2 id="text-title"><span>5</span>Kies een uitspraak</h2>
+    <p class="help">De teksten liggen nog niet vast. Je keuze verschijnt meteen op de kaartjes hierboven.</p>
+    <div id="quotes-grid" role="group" aria-label="Uitspraken"><button type="button" aria-pressed="true" data-quote="0" class="quote"><span class="index">01</span>
     <span><b lang="en">You solved the puzzle. With us, you never have to.</b><span class="small">Jij loste de puzzel op. Bij ons hoeft dat nooit.</span></span>
     </button><button type="button" aria-pressed="false" data-quote="1" class="quote"><span class="index">02</span>
     <span><b lang="en">The hardest part of buying onions should be opening this one.</b><span class="small">Het moeilijkste aan uien kopen zou deze openmaken moeten zijn.</span></span>
     </button><button type="button" aria-pressed="false" data-quote="2" class="quote"><span class="index">03</span>
-    <span><b lang="en">Sorting onions shouldn’t be a maze — we now do it in-house.</b><span class="small">Uien sorteren hoort geen doolhof te zijn — wij doen het nu zelf.</span></span>
+    <span><b lang="en">Sorting onions shouldn’t be a maze. We now do it in-house.</b><span class="small">Uien sorteren hoort geen doolhof te zijn. Wij doen het nu zelf.</span></span>
     </button><button type="button" aria-pressed="false" data-quote="3" class="quote"><span class="index">04</span>
     <span><b lang="en">We love a good puzzle. Just not in your supply chain.</b><span class="small">We houden van een goede puzzel. Alleen niet in jouw keten.</span></span>
     </button><button type="button" aria-pressed="false" data-quote="4" class="quote"><span class="index">05</span>
     <span><b lang="en">Layers of quality. Zero layers of hassle.</b><span class="small">Lagen van kwaliteit. Nul lagen gedoe.</span></span>
     </button><button type="button" aria-pressed="false" data-quote="5" class="quote"><span class="index">06</span>
-    <span><b lang="en">No more puzzling over supply. Sorted, packed &amp; exported by Wisse Onions.</b><span class="small">Geen gepuzzel meer over levering. Gesorteerd, verpakt &amp; geëxporteerd.</span></span>
+    <span><b lang="en">No more puzzling over supply. Sorted, packed &amp; exported by Wisse Onions.</b><span class="small">Geen gepuzzel meer over levering. Gesorteerd, verpakt en geëxporteerd door Wisse Onions.</span></span>
     </button><button type="button" aria-pressed="false" data-quote="6" class="quote"><span class="index">07</span>
-    <span><b lang="en">Took you 30 seconds to crack. Our sorting &amp; packing takes zero guesswork.</b><span class="small">Kostte je 30 sec. Ons sorteren &amp; verpakken kent nul giswerk.</span></span>
+    <span><b lang="en">Tough to crack. Our sorting &amp; packing takes zero guesswork.</b><span class="small">Lastig te kraken. Ons sorteren en verpakken kent nul giswerk.</span></span>
     </button><button type="button" aria-pressed="false" data-quote="7" class="quote"><span class="index">08</span>
-    <span><b lang="en">You found the core. Meet ours: in-house sorting &amp; packing in the Netherlands.</b><span class="small">Je vond de kern. Maak kennis met de onze: zelf sorteren &amp; verpakken.</span></span>
+    <span><b lang="en">You found the core. Meet ours: in-house sorting &amp; packing in the Netherlands.</b><span class="small">Je vond de kern. Dit is de onze: zelf sorteren en verpakken in Nederland.</span></span>
     </button><button type="button" aria-pressed="false" data-quote="8" class="quote"><span class="index">09</span>
     <span><b lang="en">Twist, slide, done. That’s how easy ordering Dutch onions should be.</b><span class="small">Draaien, schuiven, klaar. Zo makkelijk hoort uien bestellen te zijn.</span></span>
     </button><button type="button" aria-pressed="false" data-quote="9" class="quote"><span class="index">10</span>
     <span><b lang="en">Every layer counts. Now sorted and packed under our own roof.</b><span class="small">Elke laag telt. Nu gesorteerd en verpakt onder ons eigen dak.</span></span>
     </button></div>
   </section>
-  <section id="oplage" aria-labelledby="quantity-title">
-    <h2 id="quantity-title"><span>4</span>Pepermunt en aantal</h2>
-    <div id="mints-grid" class="mints" role="group" aria-label="Pepermunt"><button type="button" aria-pressed="false" data-mint="0" class="pick"><span class="info"><b>Geen pepermunt</b><span class="small">Alleen het kaartje</span></span></button><button type="button" aria-pressed="true" data-mint="1" class="pick"><span class="info"><b>King</b><span class="small">Los verpakt · ca. € 27 per doos van 500</span></span></button><button type="button" aria-pressed="false" data-mint="2" class="pick"><span class="info"><b>Eigen wikkel</b><span class="small">Wisse Onions · ca. € 0,22 per stuk</span></span></button></div>
-    <p class="small" id="fit-note">Controleer bij de proefprint of de wikkel en het kaartje samen passen.</p>
-    <div id="qty-row" class="qty" role="group" aria-label="Aantal uien"><button type="button" aria-pressed="false" data-qty="200">200 stuks</button><button type="button" aria-pressed="true" data-qty="300">300 stuks</button><button type="button" aria-pressed="false" data-qty="400">400 stuks</button><button type="button" aria-pressed="false" data-qty="500">500 stuks</button></div>
+  <section id="gegevens" aria-labelledby="lead-title">
+    <h2 id="lead-title"><span>6</span>Contactgegevens van iedereen</h2>
+    <div class="leads">
+      <div><h3>Voorstel</h3><p>Een kort formulier in Microsoft Forms, met de QR-code op de bak. De antwoorden komen in één Excel-lijst. Zonder formulier geen ui.</p></div>
+      <div><h3>Vragen</h3><p>Naam, bedrijf, land, e-mail of WhatsApp, en welke uien ze kopen.</p></div>
+      <div><h3>Netjes geregeld</h3><p>Eén regel over wat we met de gegevens doen, plus een apart vinkje voor nieuws en aanbiedingen.</p></div>
+    </div>
   </section>
-  <section id="prijs" class="summary" aria-labelledby="summary-title">
+  <section id="kosten" class="summary" aria-labelledby="summary-title">
     <div class="selected">
-      <h2 id="summary-title">Jouw keuze</h2>
+      <h2 id="summary-title">Jullie keuze</h2>
       <div id="selection" class="choice-text"></div>
       <blockquote id="s-quote" lang="en"></blockquote>
     </div>
-    <div class="totals">
-      <div><span>3D-print</span><strong id="c-print"></strong></div>
-      <div><span>Kaartjes</span><strong id="c-card"></strong></div>
-      <div><span>Pepermunt</span><strong id="c-mint"></strong></div>
-      <div class="total"><span>Raming excl. btw</span><strong id="c-total" aria-live="polite">€ 849 – € 1.119</strong></div>
-      <p class="small" id="c-unit"></p>
+    <div class="totals"><div><span>100 uien printen<small>Eigen raming: € 6 tot € 12 per stuk</small></span><strong>€ 600 – € 1.200</strong></div><div><span>Kaartjes<small>95 gewone en 5 gouden</small></span><strong>€ 50 – € 80</strong></div><div><span>Pepermunt met eigen wikkel<small>Meestal vanaf 250 rolletjes</small></span><strong>€ 150 – € 250</strong></div><div><span>Vijf prijzen<small>Budget inclusief verzenden</small></span><strong>€ 1.500</strong></div>
+      <div class="total"><span>Raming samen</span><strong id="c-total">€ 2.300 – € 3.030</strong></div>
     </div>
     <div class="actions">
       <a id="wa-btn" target="_blank" rel="noopener" class="orange-button">Deel keuze via WhatsApp</a>
       <button id="copy-btn" type="button" class="light-btn">Kopieer keuze</button>
       <span role="status" id="toast"></span>
     </div>
-    <p class="small estimate">Richtprijzen op basis van de gekozen oplage. De offerte en proefprint moeten prijs, pasvorm en levertijd nog bevestigen.</p>
+    <p class="small estimate">Dit zijn ramingen, geen offertes. Printen, kaartjes en pepermunt zijn exclusief btw. De printprijs is het minst zeker.</p>
+  </section>
+  <section id="planning" aria-labelledby="plan-title">
+    <h2 id="plan-title">Planning</h2>
+    <ol class="plan"><li><b>4–8 jan</b><span>Proefprint laten maken en testen. Prijzen en teksten kiezen.</span></li><li><b>12 jan</b><span>Akkoord op de drukproef van de pepermuntwikkel.</span></li><li><b>15 jan</b><span>Serie van 100 uien en de kaartjes bestellen.</span></li><li><b>29 jan</b><span>Alles binnen. Uien vullen en 5 gouden kaartjes verdelen.</span></li><li><b>3–5 feb</b><span>Fruit Logistica, hal 3.2.</span></li></ol>
   </section>
 </main>
-<footer class="wrap"><span>Wisse Onions · Fruit Logistica 2027</span><a href="#ui">Terug naar de ui ↑</a></footer>
+<footer class="wrap"><span>Wisse Onions · Fruit Logistica 2027</span><a href="#ui">Terug naar boven ↑</a></footer>
 <dialog id="detail" aria-labelledby="detail-title">
   <div class="dialog-body">
     <div class="section-top"><h2 id="detail-title">Kaartje</h2><button class="close" type="button" aria-label="Sluiten" autofocus>×</button></div>
     <div id="pan-area"><div id="detail-art" class="art"></div></div>
     <button type="button" class="text-btn" id="magnify" aria-pressed="false">2× vergroten</button>
-    <div class="dialog-copy"><div class="pager">
-      <button type="button" data-cycle="-1" aria-label="Vorige uitspraak">←</button>
-      <b id="detail-count"></b>
-      <button type="button" data-cycle="1" aria-label="Volgende uitspraak">→</button>
-    </div>
-    <blockquote lang="en" id="detail-quote" aria-live="polite"></blockquote>
-    <p id="detail-size" class="small"></p>
-    <button class="dark-button" id="choose-detail" type="button">Kies dit kaartje</button></div>
   </div>
 </dialog>
-<script>(()=>{var W=[{outer_diam_mm:58,size_mm:[58,55.3,57.8],total_height_mm:57.8,H_seam:19.4,H_core:18.65,cavity_diam_mm:21.4,cavity_height_mm:35.65,radial_gap_mm:.4,channel_height_mm:3.1,pin_height_mm:1.96,volume_cm3:72.87,maze:{rows:7,cols:12,shortest_steps:26,turns:8,dead_ends:2,start_col:8,exit_col:0},route:[[0,0],[0,3.1],[-30,3.1],[-60,3.1],[-90,3.1],[-120,3.1],[-120,5.425],[-120,7.75],[-120,10.075],[-120,12.4],[-150,12.4],[-180,12.4],[-180,10.075],[-180,7.75],[-180,5.425],[-180,3.1],[-210,3.1],[-240,3.1],[-270,3.1],[-300,3.1],[-300,5.425],[-300,7.75],[-300,10.075],[-300,12.4],[-270,12.4],[-240,12.4],[-240,15.025],[-240,19.15]],base_stl:"optie1_compact_onderkant.stl",cap_stl:"optie1_compact_bovenkap.stl",file:"./assets/optie1_compact.bin?v=5d1b12530b"},{outer_diam_mm:68,size_mm:[68,64.8,67.8],total_height_mm:67.8,H_seam:22.8,H_core:23.3,cavity_diam_mm:25.4,cavity_height_mm:43.7,radial_gap_mm:.4,channel_height_mm:3.1,pin_height_mm:1.96,volume_cm3:117.24,maze:{rows:9,cols:14,shortest_steps:44,turns:16,dead_ends:4,start_col:2,exit_col:2},route:[[0,0],[0,3.1],[25.7143,3.1],[51.4286,3.1],[77.1429,3.1],[102.8571,3.1],[128.5714,3.1],[154.2857,3.1],[154.2857,5.425],[154.2857,7.75],[180,7.75],[205.7143,7.75],[205.7143,5.425],[205.7143,3.1],[231.4286,3.1],[257.1429,3.1],[257.1429,5.425],[257.1429,7.75],[257.1429,10.075],[257.1429,12.4],[257.1429,14.725],[257.1429,17.05],[231.4286,17.05],[205.7143,17.05],[205.7143,14.725],[205.7143,12.4],[180,12.4],[154.2857,12.4],[154.2857,14.725],[154.2857,17.05],[128.5714,17.05],[102.8571,17.05],[77.1429,17.05],[51.4286,17.05],[51.4286,14.725],[51.4286,12.4],[25.7143,12.4],[0,12.4],[-25.7143,12.4],[-51.4286,12.4],[-51.4286,14.725],[-51.4286,17.05],[-25.7143,17.05],[0,17.05],[0,19.675],[0,23.8]],base_stl:"optie2_standaard_onderkant.stl",cap_stl:"optie2_standaard_bovenkap.stl",file:"./assets/optie2_standaard.bin?v=9159c9da83"},{outer_diam_mm:78,size_mm:[78,74.4,77.8],total_height_mm:77.8,H_seam:26.1,H_core:27.95,cavity_diam_mm:29.6,cavity_height_mm:51.65,radial_gap_mm:.4,channel_height_mm:3.1,pin_height_mm:1.96,volume_cm3:176.22,maze:{rows:11,cols:16,shortest_steps:52,turns:16,dead_ends:7,start_col:0,exit_col:14},route:[[0,0],[0,3.1],[22.5,3.1],[45,3.1],[67.5,3.1],[90,3.1],[90,5.425],[90,7.75],[112.5,7.75],[135,7.75],[135,5.425],[135,3.1],[157.5,3.1],[180,3.1],[202.5,3.1],[225,3.1],[247.5,3.1],[270,3.1],[292.5,3.1],[315,3.1],[315,5.425],[315,7.75],[315,10.075],[315,12.4],[292.5,12.4],[270,12.4],[270,14.725],[270,17.05],[270,19.375],[270,21.7],[247.5,21.7],[225,21.7],[225,19.375],[225,17.05],[202.5,17.05],[180,17.05],[157.5,17.05],[135,17.05],[135,14.725],[135,12.4],[112.5,12.4],[90,12.4],[90,14.725],[90,17.05],[90,19.375],[90,21.7],[67.5,21.7],[45,21.7],[22.5,21.7],[0,21.7],[-22.5,21.7],[-45,21.7],[-45,24.325],[-45,28.45]],base_stl:"optie3_deluxe_onderkant.stl",cap_stl:"optie3_deluxe_bovenkap.stl",file:"./assets/optie3_deluxe.bin?v=69bbb5c89d"}];var g=[{en:"You solved the puzzle. With us, you never have to.",nl:"Jij loste de puzzel op. Bij ons hoeft dat nooit."},{en:"The hardest part of buying onions should be opening this one.",nl:"Het moeilijkste aan uien kopen zou deze openmaken moeten zijn."},{en:"Sorting onions shouldn’t be a maze — we now do it in-house.",nl:"Uien sorteren hoort geen doolhof te zijn — wij doen het nu zelf."},{en:"We love a good puzzle. Just not in your supply chain.",nl:"We houden van een goede puzzel. Alleen niet in jouw keten."},{en:"Layers of quality. Zero layers of hassle.",nl:"Lagen van kwaliteit. Nul lagen gedoe."},{en:"No more puzzling over supply. Sorted, packed & exported by Wisse Onions.",nl:"Geen gepuzzel meer over levering. Gesorteerd, verpakt & geëxporteerd."},{en:"Took you 30 seconds to crack. Our sorting & packing takes zero guesswork.",nl:"Kostte je 30 sec. Ons sorteren & verpakken kent nul giswerk."},{en:"You found the core. Meet ours: in-house sorting & packing in the Netherlands.",nl:"Je vond de kern. Maak kennis met de onze: zelf sorteren & verpakken."},{en:"Twist, slide, done. That’s how easy ordering Dutch onions should be.",nl:"Draaien, schuiven, klaar. Zo makkelijk hoort uien bestellen te zijn."},{en:"Every layer counts. Now sorted and packed under our own roof.",nl:"Elke laag telt. Nu gesorteerd en verpakt onder ons eigen dak."}],k=[{id:"optie1_compact",name:"Compact",low:2.1,high:2.9,seconds:"30–45 sec",height:27,panel:19,disk:19},{id:"optie2_standaard",name:"Standaard",low:2.6,high:3.5,seconds:"45–75 sec",height:34,panel:22,disk:23},{id:"optie3_deluxe",name:"Deluxe",low:3.4,high:4.6,seconds:"1½–2½ min",height:40,panel:26,disk:27}],x=[{id:"rolletje",name:"Rolletje",cost:.14,desc:"Dun papier met een oranje bandje. Rol het open om de tekst te lezen.",alt:"Een rol met oranje wikkel naast het uitgerolde kaartje."},{id:"harmonica",name:"Harmonica",cost:.24,desc:"Drie luikjes met de uitspraak, de paklijn in Kapelle en de QR-code.",alt:"Drie panelen in een Z-vouw met oranje middenvlak."},{id:"golden",name:"Golden Onion",cost:.19,desc:"Tien gouden winkaartjes tussen de gewone rolletjes. De prijs bepaal je zelf.",alt:"Een goudkleurig winkaartje boven op gewone kaartjes."},{id:"gevouwen",name:"Vouwkaartje",cost:.16,desc:"Steviger papier met één vouw. Links de tekst, rechts de contactgegevens.",alt:"Een opengevouwen kaart met een donkere linkerhelft en een witte rechterhelft."},{id:"medaillon",name:"Rond kaartje",cost:.2,desc:"Ligt plat op de bodem. De tekst staat voorop, de QR-code achterop.",alt:"Voor- en achterkant van één rond kaartje."}],J=[{id:"geen",name:"Geen pepermunt",cost:0,label:"Alleen het kaartje"},{id:"king",name:"King",cost:27,label:"Los verpakt · ca. € 27 per doos van 500"},{id:"bedrukt",name:"Eigen wikkel",cost:.22,label:"Wisse Onions · ca. € 0,22 per stuk"}],F={geel:"Geel",rood:"Rood",wit:"Wit"};var ue={model:1,paper:0,quote:0,color:"geel",mint:1,qty:300};function T(e,t){let{panel:n,height:r,disk:s}=t;return e.id==="medaillon"?"Ø "+s+" mm":e.id==="harmonica"||e.id==="gevouwen"?n+" × "+r+" mm gevouwen":"85 × "+r+" mm"}var I=e=>"€ "+e.toFixed(2).replace(".",","),H=e=>"€ "+Math.round(e).toLocaleString("nl-NL");function he(e){let t=k[e.model],n=x[e.paper],r=J[e.mint],s=e.qty>=500?.9:e.qty>=400?.95:1,c=Math.max(35,n.cost*e.qty),d=r.id==="king"?r.cost:r.cost*e.qty,m=e.qty*s*t.low,p=e.qty*s*t.high;return{printMin:m,printMax:p,paper:c,mint:d,min:m+c+d,max:p+c+d}}var u="#201d18",qe="#fffcf5",b="#ed741a",X=e=>String(e).replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"})[t]),E=(e,t,n,r,s=r)=>`<use href="#${e}" xlink:href="#${e}" x="${t}" y="${n}" width="${r}" height="${s}"/>`,A=(e,t,n,r=!1)=>E(r?"light-logo":"wisse-logo",e,t,n,n*269/648),C=(e,t,n)=>E("contact-qr",e,t,n),l=(e,t,n,r,s=u,c="start",d=0,m=650)=>`<text font-family="Arial, Helvetica, sans-serif" font-weight="${m}" letter-spacing="${d}" font-size="${r}" fill="${s}" text-anchor="${c}" x="${t}" y="${n}">${X(e)}</text>`,O=(e,t,n,r,s,c=1)=>`<path d="M${e} ${t} L${n} ${r}" fill="none" stroke="${s}" stroke-width="${c}"/>`;function fe(e){return[...e].reduce((t,n)=>t+(/[ilIjt ,.:'’]/.test(n)?.3:/[mwMW@—]/.test(n)?.91:/[A-ZQO&]/.test(n)?.76:.565),0)}function N(e,t,n,r,s,c,d=u,m=!1){let p=e.split(" "),_=p.length,se=1/0,j,M;for(let h=c;h>=12;h-=.5){let Y=Math.floor(s/(h*1.14)),de=new Map([[0,{cost:0,lines:[]}]]);for(let R=1;R<=Y;R++){let y=new Map;for(let[$,L]of de)for(let f=$+1;f<=_;f++){let B=p.slice($,f).join(" "),me=fe(B)*h/r;if(me>1)break;let $e=f===_&&$===_-1,be=(1-me)**2+($e?.55:0)+(p[f-1]==="Wisse"?1:0)+(/[.,:]$/.test(B)?0:.075),pe=L.cost+be;(!y.has(f)||y.get(f).cost>pe)&&y.set(f,{cost:pe,lines:[...L.lines,B]})}if(y.has(_)){let $=y.get(_),L=(c-h)/c*2.35+$.cost/R+.08*R;L<se&&(se=L,j=$.lines,M=h)}de=y}}j||(j=[e],M=Math.min(12,r/fe(e)));let ce=M*1.14,ye=n-ce*(j.length-1)/2+M*.33;return`<text class="paper-copy" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="${M}" fill="${d}" text-anchor="${m?"middle":"start"}">${j.map((h,Y)=>`<tspan x="${t}" y="${(ye+Y*ce).toFixed(2)}">${X(h)}</tspan>`).join(" ")}</text>`}function Se(e){return`
+<script>(()=>{var _={outer_diam_mm:59.3,size_mm:[59.3,56.5,59.5],total_height_mm:59.5,H_seam:16.3,H_core:23.3,cavity_diam_mm:26,cavity_height_mm:37.2,axial_space_mm:51.1,seat_diam_mm:16,radial_gap_mm:.4,channel_height_mm:3.1,pin_height_mm:1.96,pin_angle_deg:9.5,wall_mm:1.8,groove_depth_mm:2,volume_cm3:73.48,maze:{rows:9,cols:26,shortest_steps:84,turns:30,dead_ends:7,start_col:0,exit_col:22},route:[[0,0],[0,3.1],[13.8462,3.1],[27.6923,3.1],[41.5385,3.1],[55.3846,3.1],[55.3846,5.425],[55.3846,7.75],[41.5385,7.75],[27.6923,7.75],[27.6923,10.075],[27.6923,12.4],[41.5385,12.4],[55.3846,12.4],[55.3846,14.725],[55.3846,17.05],[41.5385,17.05],[27.6923,17.05],[13.8462,17.05],[0,17.05],[-13.8462,17.05],[-27.6923,17.05],[-27.6923,14.725],[-27.6923,12.4],[-41.5385,12.4],[-55.3846,12.4],[-55.3846,10.075],[-55.3846,7.75],[-41.5385,7.75],[-27.6923,7.75],[-27.6923,5.425],[-27.6923,3.1],[-41.5385,3.1],[-55.3846,3.1],[-69.2308,3.1],[-83.0769,3.1],[-96.9231,3.1],[-110.7692,3.1],[-124.6154,3.1],[-138.4615,3.1],[-152.3077,3.1],[-166.1538,3.1],[-180,3.1],[-193.8462,3.1],[-193.8462,5.425],[-193.8462,7.75],[-207.6923,7.75],[-221.5385,7.75],[-221.5385,5.425],[-221.5385,3.1],[-235.3846,3.1],[-249.2308,3.1],[-249.2308,5.425],[-249.2308,7.75],[-263.0769,7.75],[-276.9231,7.75],[-276.9231,10.075],[-276.9231,12.4],[-276.9231,14.725],[-276.9231,17.05],[-263.0769,17.05],[-249.2308,17.05],[-249.2308,14.725],[-249.2308,12.4],[-235.3846,12.4],[-221.5385,12.4],[-207.6923,12.4],[-193.8462,12.4],[-180,12.4],[-166.1538,12.4],[-166.1538,14.725],[-166.1538,17.05],[-152.3077,17.05],[-138.4615,17.05],[-124.6154,17.05],[-110.7692,17.05],[-110.7692,14.725],[-110.7692,12.4],[-96.9231,12.4],[-83.0769,12.4],[-83.0769,14.725],[-83.0769,17.05],[-69.2308,17.05],[-55.3846,17.05],[-55.3846,19.675],[-55.3846,23.8]],base_stl:"golden_onion_onderkant.stl",cap_stl:"golden_onion_bovenkap.stl",file:"./assets/golden_onion.bin?v=000a7236bd"};var E=[{en:"You solved the puzzle. With us, you never have to.",nl:"Jij loste de puzzel op. Bij ons hoeft dat nooit."},{en:"The hardest part of buying onions should be opening this one.",nl:"Het moeilijkste aan uien kopen zou deze openmaken moeten zijn."},{en:"Sorting onions shouldn’t be a maze. We now do it in-house.",nl:"Uien sorteren hoort geen doolhof te zijn. Wij doen het nu zelf."},{en:"We love a good puzzle. Just not in your supply chain.",nl:"We houden van een goede puzzel. Alleen niet in jouw keten."},{en:"Layers of quality. Zero layers of hassle.",nl:"Lagen van kwaliteit. Nul lagen gedoe."},{en:"No more puzzling over supply. Sorted, packed & exported by Wisse Onions.",nl:"Geen gepuzzel meer over levering. Gesorteerd, verpakt en geëxporteerd door Wisse Onions."},{en:"Tough to crack. Our sorting & packing takes zero guesswork.",nl:"Lastig te kraken. Ons sorteren en verpakken kent nul giswerk."},{en:"You found the core. Meet ours: in-house sorting & packing in the Netherlands.",nl:"Je vond de kern. Dit is de onze: zelf sorteren en verpakken in Nederland."},{en:"Twist, slide, done. That’s how easy ordering Dutch onions should be.",nl:"Draaien, schuiven, klaar. Zo makkelijk hoort uien bestellen te zijn."},{en:"Every layer counts. Now sorted and packed under our own roof.",nl:"Elke laag telt. Nu gesorteerd en verpakt onder ons eigen dak."}];var ee={geel:"Geel",rood:"Rood"},z={geel:60,rood:40},D=z.geel+z.rood,S=5,R=[{id:"rolletje",name:"Gewoon kaartje",count:D-S,desc:"Zit om het pepermuntrolletje. Met de uitspraak en de QR-code.",alt:"Een rol met oranje bandje naast het uitgerolde kaartje."},{id:"golden",name:"Gouden kaartje",count:S,desc:"Zit in 5 van de 100 uien. Inleveren op de stand is prijs.",alt:"Een goudkleurig winkaartje boven op een gewoon kaartje."}];var te=[{id:"mix",name:"Gemengd",tag:"Ons voorstel",why:"De hoofdprijs haalt een prospect naar Kapelle.",items:[["1×","Weekend Zeeland voor twee, met bezoek aan de paklijn in Kapelle",500],["1×","Gietijzeren pan met recept voor uiensoep",250],["1×","Koksmes met naam gegraveerd",200],["2×","Diner voor twee in eigen stad, € 150 per stuk",300],["","Verzenden en inpakken",250]]},{id:"gelijk",name:"Vijf gelijke prijzen",tag:"Simpelst",why:"Iedere winnaar krijgt hetzelfde. Eén bestelling, geen discussie.",items:[["5×","Koksmes met naam gegraveerd en snijplank, € 250 per set",1250],["","Verzenden en inpakken",250]]},{id:"hoofd",name:"Eén grote prijs",tag:"Meeste aandacht",why:"Een hoofdprijs die je groot op de stand kunt zetten.",items:[["1×","Pizzaoven voor buiten",600],["2×","Koptelefoon met ruisonderdrukking, € 225 per stuk",450],["2×","Diner voor twee in eigen stad, € 100 per stuk",200],["","Verzenden en inpakken",250]]}],we=[{name:"100 uien printen",low:600,high:1200,note:"Eigen raming: € 6 tot € 12 per stuk"},{name:"Kaartjes",low:50,high:80,note:"95 gewone en 5 gouden"},{name:"Pepermunt met eigen wikkel",low:150,high:250,note:"Meestal vanaf 250 rolletjes"},{name:"Vijf prijzen",low:1500,high:1500,note:"Budget inclusief verzenden"}];var ne={quote:0,color:"geel",mode:"skin",set:0},W=e=>"€ "+Math.round(e).toLocaleString("nl-NL"),oe=(e,t)=>e===t?W(e):W(e)+" – "+W(t);var re=()=>we.reduce(([e,t],n)=>[e+n.low,t+n.high],[0,0]);var H="#201d18";var I="#ed741a",P=e=>String(e).replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"})[t]),f=(e,t,n,i,c=i)=>`<use href="#${e}" xlink:href="#${e}" x="${t}" y="${n}" width="${i}" height="${c}"/>`,Q=(e,t,n,i=!1)=>f(i?"light-logo":"wisse-logo",e,t,n,n*269/648),ae=(e,t,n)=>f("contact-qr",e,t,n),d=(e,t,n,i,c=H,p="start",L=0,M=650)=>`<text font-family="Arial, Helvetica, sans-serif" font-weight="${M}" letter-spacing="${L}" font-size="${i}" fill="${c}" text-anchor="${p}" x="${t}" y="${n}">${P(e)}</text>`,se=(e,t,n,i,c,p=1)=>`<path d="M${e} ${t} L${n} ${i}" fill="none" stroke="${c}" stroke-width="${p}"/>`;function ie(e){return[...e].reduce((t,n)=>t+(/[ilIjt ,.:'’]/.test(n)?.3:/[mwMW@—]/.test(n)?.91:/[A-ZQO&]/.test(n)?.76:.565),0)}function le(e,t,n,i,c,p,L=H,M=!1){let N=e.split(" "),v=N.length,B=1/0,x,y;for(let s=p;s>=12;s-=.5){let C=Math.floor(c/(s*1.14)),J=new Map([[0,{cost:0,lines:[]}]]);for(let j=1;j<=C;j++){let u=new Map;for(let[h,$]of J)for(let l=h+1;l<=v;l++){let q=N.slice(h,l).join(" "),X=ie(q)*s/i;if(X>1)break;let me=l===v&&h===v-1,ge=(1-X)**2+(me?.55:0)+(N[l-1]==="Wisse"?1:0)+(/[.,:]$/.test(q)?0:.075),F=$.cost+ge;(!u.has(l)||u.get(l).cost>F)&&u.set(l,{cost:F,lines:[...$.lines,q]})}if(u.has(v)){let h=u.get(v),$=(p-s)/p*2.35+h.cost/j+.08*j;$<B&&(B=$,x=h.lines,y=s)}J=u}}x||(x=[e],y=Math.min(12,i/ie(e)));let Y=y*1.14,fe=n-Y*(x.length-1)/2+y*.33;return`<text class="paper-copy" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="${y}" fill="${L}" text-anchor="${M?"middle":"start"}">${x.map((s,C)=>`<tspan x="${t}" y="${(fe+C*Y).toFixed(2)}">${P(s)}</tspan>`).join(" ")}</text>`}function ve(e){return`
     <g transform="rotate(-5 340 177)">
       <g filter="url(#shadow-paper)">
         <path d="M120 59 Q146 69 242 68 H597 L597 273 H199 Q144 272 120 265Z" fill="url(#sheet)"/>
         <path d="M120 59 Q146 69 242 68 H597" fill="none" stroke="#fff" stroke-width="2.5"/>
         <path d="M120 59 Q146 69 242 68 H597 L597 273 H199 Q144 272 120 265Z" fill="url(#curl)"/>
-        <path d="M588 68h9v205h-9z" fill="${b}"/>
+        <path d="M588 68h9v205h-9z" fill="${I}"/>
       </g>
-      ${A(172,88,124)}
-      ${l("DUTCH ONIONS",563,105,12,"#946036","end",1.8)}
-      ${N(e,173,186,266,92,25)}
-      ${O(174,240,240,240,b,3)}
-      ${l("rinus@wiscomex.com",255,245,14,"#635646","start",.1,500)}
-      ${C(458,122,109)}
-      ${l("CONTACT",512,249,12,u,"middle",2)}
+      ${Q(172,88,124)}
+      ${d("DUTCH ONIONS",563,105,12,"#946036","end",1.8)}
+      ${le(e,173,186,266,92,25)}
+      ${se(174,240,240,240,I,3)}
+      ${d("rinus@wiscomex.com",255,245,14,"#635646","start",.1,500)}
+      ${ae(458,122,109)}
+      ${d("CONTACT",512,249,12,H,"middle",2)}
     </g>
     <g filter="url(#shadow-paper)" transform="rotate(10 100 171)">
       <path d="M54 68 Q54 45 97 45 Q140 45 140 68 V272 C139 293 55 293 54 272Z" fill="url(#rolled)"/>
@@ -616,87 +565,41 @@ dialog .section-top {padding:0 0 14px 5px}
       <ellipse cx="97" cy="66" rx="38.5" ry="14.4" fill="url(#tunnel)"/>
       <path d="M135 65 C136 82 54 84 60 64 Q63 53 99 53 C145 53 144 77 94 77 C54 77 53 54 101 55 C142 56 135 75 93 75" stroke="#e9ddc9" stroke-width="1.7" fill="none"/>
       <path d="M54 136 C55 155 139 155 140 136 V203 C139 222 55 222 54 203Z" fill="url(#sleeve)"/>
-      ${E("light-mark",80,157,34,41)}
-    </g>`}function je(e){return`
-  <g filter="url(#shadow-paper)">
-    <g transform="matrix(1 -.16 0 1 43 70)">
-      <path d="M0 0 H181 V237 H0Z" fill="url(#fold-left)"/>
-      ${A(18,19,119)}
-      ${O(19,87,64,87,b,3)}
-      ${N(e,18,151,141,108,20)}
-      ${l("THE NETHERLANDS",18,219,10,"#88552c","start",1.15)}
-    </g>
-    <g transform="matrix(1 .205 0 1 224 41.04)">
-      <path d="M0 0 H174 V237 H0Z" fill="url(#fold-orange)"/>
-      ${E("light-mark",57,27,60,74)}
-      ${l("SORTED &",87,143,20,"#fff","middle",.5,800)}
-      ${l("PACKED",87,167,20,"#fff","middle",.5,800)}
-      ${l("IN KAPELLE",87,206,12,"#fff","middle",1.7,700)}
-    </g>
-    <g transform="matrix(1 -.16 0 1 398 76.71)">
-      <path d="M0 0 H194 V237 H0Z" fill="url(#fold-right)"/>
-      ${l("LET’S TALK",97,39,14,u,"middle",1.6)}
-      ${C(36,51,122)}
-      ${l("Rinus Wisse",97,194,16,u,"middle")}
-      ${l("rinus@wiscomex.com",97,213,13,u,"middle",0,500)}
-    </g>
-  </g>`}function Me(e){return`
+      ${f("light-mark",80,157,34,41)}
+    </g>`}function xe(e){return`
    <g transform="translate(68 68) rotate(-8 205 96)" filter="url(#shadow-paper)">
      <rect x="0" y="0" width="460" height="197" fill="#f3ede1"/>
      <rect x="0" y="0" width="460" height="197" fill="#fffefa" transform="rotate(5 81 200)"/>
-     ${A(14,20,115)}
-     <path d="M451 0h9v197h-9z" fill="${b}"/>
+     ${Q(14,20,115)}
+     <path d="M451 0h9v197h-9z" fill="${I}"/>
    </g>
    <g transform="rotate(5 323 166)" filter="url(#shadow-paper)">
      <rect x="87" y="65" width="480" height="203" rx="3" fill="url(#foil)"/>
      <rect x="97" y="75" width="460" height="183" rx="1" fill="none" stroke="#845013" stroke-width="1.6"/>
      <rect x="101" y="79" width="452" height="175" fill="none" stroke="#fffae5" stroke-width=".8"/>
-     ${E("ink-mark",117,92,32,39)}
-     ${l("GOLDEN ONION",158,120,26,"#482b13","start",.75,900)}
-     ${N(e,119,166,251,68,20,"#472b18")}
-     ${O(119,208,382,208,"#95612c",1)}
-     ${l("YOU WIN   /   HALL 3.2",119,235,14,"#472b18","start",1.9,800)}
+     ${f("ink-mark",117,92,32,39)}
+     ${d("GOLDEN ONION",158,120,26,"#482b13","start",.75,900)}
+     ${le(e,119,166,251,68,20,"#472b18")}
+     ${se(119,208,382,208,"#95612c",1)}
+     ${d("YOU WIN   /   HALL 3.2",119,235,14,"#472b18","start",1.9,800)}
      <path d="M406 82v171" stroke="#88521f" stroke-width="1.3" stroke-dasharray="4 5"/>
-     ${C(423,111,114)}
-     ${l("WISSE ONIONS",480,101,10,"#472b18","middle",1.2)}
-     ${l("CONTACT",480,241,11,"#472b18","middle",1.2)}
-   </g>`}function Le(e){return`
-    <g filter="url(#shadow-paper)">
-      <path d="M116 57 L329 35 L490 243 L311 284 L145 291Z" fill="#aa9678"/>
-      <g transform="matrix(1 -.14 0 1 124 64)">
-        <path d="M0 0H198V247H0Z" fill="url(#fold-ink)"/>
-        ${A(21,24,138,!0)}
-        ${O(22,99,66,99,"#fc9139",3.3)}
-        ${N(e,21,166,149,117,21,qe)}
-      </g>
-      <g transform="matrix(1 .14 0 1 322 36.28)">
-        <path d="M0 0H198V247H0Z" fill="url(#fold-right)"/>
-        <path d="M0 235H198V247H0Z" fill="${b}"/>
-        ${l("Rinus Wisse",99,39,21,u,"middle")}
-        ${l("rinus@wiscomex.com",99,60,14,u,"middle",0,500)}
-        ${C(35,72,128)}
-        ${l("GET IN TOUCH",99,217,12,"#78401d","middle",1.6)}
-      </g>
-    </g>`}function Te(e){return`
-    <g filter="url(#shadow-paper)">
-      <circle cx="441" cy="170" r="127" fill="#d6b98c"/>
-      <circle cx="441" cy="167" r="127" fill="url(#fold-ink)"/>
-      <circle cx="441" cy="167" r="118" fill="none" stroke="#d89152" stroke-width="1.6"/>
-      ${l("CONTACT",441,83,14,"#ffb476","middle",2.4)}
-      ${C(374,99,134)}
-      ${l("Rinus Wisse",441,258,16,"#fff","middle",.35)}
+     ${ae(423,111,114)}
+     ${d("WISSE ONIONS",480,101,10,"#472b18","middle",1.2)}
+     ${d("CONTACT",480,241,11,"#472b18","middle",1.2)}
+   </g>`}function de(){return`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Pepermuntrolletje met een wikkel in de stijl van Wisse Onions" class="paper-art" viewBox="0 0 640 350" width="640" height="350">
+    <g filter="url(#shadow-paper)" transform="rotate(-7 320 175)">
+      <path d="M84 121 L62 112 Q50 175 62 238 L84 229Z M556 121 L578 112 Q590 175 578 238 L556 229Z" fill="url(#roll-end)"/>
+      <rect x="80" y="112" width="480" height="126" rx="9" fill="url(#roll-body)"/>
+      <rect x="80" y="112" width="58" height="126" rx="9" fill="url(#roll-band)"/>
+      <rect x="502" y="112" width="58" height="126" rx="9" fill="url(#roll-band)"/>
+      ${f("light-mark",93,155,32,39)}
+      ${f("light-mark",515,155,32,39)}
+      ${Q(205,127,196)}
+      ${d("SORTED & PACKED IN ZEELAND",320,225,11,"#7b4b22","middle",2)}
     </g>
-    <g filter="url(#shadow-paper)" transform="rotate(-6 198 174)">
-      <circle cx="198" cy="177" r="127" fill="#c1a982"/>
-      <circle cx="198" cy="174" r="127" fill="url(#sheet)"/>
-      <circle cx="198" cy="174" r="117" stroke="#ec842f" stroke-width="2" fill="none"/>
-      ${A(134,81,128)}
-      ${N(e,198,190,180,99,21,u,!0)}
-      ${O(174,254,222,254,b,3)}
-    </g>`}var He={rolletje:Se,harmonica:je,golden:Me,gevouwen:Le,medaillon:Te};function Q(e,t){return`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="${X(e.alt+" "+t)}" class="paper-art" viewBox="0 0 640 350" width="640" height="350">${He[e.id](t)}</svg>`}var o={...ue,mode:"skin",open:!1},oe=W,a=e=>document.getElementById(e),i=(e,t)=>{a(e).textContent=t},U=e=>e.toLocaleString("nl-NL",{maximumFractionDigits:2}),ee=(e,t)=>H(e)+" – "+H(t),w=a("detail"),G=o.paper,v=0,K="";function ne(){let e=he(o),t=k[o.model],n=oe[o.model],r=x[o.paper],s=J[o.mint],c=g[o.quote].en,d=t.name+" · "+F[o.color].toLowerCase()+" · Ø "+n.outer_diam_mm+" × "+U(n.total_height_mm)+" mm",m=r.name+" · "+T(r,t),p=o.qty+" stuks · "+s.name;i("selection",d+`
-`+m+`
-`+p),i("s-quote","“"+c+"”"),i("c-print",ee(e.printMin,e.printMax)),i("c-card",H(e.paper)),i("c-mint",H(e.mint)),i("c-total",ee(e.min,e.max)),i("c-unit",I(e.min/o.qty)+" – "+I(e.max/o.qty)+" per stuk");let _=o.model===0&&o.mint!==0;i("fit-note",o.mint===0?"Het kaartje wordt aangepast aan het gekozen formaat.":_?"Compact heeft weinig ruimte. Test de wikkel en het kaartje samen in de proefprint.":"Controleer bij de proefprint of de wikkel en het kaartje samen passen."),K=["Mijn keuze voor de Wisse Onions-puzzelui",d,m,"Uitspraak "+(o.quote+1)+" · “"+c+"”",p,"Raming "+ee(e.min,e.max)+" excl. btw"].join(`
-`),a("wa-btn").href="https://wa.me/?text="+encodeURIComponent(K),i("toast","")}function ie(e){document.querySelectorAll("[data-"+e+"]").forEach(t=>{let n=t.dataset[e]===String(o[e]);t.setAttribute("aria-pressed",String(n)),e==="paper"&&t.closest("article").classList.toggle("selected",n)})}function ke(){let e=x[o.paper],t=g[o.quote];i("chosen-title",e.name),i("chosen-size",T(e,k[o.model])),i("counter","Uitspraak "+(o.quote+1)+" van "+g.length),i("quote-en",t.en),i("quote-nl",t.nl),a("chosen-art").innerHTML=Q(e,t.en)}function ae(e){o.quote=e,ie("quote"),document.querySelectorAll("[data-paper] .art").forEach((t,n)=>{t.innerHTML=Q(x[n],g[e].en)}),ke(),ne()}function we(){let e=x[G],t=g[v];i("detail-title",e.name),a("detail-art").innerHTML=Q(e,t.en),i("detail-count","Uitspraak "+(v+1)+" van "+g.length),i("detail-quote",t.en),i("detail-size",T(e,k[o.model])+" · "+I(e.cost)+" per stuk"),i("choose-detail",G===o.paper&&v===o.quote?"Sluiten":"Kies dit kaartje met deze tekst")}function _e(e){let t=a("pan-area");t.classList.toggle("magnified",e),a("magnify").setAttribute("aria-pressed",String(e)),i("magnify",e?"Verkleinen":"2× vergroten"),t.scrollLeft=(t.scrollWidth-t.clientWidth)/2,t.scrollTop=(t.scrollHeight-t.clientHeight)/2}a("magnify").onclick=()=>_e(!a("pan-area").classList.contains("magnified"));function xe(e){G=e,v=o.quote,we(),w.showModal(),_e(!1)}a("chosen-art").onclick=()=>xe(o.paper);w.querySelector(".close").onclick=()=>w.close();w.onclick=e=>{e.target===w&&w.close()};a("choose-detail").onclick=()=>{o.paper=G,ie("paper"),ae(v),w.close()};document.querySelectorAll("[data-zoom]").forEach(e=>e.onclick=()=>xe(+e.dataset.zoom));document.querySelectorAll("[data-cycle]").forEach(e=>e.onclick=()=>{let t=+e.dataset.cycle,n=g.length;w.open?(v=(v+t+n)%n,we()):ae((o.quote+t+n)%n)});a("all-quotes").onclick=()=>{let e=a("quotes-grid");e.hidden=!e.hidden,a("all-quotes").setAttribute("aria-expanded",String(!e.hidden)),i("all-quotes",e.hidden?"Toon alle 10 uitspraken ↓":"Verberg de uitspraken ↑")};var z=a("product-image"),te=a("model"),P=a("viewport"),V,Z,S=!1,D=0;function ve(e=""){++D,S=!1,z.hidden=!1,te.hidden=!0,a("turn").setAttribute("aria-pressed","false"),a("turn").querySelector("span").textContent="Draai 360°",i("viewer-status",e)}var ge=()=>ve("Draaien is hier niet beschikbaar. Je kunt de ui wel openen en alle ontwerpen bekijken.");function re(){let e=oe[o.model],t="assets/views/"+o.color+"-"+o.mode+(o.open?"-"+(o.model+1):"")+".webp";z.dataset.source!==t&&(z.setAttribute("src",t),z.dataset.source=t),z.alt=(o.open?"Geopende":"Gesloten")+" puzzelui · "+k[o.model].name+" · "+F[o.color]+(o.mode==="skin"?" met schil":" in effen kunststof"),P.style.setProperty("--scale",String([.87,1,1.055][o.model])),i("open",o.open?"Sluit de ui":"Open de ui"),a("open").setAttribute("aria-pressed",String(o.open)),i("material-note",o.mode==="skin"?"De schil is een kleurvoorbeeld. Kies 3D-print voor het effect van effen kunststof.":"Effen kunststof in één kleur. De laagjes en de glans hangen af van de printer en het materiaal."),i("chamber","Binnenruimte Ø "+U(e.cavity_diam_mm)+" × "+U(e.cavity_height_mm)+" mm"),i("measurements","Hoogte "+U(e.total_height_mm)+" mm · geschatte puzzeltijd "+k[o.model].seconds+"."),a("base").href="stl/"+e.base_stl,a("cap").href="stl/"+e.cap_stl,S&&le()}async function le(e=!1){let t=++D;S=!0,V||i("viewer-status","3D-model laden…");try{if(Z??(Z=import("./assets/viewer.js?v=676a50eb70").then(s=>s.viewer(te,ge))),V=await Z,t!==D)return;let r=oe[o.model];if(await V.draw(r,{...o},e),t!==D)return;te.hidden=!1,V.resize(),z.hidden=!0,a("turn").setAttribute("aria-pressed","true"),a("turn").querySelector("span").textContent="Terug naar beeld",i("viewer-status","Sleep om te draaien. Gebruik twee vingers of het muiswiel om in te zoomen.")}catch{if(t!==D)return;Z=null,ge()}}a("turn").onclick=()=>{S?ve():le(!0)};var q;P.addEventListener("pointerdown",e=>{S||(q=[e.clientX,e.clientY])});P.addEventListener("pointermove",e=>{if(!q||S)return;let t=e.clientX-q[0],n=e.clientY-q[1];Math.abs(t)>10&&Math.abs(t)>Math.abs(n)&&(q=null,le(!0))});for(let e of["pointerup","pointercancel","pointerleave"])P.addEventListener(e,()=>{q=null});a("open").onclick=()=>{o.open=!o.open,re()};for(let e of["color","mode","model","paper","quote","mint","qty"])document.querySelectorAll("[data-"+e+"]").forEach(t=>t.onclick=()=>{if(e==="quote"){ae(+t.dataset.quote),a("tekst").scrollIntoView?.({block:"start"});return}o[e]=typeof o[e]=="number"?Number(t.dataset[e]):t.dataset[e],ie(e),["model","color","mode"].includes(e)&&re(),e==="model"&&document.querySelectorAll("[data-paper] .size").forEach((n,r)=>{n.textContent=T(x[r],k[o.model])}),(e==="paper"||e==="model")&&ke(),ne()});a("copy-btn").onclick=async()=>{try{await navigator.clipboard.writeText(K),i("toast","Keuze gekopieerd.")}catch{let e=document.createElement("textarea");e.value=K,e.setAttribute("aria-label","Kopieer deze keuze"),a("toast").replaceChildren(e),e.select(),document.execCommand?.("copy")&&i("toast","Keuze gekopieerd.")}};re();ne();})();
+  </svg>`}var ye={rolletje:ve,golden:xe};function Z(e,t){return`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="${P(e.alt+" "+t)}" class="paper-art" viewBox="0 0 640 350" width="640" height="350">${ye[e.id](t)}</svg>`}var o={...ne,open:!1},$e=_,r=e=>document.getElementById(e),a=(e,t)=>{r(e).textContent=t},k=r("detail"),A="";function ze(e){document.querySelectorAll("[data-"+e+"]").forEach(t=>t.setAttribute("aria-pressed",String(t.dataset[e]===String(o[e]))))}function pe(){let e=E[o.quote].en,t=te[o.set],n=[D+" uien: "+z.geel+" geel, "+z.rood+" rood",S+" gouden kaartjes","Prijzen: "+t.name.toLowerCase()];a("selection",n.join(`
+`)),a("s-quote","“"+e+"”"),A=["Golden Onion · Wisse Onions",...n,...t.items.filter(i=>i[0]).map(i=>"- "+i[0]+" "+i[1]),"Uitspraak "+(o.quote+1)+": “"+e+"”","Raming "+oe(...re())].join(`
+`),r("wa-btn").href="https://wa.me/?text="+encodeURIComponent(A),a("toast","")}function be(){document.querySelectorAll("[data-art]").forEach(e=>{e.dataset.art!=="wikkel"&&(e.innerHTML=Z(R[+e.dataset.art],E[o.quote].en))})}function ue(e){let t=r("pan-area");t.classList.toggle("magnified",e),r("magnify").setAttribute("aria-pressed",String(e)),a("magnify",e?"Verkleinen":"2× vergroten"),t.scrollLeft=(t.scrollWidth-t.clientWidth)/2,t.scrollTop=(t.scrollHeight-t.clientHeight)/2}r("magnify").onclick=()=>ue(!r("pan-area").classList.contains("magnified"));document.querySelectorAll("[data-zoom]").forEach(e=>e.onclick=()=>{let t=R[+e.dataset.zoom];a("detail-title",t?t.name:"Wikkel om het pepermunt"),r("detail-art").innerHTML=t?Z(t,E[o.quote].en):de(),k.showModal(),ue(!1)});k.querySelector(".close").onclick=()=>k.close();k.onclick=e=>{e.target===k&&k.close()};var m=r("product-image"),G=r("model"),K=r("viewport"),O,T,w=!1,b=0;function he(e=""){++b,w=!1,m.hidden=!1,G.hidden=!0,r("turn").setAttribute("aria-pressed","false"),r("turn").querySelector("span").textContent="Draai 360°",a("viewer-status",e)}var ce=()=>he("Draaien is hier niet beschikbaar. Je kunt de ui wel openen en alle ontwerpen bekijken.");function V(){let e="assets/views/"+o.color+"-"+o.mode+(o.open?"-open":"")+".webp";m.dataset.source!==e&&(m.setAttribute("src",e),m.dataset.source=e),m.alt=(o.open?"Geopende":"Gesloten")+" puzzelui · "+ee[o.color]+(o.mode==="skin"?" met schil":" in effen kunststof"),a("open",o.open?"Sluit de ui":"Open de ui"),r("open").setAttribute("aria-pressed",String(o.open)),a("material-note",o.mode==="skin"?"De schil is een kleurvoorbeeld. Kies 3D-print voor het effect van effen kunststof.":"Effen kunststof in één kleur. De laagjes en de glans hangen af van de printer en het materiaal."),w&&U()}async function U(e=!1){let t=++b;w=!0,O||a("viewer-status","3D-model laden…");try{if(T??(T=import("./assets/viewer.js?v=3ab97e0c6f").then(i=>i.viewer(G,ce))),O=await T,t!==b||(await O.draw($e,{...o},e),t!==b))return;G.hidden=!1,O.resize(),m.hidden=!0,r("turn").setAttribute("aria-pressed","true"),r("turn").querySelector("span").textContent="Terug naar beeld",a("viewer-status","Sleep om te draaien. Gebruik twee vingers of het muiswiel om in te zoomen.")}catch{if(t!==b)return;T=null,ce()}}r("turn").onclick=()=>{w?he():U(!0)};var g;K.addEventListener("pointerdown",e=>{w||(g=[e.clientX,e.clientY])});K.addEventListener("pointermove",e=>{if(!g||w)return;let t=e.clientX-g[0],n=e.clientY-g[1];Math.abs(t)>10&&Math.abs(t)>Math.abs(n)&&(g=null,U(!0))});for(let e of["pointerup","pointercancel","pointerleave"])K.addEventListener(e,()=>{g=null});r("open").onclick=()=>{o.open=!o.open,V()};for(let e of["color","mode","quote","set"])document.querySelectorAll("[data-"+e+"]").forEach(t=>t.onclick=()=>{o[e]=typeof o[e]=="number"?Number(t.dataset[e]):t.dataset[e],ze(e),(e==="color"||e==="mode")&&V(),e==="quote"&&be(),pe()});r("copy-btn").onclick=async()=>{try{await navigator.clipboard.writeText(A),a("toast","Keuze gekopieerd.")}catch{let e=document.createElement("textarea");e.value=A,e.setAttribute("aria-label","Kopieer deze keuze"),r("toast").replaceChildren(e),e.select(),document.execCommand?.("copy")&&a("toast","Keuze gekopieerd.")}};V();pe();})();
 </script>
 </body>
 </html>

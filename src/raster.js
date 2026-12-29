@@ -1,7 +1,7 @@
 // Orthogonal axes in millimetres. Use a small CPU depth buffer so the model
 // still rotates in in-app browsers and preview panes that disable WebGL.
 const rad = Math.PI / 180;
-const palette={geel:[190,120,51],rood:[124,43,61],wit:[225,213,187]};
+const palette={geel:[190,120,51],rood:[124,43,61]};
 const stride=8;
 export function decode(buffer, info) {
   const view=new DataView(buffer);
@@ -44,12 +44,8 @@ export function paintSurface(diffuse,color) {
   const out=new Uint8ClampedArray(data.length);
   for(let i=0;i<data.length;i+=4) {
     const y=data[i]*.28+data[i+1]*.6+data[i+2]*.12;
-    if(color==='rood') {
-      const k=Math.max(0,y-140);
-      out[i]=.89*y+4;out[i+1]=.23*y+.95*k;out[i+2]=.44*y+.74*k;
-    } else {
-      out[i]=120+y*.79;out[i+1]=98+y*.88;out[i+2]=58+y*1.04;
-    }
+    const k=Math.max(0,y-140);
+    out[i]=.89*y+4;out[i+1]=.23*y+.95*k;out[i+2]=.44*y+.74*k;
   }
   return {width,height,data:out};
 }
@@ -69,7 +65,7 @@ export function raster(width,height,rgba) {
     const {info,parts}=model, move=pose(model,state.progress);
     const h=info.outer_diam_mm+move.z;
     const fraction=move.z/(info.H_core+info.outer_diam_mm*.163);
-    const scale=state.zoom*[.87,1,1.055][state.model];
+    const scale=state.zoom;
     const elevation=(state.tilt+5.5*fraction)*rad;
     const ce=Math.cos(elevation),se=Math.sin(elevation);
     const center=h*(.455+.02*fraction);

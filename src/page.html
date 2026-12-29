@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#faf9f6">
   <title>De puzzelui · Wisse Onions</title>
-  <meta name="description" content="Bekijk de puzzelui voor Fruit Logistica en kies het formaat, het kaartje en de tekst.">
+  <meta name="description" content="De puzzelui en de Golden Onion-actie voor Fruit Logistica 2027.">
   <style>%%CSS%%</style>
 </head>
 <body>
@@ -17,12 +17,12 @@
 </header>
 <main class="wrap">
   <div class="lead">
-    <h1>Stel je puzzelui samen<span>.</span></h1>
-    <a class="skip" href="#kaartjes">Bekijk de 5 kaartjes ↓</a>
+    <h1>Vind de Golden Onion<span>.</span></h1>
+    <p class="intro">100 puzzeluien voor mensen die klant kunnen worden. In 5 ervan zit een gouden kaartje.</p>
   </div>
-  <noscript>Je ziet de standaarduitvoering. Schakel JavaScript in om je keuze te veranderen.</noscript>
+  <noscript>Je ziet de standaardweergave. Schakel JavaScript in om te kiezen en te draaien.</noscript>
   <section id="ui" aria-labelledby="ui-title">
-    <h2 id="ui-title"><span>1</span>Kies de ui</h2>
+    <h2 id="ui-title"><span>1</span>De ui</h2>
     <div class="config">
       <div class="product">
         <div class="stage" id="stage">
@@ -46,87 +46,77 @@
       </div>
       <div class="config-options">
         <div class="colors" id="colors" role="group" aria-label="Kleur van de ui">%%COLORS%%</div>
-        <div class="options" id="models-grid" role="group" aria-label="Formaat en doolhof">%%MODELS%%</div>
-        <div class="size-note"><span id="chamber">%%CHAMBER%%</span>
-          <details class="stls">
-            <summary>Printbestanden</summary>
-            <div><a id="base" download href="stl/optie2_standaard_onderkant.stl">Onderkant</a><a id="cap" download href="stl/optie2_standaard_bovenkap.stl">Bovenkap</a></div>
-          </details>
-        </div>
-        <p id="measurements" class="small">Hoogte 67,8 mm · geschatte puzzeltijd 45–75 sec.</p>
+        <div class="mix" role="img" aria-label="%%MIXLABEL%%">%%MIX%%</div>
+        <dl class="specs">%%SPECS%%</dl>
+        <details class="stls">
+          <summary>Printbestanden</summary>
+          <div><a download href="stl/%%BASE%%">Onderkant</a><a download href="stl/%%CAP%%">Bovenkap</a></div>
+        </details>
+        <p class="small">Digitaal gecontroleerd. Eerst een proefprint: die bepaalt of hij soepel draait en hoe lang de puzzel echt duurt.</p>
       </div>
     </div>
+  </section>
+  <section id="actie" aria-labelledby="action-title">
+    <h2 id="action-title"><span>2</span>Zo werkt het op de stand</h2>
+    <ol class="steps">
+      <li><b>Gegevens achterlaten</b><span>Scan de QR-code bij de bak of vul het in op onze tablet.</span></li>
+      <li><b>Een ui pakken</b><span>Zelf kiezen uit de bak. Van buiten zijn ze allemaal gewoon.</span></li>
+      <li><b>Puzzelen</b><span>Op de stand of later. Wij hebben de oplossing bij de hand.</span></li>
+      <li><b>Goud? Inleveren</b><span>Wij tekenen het kaartje af en sturen de prijs na.</span></li>
+    </ol>
+    <p class="small note">Elk gouden kaartje krijgt een eigen nummer. Zo kan een winnaar die thuis pas klaar is, zich ook nog melden.</p>
+  </section>
+  <section id="prijzen" aria-labelledby="prize-title">
+    <h2 id="prize-title"><span>3</span>Vijf prijzen voor € 1.500</h2>
+    <p class="help">Ideeën om uit te kiezen. De bedragen zijn geschat, inclusief verzenden.</p>
+    <div class="sets" id="sets" role="group" aria-label="Prijzenpakket">%%SETS%%</div>
+    <p class="small note">Verse producten vallen af: die geven gedoe bij de douane buiten de EU.</p>
   </section>
   <section id="kaartjes" aria-labelledby="paper-title">
-    <div class="section-top">
-      <h2 id="paper-title"><span>2</span>Kies het kaartje</h2>
-      <a class="skip" href="#tekst">Andere uitspraak ↓</a>
-    </div>
-    <p class="help">Tik op een kaartje om het te kiezen. Met het vergrootglas zie je de details.</p>
-    <div class="paper-grid" id="cards-grid" role="group" aria-label="Vijf verschillende papiertjes">%%PAPERS%%</div>
-    <p class="small note">De maten passen zich aan de ui aan. De QR-code opent de <a href="%%CONTACT%%" target="_blank" rel="noopener">contactpagina van Wiscomex</a>.</p>
+    <h2 id="paper-title"><span>4</span>In de ui</h2>
+    <div class="paper-grid" id="cards-grid">%%PAPERS%%</div>
+    <p class="small note">Tik op een ontwerp om het te vergroten. De QR-code opent nu de <a href="%%CONTACT%%" target="_blank" rel="noopener">contactpagina van Wiscomex</a>.</p>
   </section>
   <section id="tekst" aria-labelledby="text-title">
-    <h2 id="text-title"><span>3</span>Kies de uitspraak</h2>
-    <div class="statement">
-      <div class="proof">
-        <button type="button" id="chosen-art" class="art" aria-label="Gekozen kaartje vergroten">%%ART%%</button>
-        <div class="caption"><b id="chosen-title">Rolletje</b><span id="chosen-size">85 × 34 mm</span></div>
-      </div>
-      <div class="quote-controls">
-        <div class="pager">
-          <button type="button" data-cycle="-1" aria-label="Vorige uitspraak">←</button>
-          <b id="counter">Uitspraak 1 van 10</b>
-          <button type="button" data-cycle="1" aria-label="Volgende uitspraak">→</button>
-        </div>
-        <blockquote id="quote-en" lang="en" aria-live="polite">%%QUOTE%%</blockquote>
-        <p id="quote-nl">%%NL%%</p>
-        <button type="button" class="text-btn" id="all-quotes" aria-expanded="false" aria-controls="quotes-grid">Toon alle 10 uitspraken ↓</button>
-      </div>
+    <h2 id="text-title"><span>5</span>Kies een uitspraak</h2>
+    <p class="help">De teksten liggen nog niet vast. Je keuze verschijnt meteen op de kaartjes hierboven.</p>
+    <div id="quotes-grid" role="group" aria-label="Uitspraken">%%QUOTES%%</div>
+  </section>
+  <section id="gegevens" aria-labelledby="lead-title">
+    <h2 id="lead-title"><span>6</span>Contactgegevens van iedereen</h2>
+    <div class="leads">
+      <div><h3>Voorstel</h3><p>Een kort formulier in Microsoft Forms, met de QR-code op de bak. De antwoorden komen in één Excel-lijst. Zonder formulier geen ui.</p></div>
+      <div><h3>Vragen</h3><p>Naam, bedrijf, land, e-mail of WhatsApp, en welke uien ze kopen.</p></div>
+      <div><h3>Netjes geregeld</h3><p>Eén regel over wat we met de gegevens doen, plus een apart vinkje voor nieuws en aanbiedingen.</p></div>
     </div>
-    <div id="quotes-grid" hidden>%%QUOTES%%</div>
   </section>
-  <section id="oplage" aria-labelledby="quantity-title">
-    <h2 id="quantity-title"><span>4</span>Pepermunt en aantal</h2>
-    <div id="mints-grid" class="mints" role="group" aria-label="Pepermunt">%%MINTS%%</div>
-    <p class="small" id="fit-note">Controleer bij de proefprint of de wikkel en het kaartje samen passen.</p>
-    <div id="qty-row" class="qty" role="group" aria-label="Aantal uien">%%QTY%%</div>
-  </section>
-  <section id="prijs" class="summary" aria-labelledby="summary-title">
+  <section id="kosten" class="summary" aria-labelledby="summary-title">
     <div class="selected">
-      <h2 id="summary-title">Jouw keuze</h2>
+      <h2 id="summary-title">Jullie keuze</h2>
       <div id="selection" class="choice-text"></div>
       <blockquote id="s-quote" lang="en"></blockquote>
     </div>
-    <div class="totals">
-      <div><span>3D-print</span><strong id="c-print"></strong></div>
-      <div><span>Kaartjes</span><strong id="c-card"></strong></div>
-      <div><span>Pepermunt</span><strong id="c-mint"></strong></div>
-      <div class="total"><span>Raming excl. btw</span><strong id="c-total" aria-live="polite">%%TOTAL%%</strong></div>
-      <p class="small" id="c-unit"></p>
+    <div class="totals">%%COSTS%%
+      <div class="total"><span>Raming samen</span><strong id="c-total">%%TOTAL%%</strong></div>
     </div>
     <div class="actions">
       <a id="wa-btn" target="_blank" rel="noopener" class="orange-button">Deel keuze via WhatsApp</a>
       <button id="copy-btn" type="button" class="light-btn">Kopieer keuze</button>
       <span role="status" id="toast"></span>
     </div>
-    <p class="small estimate">Richtprijzen op basis van de gekozen oplage. De offerte en proefprint moeten prijs, pasvorm en levertijd nog bevestigen.</p>
+    <p class="small estimate">Dit zijn ramingen, geen offertes. Printen, kaartjes en pepermunt zijn exclusief btw. De printprijs is het minst zeker.</p>
+  </section>
+  <section id="planning" aria-labelledby="plan-title">
+    <h2 id="plan-title">Planning</h2>
+    <ol class="plan">%%PLAN%%</ol>
   </section>
 </main>
-<footer class="wrap"><span>Wisse Onions · Fruit Logistica 2027</span><a href="#ui">Terug naar de ui ↑</a></footer>
+<footer class="wrap"><span>Wisse Onions · Fruit Logistica 2027</span><a href="#ui">Terug naar boven ↑</a></footer>
 <dialog id="detail" aria-labelledby="detail-title">
   <div class="dialog-body">
     <div class="section-top"><h2 id="detail-title">Kaartje</h2><button class="close" type="button" aria-label="Sluiten" autofocus>×</button></div>
     <div id="pan-area"><div id="detail-art" class="art"></div></div>
     <button type="button" class="text-btn" id="magnify" aria-pressed="false">2× vergroten</button>
-    <div class="dialog-copy"><div class="pager">
-      <button type="button" data-cycle="-1" aria-label="Vorige uitspraak">←</button>
-      <b id="detail-count"></b>
-      <button type="button" data-cycle="1" aria-label="Volgende uitspraak">→</button>
-    </div>
-    <blockquote lang="en" id="detail-quote" aria-live="polite"></blockquote>
-    <p id="detail-size" class="small"></p>
-    <button class="dark-button" id="choose-detail" type="button">Kies dit kaartje</button></div>
   </div>
 </dialog>
 <script>%%INTERACTION%%</script>
