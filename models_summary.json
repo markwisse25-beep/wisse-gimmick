@@ -1,12 +1,14 @@
 {
   "optie1_compact": {
-    "name": "Optie 1 — Compact (Pocket)",
-    "subtitle": "Handzaam zakformaat, merkbaar uitdagender dan basis",
-    "outer_diam_mm": 52.0,
-    "total_height_mm": 62.0,
-    "cavity_diam_mm": 24.2,
-    "cavity_height_mm": 48.8,
-    "est_weight_g": 47.8,
+    "name": "Optie 1 — Compact (Maat 55)",
+    "subtitle": "Handzaam formaat, realistische kleine ui",
+    "outer_diam_mm": 56.0,
+    "total_height_mm": 59.0,
+    "H_seam": 22.0,
+    "H_core": 28.0,
+    "cavity_diam_mm": 26.2,
+    "cavity_height_mm": 46.8,
+    "est_weight_g": 50.3,
     "maze": {
       "rows": 7,
       "cols": 12,
@@ -17,40 +19,18 @@
       "exit_col": 0
     },
     "base_stl": "optie1_compact_onderkant.stl",
-    "cap_stl": "optie1_compact_bovenkap.stl",
-    "base_mesh": {
-      "triangles": 28416,
-      "degenerate": 0,
-      "non_manifold_edges": 0,
-      "watertight": true,
-      "volume_cm3": 38.06,
-      "size_mm": [
-        53.3,
-        53.3,
-        52.0
-      ]
-    },
-    "cap_mesh": {
-      "triangles": 21120,
-      "degenerate": 384,
-      "non_manifold_edges": 0,
-      "watertight": true,
-      "volume_cm3": 24.08,
-      "size_mm": [
-        53.2,
-        53.2,
-        40.4
-      ]
-    }
+    "cap_stl": "optie1_compact_bovenkap.stl"
   },
   "optie2_standaard": {
-    "name": "Optie 2 — Standaard (Beurs-favoriet)",
-    "subtitle": "Ideale balans: past kaartje + pepermuntje in, 45–75 sec puzzelen",
-    "outer_diam_mm": 60.0,
-    "total_height_mm": 72.0,
-    "cavity_diam_mm": 29.6,
-    "cavity_height_mm": 58.8,
-    "est_weight_g": 70.1,
+    "name": "Optie 2 — Standaard (Maat 65)",
+    "subtitle": "Echte Nederlandse uienmaat, ruim voor kaartje + pepermuntje",
+    "outer_diam_mm": 66.0,
+    "total_height_mm": 70.0,
+    "H_seam": 25.5,
+    "H_core": 34.0,
+    "cavity_diam_mm": 31.6,
+    "cavity_height_mm": 56.3,
+    "est_weight_g": 79.7,
     "maze": {
       "rows": 9,
       "cols": 14,
@@ -61,40 +41,18 @@
       "exit_col": 2
     },
     "base_stl": "optie2_standaard_onderkant.stl",
-    "cap_stl": "optie2_standaard_bovenkap.stl",
-    "base_mesh": {
-      "triangles": 33024,
-      "degenerate": 0,
-      "non_manifold_edges": 0,
-      "watertight": true,
-      "volume_cm3": 56.72,
-      "size_mm": [
-        61.5,
-        60.2,
-        62.0
-      ]
-    },
-    "cap_mesh": {
-      "triangles": 21120,
-      "degenerate": 384,
-      "non_manifold_edges": 0,
-      "watertight": true,
-      "volume_cm3": 34.45,
-      "size_mm": [
-        61.4,
-        60.1,
-        47.4
-      ]
-    }
+    "cap_stl": "optie2_standaard_bovenkap.stl"
   },
   "optie3_deluxe": {
-    "name": "Optie 3 — Deluxe (Master Puzzle)",
-    "subtitle": "Grotere blikvanger op tafel, extra lastig met veel valstrikken (1,5–2,5 min)",
-    "outer_diam_mm": 68.0,
-    "total_height_mm": 82.0,
-    "cavity_diam_mm": 34.0,
-    "cavity_height_mm": 67.8,
-    "est_weight_g": 99.4,
+    "name": "Optie 3 — Deluxe (Maat 75)",
+    "subtitle": "Grote blikvanger op tafel, extra lastig doolhof met 7 valstrikken",
+    "outer_diam_mm": 76.0,
+    "total_height_mm": 81.0,
+    "H_seam": 29.0,
+    "H_core": 40.0,
+    "cavity_diam_mm": 37.0,
+    "cavity_height_mm": 65.8,
+    "est_weight_g": 118.6,
     "maze": {
       "rows": 11,
       "cols": 16,
@@ -105,30 +63,6 @@
       "exit_col": 14
     },
     "base_stl": "optie3_deluxe_onderkant.stl",
-    "cap_stl": "optie3_deluxe_bovenkap.stl",
-    "base_mesh": {
-      "triangles": 37632,
-      "degenerate": 0,
-      "non_manifold_edges": 0,
-      "watertight": true,
-      "volume_cm3": 80.61,
-      "size_mm": [
-        69.7,
-        69.7,
-        71.0
-      ]
-    },
-    "cap_mesh": {
-      "triangles": 21120,
-      "degenerate": 384,
-      "non_manifold_edges": 0,
-      "watertight": true,
-      "volume_cm3": 48.66,
-      "size_mm": [
-        69.6,
-        69.6,
-        54.4
-      ]
-    }
+    "cap_stl": "optie3_deluxe_bovenkap.stl"
   }
 }
