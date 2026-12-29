@@ -458,82 +458,98 @@ const state = {
 
 // ---------------- Three.js Real STL Viewer ----------------
 const canvas = document.getElementById("viewer-canvas");
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.08;
-
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(32, 1, 1, 700);
-camera.position.set(135, 72, 145);
-
-const controls = new OrbitControls(camera, canvas);
-controls.enableDamping = true;
-controls.dampingFactor = 0.07;
-controls.target.set(0, 38, 0);
-controls.minDistance = 75;
-controls.maxDistance = 260;
-controls.maxPolarAngle = Math.PI * 0.49;
-
-// Warm studio lighting
-scene.add(new THREE.HemisphereLight(0xfff9f0, 0x8a7968, 0.85));
-const keyLight = new THREE.DirectionalLight(0xfff5e6, 1.85);
-keyLight.position.set(90, 140, 100);
-keyLight.castShadow = true;
-keyLight.shadow.mapSize.set(1024, 1024);
-keyLight.shadow.camera.near = 20;
-keyLight.shadow.camera.far = 350;
-keyLight.shadow.camera.left = -80;
-keyLight.shadow.camera.right = 80;
-keyLight.shadow.camera.top = 120;
-keyLight.shadow.camera.bottom = -40;
-keyLight.shadow.bias = -0.0005;
-scene.add(keyLight);
-
-const rimLight = new THREE.DirectionalLight(0xffe0b2, 0.85);
-rimLight.position.set(-100, 70, -80);
-scene.add(rimLight);
-
-// Soft shadow catcher floor
-const floor = new THREE.Mesh(
-  new THREE.PlaneGeometry(400, 400),
-  new THREE.ShadowMaterial({ opacity: 0.22 })
-);
-floor.rotation.x = -Math.PI / 2;
-floor.receiveShadow = true;
-scene.add(floor);
-
-const onionMaterial = new THREE.MeshStandardMaterial({
-  color: COLORS.geel.hex,
-  roughness: 0.44,
-  metalness: 0.03
-});
-
-const loader = new STLLoader();
+let renderer, scene, camera, controls, onionMaterial, loader;
 const cache = {};
 let baseMesh = null;
 let capMesh = null;
 let currentLift = 0;
-let targetLift = 42;
-let capBaseY = 25.5;
+let targetLift = 0;
+let capBaseY = 21.0;
 
-function resize() {
-  const rect = canvas.parentElement.getBoundingClientRect();
-  renderer.setSize(rect.width, rect.height, false);
-  camera.aspect = rect.width / rect.height;
-  camera.updateProjectionMatrix();
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.08;
+
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(32, 1, 1, 700);
+  camera.position.set(135, 72, 145);
+
+  controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.07;
+  controls.target.set(0, 34, 0);
+  controls.minDistance = 75;
+  controls.maxDistance = 260;
+  controls.maxPolarAngle = Math.PI * 0.49;
+
+  scene.add(new THREE.HemisphereLight(0xfff9f0, 0x8a7968, 0.85));
+  const keyLight = new THREE.DirectionalLight(0xfff5e6, 1.85);
+  keyLight.position.set(90, 140, 100);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(1024, 1024);
+  keyLight.shadow.camera.near = 20;
+  keyLight.shadow.camera.far = 350;
+  keyLight.shadow.camera.left = -80;
+  keyLight.shadow.camera.right = 80;
+  keyLight.shadow.camera.top = 120;
+  keyLight.shadow.camera.bottom = -40;
+  keyLight.shadow.bias = -0.0005;
+  scene.add(keyLight);
+
+  const rimLight = new THREE.DirectionalLight(0xffe0b2, 0.85);
+  rimLight.position.set(-100, 70, -80);
+  scene.add(rimLight);
+
+  const floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(400, 400),
+    new THREE.ShadowMaterial({ opacity: 0.22 })
+  );
+  floor.rotation.x = -Math.PI / 2;
+  floor.receiveShadow = true;
+  scene.add(floor);
+
+  onionMaterial = new THREE.MeshStandardMaterial({
+    color: COLORS.geel.hex,
+    roughness: 0.44,
+    metalness: 0.03
+  });
+
+  loader = new STLLoader();
+  const resize = () => {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    renderer.setSize(rect.width, rect.height, false);
+    camera.aspect = rect.width / rect.height;
+    camera.updateProjectionMatrix();
+  };
+  window.addEventListener("resize", resize);
+  resize();
+
+  const animate = () => {
+    requestAnimationFrame(animate);
+    if (capMesh) {
+      currentLift += (targetLift - currentLift) * 0.1;
+      capMesh.position.y = capBaseY + currentLift;
+      baseMesh.rotation.y += 0.0025;
+      capMesh.rotation.y = baseMesh.rotation.y + (currentLift * 0.015);
+    }
+    controls.update();
+    renderer.render(scene, camera);
+  };
+  animate();
+} catch (e) {
+  document.getElementById("viewer-loading").textContent = "3D-weergave vereist WebGL (open in Safari/Chrome).";
 }
-window.addEventListener("resize", resize);
-resize();
 
 function loadSTL(url) {
+  if (!loader) return Promise.reject(new Error("no-webgl"));
   if (cache[url]) return Promise.resolve(cache[url]);
   return new Promise((resolve, reject) => {
     loader.load(url, (geo) => {
       geo.computeVertexNormals();
-      // STL is Z-up, rotate to Y-up for Three.js
       geo.rotateX(-Math.PI / 2);
       cache[url] = geo;
       resolve(geo);
@@ -542,6 +558,7 @@ function loadSTL(url) {
 }
 
 async function loadModel(modelId) {
+  if (!scene) return;
   const m = MODELS.find(x => x.id === modelId);
   const loadingEl = document.getElementById("viewer-loading");
   loadingEl.style.display = "grid";
@@ -575,20 +592,6 @@ async function loadModel(modelId) {
   loadingEl.style.display = "none";
 }
 
-function animate() {
-  requestAnimationFrame(animate);
-  if (capMesh) {
-    currentLift += (targetLift - currentLift) * 0.1;
-    capMesh.position.y = capBaseY + currentLift;
-    // Gentle slow turntable rotation when idle
-    baseMesh.rotation.y += 0.0025;
-    capMesh.rotation.y = baseMesh.rotation.y + (currentLift * 0.015);
-  }
-  controls.update();
-  renderer.render(scene, camera);
-}
-animate();
-
 // ---------------- UI Logic ----------------
 function eur(n) { return "€" + Math.round(n).toLocaleString("nl-NL"); }
 function eurExact(n) { return "€" + n.toFixed(2).replace(".", ","); }
@@ -605,7 +608,7 @@ window.toggleOpen = () => {
 
 window.setColor = (col) => {
   state.color = col;
-  onionMaterial.color.setHex(COLORS[col].hex);
+  if (onionMaterial) onionMaterial.color.setHex(COLORS[col].hex);
   ["geel", "rood", "wit"].forEach(k => {
     document.getElementById("col-" + k).classList.toggle("active", k === col);
   });
