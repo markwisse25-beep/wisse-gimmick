@@ -1,837 +1,702 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="nl">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="robots" content="noindex, nofollow" />
-<title>Wisse Onions — Keuzepagina Beursgimmick Berlijn</title>
-<style>
-  :root {
-    --bg: #faf8f5;
-    --card: #ffffff;
-    --text: #1c1917;
-    --muted: #6b645c;
-    --border: #e7e2da;
-    --accent: #d97706;
-    --accent-dark: #b45309;
-    --accent-soft: #fef3c7;
-    --green: #3f7d20;
-    --radius: 14px;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.5;
-    padding: 20px 16px 100px;
-  }
-  .container { max-width: 880px; margin: 0 auto; }
-  header { margin-bottom: 20px; }
-  .badge {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 700;
-    background: var(--accent-soft);
-    color: var(--accent-dark);
-    padding: 4px 11px;
-    border-radius: 999px;
-    margin-bottom: 8px;
-  }
-  h1 { font-size: clamp(22px, 4vw, 30px); letter-spacing: -0.02em; margin-bottom: 6px; }
-  .intro { color: var(--muted); font-size: 15px; }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#faf9f6">
+  <title>De puzzelui · Wisse Onions</title>
+  <meta name="description" content="Bekijk de puzzelui voor Fruit Logistica en kies het formaat, het kaartje en de tekst.">
+  <style>:root {
+  --bg:#faf9f6; --ink:#24221e; --quiet:#68645e; --line:#dedbd4; --white:#fff;
+  --orange:#f58223; --action:#a94308; --soft:#fff6e9; --round:18px;
+  --studio:radial-gradient(ellipse at 42% 26%,#fffdf7 0%,#f2ede4 51%,#e6ddce 100%);
+  color-scheme:light;
+}
+* {box-sizing:border-box}
+html {scroll-padding:18px; -webkit-text-size-adjust:100%}
+body {
+  margin:0; color:var(--ink); background:var(--bg);
+  font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+[hidden] {display:none!important}
+h1,h2,h3,p,blockquote {margin:0}
+svg,img {display:block}
+a {color:inherit;text-underline-offset:.2em}
+button,summary {font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button {border:none;background:none;padding:0;text-align:inherit}
+button,a { -webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,summary:focus-visible,canvas:focus-visible {outline:3px solid #197189;outline-offset:3px}
+.wrap {width:min(1112px,calc(100% - 88px));margin-inline:auto}
+.masthead,.lead,.section-top,.stage-actions,.caption,.size-note,footer,.totals>div {
+  display:flex;align-items:center;justify-content:space-between;gap:14px
+}
+.masthead {padding:23px 0 20px; border-bottom:1px solid var(--line)}
+.brand svg {width:141px;height:auto}
+.fair {text-align:right;font-size:14px}
+.fair span {display:block;color:var(--quiet);font-size:13px}
+.lead {margin:32px 0 27px;align-items:baseline}
+h1 {font-size:clamp(34px,4.2vw,52px);letter-spacing:-.055em;line-height:1.04;font-weight:740}
+h1 span {color:var(--orange)}
+.skip,.text-btn {color:var(--action);font-size:15px;text-decoration:none;font-weight:660;flex-shrink:0}
+.skip:hover,.text-btn:hover {text-decoration:underline;text-underline-offset:4px}
+h2 {font-size:clamp(22px,2.4vw,27px);line-height:1.22;letter-spacing:-.038em;display:flex;align-items:center;gap:12px}
+h2>span {display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:#27251f;color:white;font-size:15px;font-weight:600}
+section+section {margin-top:42px;padding-top:34px;border-top:1px solid var(--line)}
+.help,.small {color:var(--quiet)}
+.help {margin:10px 0 21px}
+.small {font-size:13px;line-height:1.5}
+.note {margin-top:16px}
+.config,.statement {display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(20px,3vw,42px);margin-top:20px}
+.product {min-width:0}
+.stage,.art {background:var(--studio);overflow:hidden;isolation:isolate;position:relative}
+.stage {height:405px;border-radius:var(--round);display:flex;flex-direction:column;align-items:center;padding:13px 15px 14px}
+.switch {display:inline-flex;position:relative;z-index:2;padding:3px;background:#ffffffbc;border:1px solid #51402920;border-radius:50px}
+.switch button {font-size:13px;font-weight:660;padding:7px 16px;border-radius:22px}
+.switch button[aria-pressed=true] {color:white;background:var(--ink)}
+.stage-actions {align-self:stretch;position:relative;z-index:2;margin-top:auto;pointer-events:none}
+.stage-actions>* {pointer-events:auto}
+.dark-button,.subtle,.orange-button,.light-btn {
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;padding:10px 18px;font-size:14px;font-weight:670;
+  border-radius:24px;text-decoration:none;line-height:1.3
+}
+.dark-button {color:#fff;background:var(--ink)}
+.subtle {background:#fffaf0db;box-shadow:0 1px 3px #24140014}
+.subtle[aria-pressed=true] {background:white}
+.dark-button:hover {background:#47382d}
+.subtle:hover {background:white}
+.viewport {position:absolute;inset:48px 0 30px;display:grid;place-items:center;cursor:grab;user-select:none;touch-action:pan-y}
+.viewport:active {cursor:grabbing}
+.viewport:before {content:'';position:absolute;bottom:2.5%;width:61%;height:13%;max-width:290px;border-radius:100%;background:radial-gradient(closest-side,#714c263d,#745b3a16 66%,transparent)}
+#product-image,#model {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+#product-image {transform:scale(var(--scale,1))}
+#model {touch-action:none;pointer-events:auto;outline-offset:-4px}
+#material-note,#viewer-status,#fit-note {margin-top:9px}
+#viewer-status:empty {display:none}
+.config-options {display:flex;flex-direction:column;gap:17px}
+.colors,.qty {display:flex;gap:9px;flex-wrap:wrap}
+.colors button,.qty button,.pager button,.close {
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;
+  font-size:14px;line-height:1.25;font-weight:620;padding:9px 16px;border-radius:30px;
+  border:1px solid var(--line);background:white
+}
+.colors button[aria-pressed=true],.qty button[aria-pressed=true] {border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
+.swatch {height:19px;width:19px;border-radius:50%;box-shadow:inset 0 0 0 1px #0001}
+[data-color="geel"] .swatch {background:#ce8531}
+[data-color="rood"] .swatch {background:#8c2841}
+[data-color="wit"] .swatch {background:#f4ecd8}
+.options {display:grid;gap:10px}
+.pick,.paper {border:1px solid var(--line);border-radius:16px;background:white;position:relative;transition:border-color .15s,background .15s}
+.pick {display:flex;align-items:center;text-align:left;width:100%;gap:12px;padding:16px}
+.pick .info {display:flex;flex-direction:column;min-width:0;gap:2px}
+.pick b,.paper b {font-weight:680;letter-spacing:-.022em;font-size:17px}
+.pick .price {margin-left:auto;text-align:right;font-size:13px;white-space:nowrap;line-height:1.7}
+.price {color:var(--quiet)}
+.price strong {font-weight:650;color:var(--ink);display:block}
+.pick[aria-pressed=true],.paper.selected,.quote[aria-pressed=true] {border-color:var(--orange);box-shadow:inset 0 0 0 1.2px var(--orange);background:#fff9f1}
+.pick:before,.name-row:before {content:"";flex:none;width:15px;height:15px;border-radius:50%;box-shadow:0 0 0 1.5px #c7c3bb;background:white}
+.pick[aria-pressed=true]:before,.selected .name-row:before {background:var(--orange);box-shadow:inset 0 0 0 3px white,0 0 0 2px var(--orange)}
+.size-note {align-items:baseline;color:var(--quiet);font-size:13px;flex-wrap:wrap;row-gap:8px}
+.stls {color:var(--action)}
+.stls summary {font-weight:630}
+.stls div {display:flex;gap:12px;margin:6px 0}
+.paper-grid {display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.paper {min-width:0;grid-column:span 2;display:grid}
+.paper:nth-child(4) {grid-column:2/span 2}
+.paper-choice {width:100%;height:100%;display:flex;flex-direction:column;align-items:stretch;min-width:0;border-radius:16px;padding:6px}
+.art {display:block;width:100%;border-radius:11px;aspect-ratio:640/350}
+.art>svg {width:100%;height:auto;display:block}
+.paper .art {background:linear-gradient(147deg,#f6f2ec,#e7dfd1)}
+.paper .info {display:flex;flex-direction:column;gap:8px;flex:1;padding:13px 10px 10px}
+.name-row {display:flex;align-items:center;gap:10px}
+.name-row .price {margin-left:auto;font-size:13px;font-weight:600}
+.paper .desc {font-size:14px;line-height:1.45;color:#555048}
+.paper .size {margin-top:auto;color:var(--quiet);font-size:12px}
+.zoom {position:absolute;right:11px;top:11px;width:38px;height:38px;border-radius:50%;color:#362b20;display:grid;place-items:center;background:#fffffff2;box-shadow:0 2px 6px #24160415}
+.zoom:after {content:"";position:absolute;inset:-4px}
+.proof {min-width:0}
+.proof .art {cursor:zoom-in}
+.caption {font-size:14px;margin-top:8px;color:var(--quiet)}
+.caption b {color:var(--ink)}
+.quote-controls {align-self:center;padding:4px}
+.pager {display:flex;align-items:center;gap:16px}
+.pager b {font-size:14px;font-weight:620}
+.pager button,.close {width:44px;padding:0;font-size:20px}
+blockquote {font-family:Georgia,serif;letter-spacing:-.025em;font-size:clamp(23px,2.7vw,32px);line-height:1.2}
+#quote-en {margin-top:20px}
+#quote-nl {margin:11px 0 16px;color:var(--quiet);font-size:15px}
+.text-btn {min-height:40px}
+#quotes-grid {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.quote {border-radius:13px;background:white;border:1px solid var(--line);padding:16px;display:flex;align-items:start;gap:14px;font-size:15px;line-height:1.38}
+.quote span {display:block}
+.quote b {font-weight:640}
+.quote .index {font-variant-numeric:tabular-nums;color:var(--action);font-weight:bold;font-size:13px;margin-top:2px}
+.quote .small {margin-top:5px}
+.mints {display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:21px}
+.qty {margin-top:22px}
+.qty button {padding-inline:19px}
+.summary {padding:30px 32px;border-radius:22px;background:#24231f;color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:20px 50px}
+.summary h2 {margin-bottom:14px}
+.summary .small,.summary .choice-text {color:#d9d5cd}
+.choice-text {font-size:15px}
+#s-quote {font-size:21px;margin-top:15px}
+.totals>div {padding:6px 0;font-size:14px;font-variant-numeric:tabular-nums}
+.totals>div span {color:#e2ddd4}
+.totals>div strong {text-align:right;font-weight:620}
+.totals .total {border-top:1px solid #ffffff3d;margin-top:10px;padding:13px 0 6px;flex-wrap:wrap;gap:3px 14px}
+.total strong {color:#ffac60;letter-spacing:-.03em;font-size:25px}
+.totals .small {text-align:right}
+.actions,.estimate {grid-column:1/-1}
+.actions {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.orange-button {background:#ff953c;color:#241e14}
+.light-btn {color:white;border:1px solid #ffffff66}
+#toast {color:#ffe8ce;font-size:14px}
+footer {padding:28px 0 40px;color:var(--quiet);font-size:13px}
+dialog {width:min(820px,94%);padding:0;border:0;border-radius:20px;box-shadow:0 18px 90px #22160435;color:var(--ink);background:white}
+dialog::backdrop {background:#231e18a8;backdrop-filter:blur(4px)}
+body:has(dialog[open]) {overflow:hidden}
+.dialog-body {padding:18px}
+dialog .section-top {padding:0 0 14px 5px}
+.dialog-copy {display:flex;align-items:center;text-align:center;flex-direction:column;gap:12px;padding:14px 3px 4px}
+.dialog-copy blockquote {max-width:590px;font-size:22px}
+@media (hover:hover) {
+  .pick:hover,.quote:hover,.paper:hover,.colors button:hover,.qty button:hover,.pager button:hover {border-color:#f59849}
+  .zoom:hover {color:var(--action);transform:scale(1.05)}
+}
+@media (max-width:980px) {
+  .wrap {width:calc(100% - 48px)}
+  .config {grid-template-columns:1fr 1.1fr;gap:20px}
+  .paper-grid {gap:12px}
+  .paper .info {padding-inline:8px}
+  .name-row .price {font-size:12px}
+  .pick {padding:13px;gap:10px}
+  .colors button {padding:9px 13px}
+  .config-options {gap:12px}
+  .mints .pick {align-items:start}
+  .mints .pick:before {margin-top:5px}
+}
+@media (min-width:611px) and (max-width:890px) {
+  .paper-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .paper,.paper:nth-child(4) {grid-column:auto}
+  .summary {gap:22px}
+  .pick .price {white-space:normal}
+}
+@media (max-width:790px) {
+  .config,.statement {grid-template-columns:1fr}
+  .stage {height:360px}
+  .options {gap:8px}
+  .mints {grid-template-columns:1fr}
+  .summary {padding:24px;gap:18px;grid-template-columns:1fr}
+  .config-options {gap:15px}
+  .caption {margin:6px 3px 0}
+  .quote-controls {padding:0}
+}
+@media (max-width:610px) {
+  .wrap {width:calc(100% - 32px)}
+  .masthead {padding:17px 0 15px}
+  .brand svg {width:111px}
+  .fair {font-size:13px}
+  .fair span {font-size:11.5px}
+  .lead {flex-direction:column;gap:10px;margin:23px 0 22px}
+  .skip {font-size:14px}
+  .section-top {flex-wrap:wrap;gap:9px}
+  .section-top>.skip {font-size:13px}
+  .help {font-size:14px;margin:10px 0 15px}
+  section+section {margin-top:30px;padding-top:25px}
+  .config,.statement {margin-top:14px;gap:14px}
+  .stage {height:343px;padding:11px}
+  .viewport {inset:42px 0 46px}
+  .switch button {font-size:13px}
+  .dark-button,.subtle {padding:10px 15px}
+  .colors {flex-wrap:nowrap}
+  .colors button {flex:1}
+  .paper-grid,#quotes-grid {grid-template-columns:1fr}
+  .paper,.paper:nth-child(4) {grid-column:auto}
+  .paper .info {padding:13px 12px 10px;gap:6px}
+  .name-row .price {font-size:14px}
+  .pick .info .small {font-size:12.5px}
+  .pick .price {font-size:12px}
+  .pick b,.paper b {font-size:16px}
+  .size-note {font-size:12.5px}
+  .pager {justify-content:space-between}
+  .mints {gap:9px;margin-top:15px}
+  .qty {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .qty button {padding-inline:6px}
+  .actions {display:grid;gap:10px}
+  .summary {padding:20px}
+  .total strong {font-size:23px}
+  .dialog-body {padding:10px}
+  .dialog-copy blockquote {font-size:19px}
+  footer {align-items:start;font-size:12px}
+  footer a {flex-shrink:0}
+}
+@media (max-width:375px) {
+  .wrap {width:calc(100% - 24px)}
+  .colors button {padding-inline:8px}
+  .pick {padding:11px;gap:8px}
+  .pick .price {font-size:11.5px}
+  .stage {height:315px}
+  .dark-button,.subtle {padding-inline:12px}
+  .pager {gap:10px}
+  .config-options .pick .info .small {font-size:11.5px}
+}
+.choice-text {white-space:pre-line}
+#toast textarea {font:inherit;width:100%;min-height:110px}
 
-  section {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 20px;
-    margin-bottom: 18px;
-  }
-  .sec-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-  .step-num {
-    width: 28px; height: 28px; border-radius: 50%;
-    background: var(--accent); color: #fff;
-    font-weight: 800; font-size: 14px;
-    display: grid; place-items: center; flex-shrink: 0;
-  }
-  h2 { font-size: 18px; letter-spacing: -0.01em; }
-  .sec-sub { color: var(--muted); font-size: 13.5px; margin-bottom: 14px; }
-
-  /* 3D Viewer Stage */
-  .viewer-wrap {
-    position: relative;
-    width: 100%;
-    height: 360px;
-    border-radius: 12px;
-    overflow: hidden;
-    background: radial-gradient(circle at 50% 35%, #f5efe6 0%, #e4d9c8 100%);
-    border: 1px solid var(--border);
-    margin-bottom: 14px;
-    touch-action: none;
-  }
-  @media (max-width: 600px) {
-    .viewer-wrap { height: 300px; }
-  }
-  #viewer-canvas { width: 100%; height: 100%; display: block; cursor: grab; }
-  #viewer-canvas:active { cursor: grabbing; }
-  .viewer-hint {
-    position: absolute;
-    top: 10px; left: 12px;
-    font-size: 11.5px; font-weight: 600;
-    background: rgba(28,25,23,0.72); color: #fff;
-    padding: 4px 10px; border-radius: 999px;
-    pointer-events: none;
-  }
-  .viewer-loading {
-    position: absolute; inset: 0;
-    display: grid; place-items: center;
-    font-size: 13.5px; font-weight: 600; color: var(--muted);
-    background: rgba(245,239,230,0.85);
-    pointer-events: none;
-  }
-  .viewer-controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 16px;
-  }
-  .ctrl-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-  .ctrl-btn {
-    border: 1.5px solid var(--border);
-    background: #fff;
-    color: var(--text);
-    padding: 7px 13px;
-    border-radius: 999px;
-    font: inherit; font-size: 13px; font-weight: 700;
-    cursor: pointer;
-    display: inline-flex; align-items: center; gap: 6px;
-  }
-  .ctrl-btn.active {
-    background: #1c1917; color: #fff; border-color: #1c1917;
-  }
-  .swatch {
-    width: 12px; height: 12px; border-radius: 50%; display: inline-block;
-    border: 1px solid rgba(0,0,0,0.2);
-  }
-
-  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  @media (max-width: 680px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
-
-  .opt-card {
-    position: relative;
-    border: 2px solid var(--border);
-    border-radius: 12px;
-    padding: 14px;
-    cursor: pointer;
-    transition: border-color 0.15s, background 0.15s;
-    background: #fff;
-    text-align: left;
-    width: 100%;
-    font: inherit;
-    color: inherit;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .opt-card:hover { border-color: #d6c8b6; }
-  .opt-card.active { border-color: var(--accent); background: #fffbeb; }
-  .rec-tag {
-    position: absolute; top: 10px; right: 10px;
-    font-size: 11px; font-weight: 700;
-    background: var(--green); color: #fff;
-    padding: 2px 8px; border-radius: 999px;
-  }
-  .opt-title { font-weight: 700; font-size: 15px; padding-right: 72px; }
-  .opt-desc { font-size: 13px; color: var(--muted); }
-  .opt-meta {
-    margin-top: auto;
-    padding-top: 8px;
-    border-top: 1px dashed var(--border);
-    font-size: 12.5px;
-    display: flex; flex-direction: column; gap: 2px;
-  }
-  .opt-price { font-weight: 700; color: var(--accent-dark); font-size: 13.5px; margin-top: 4px; }
-  .card-vis {
-    width: 100%;
-    height: 92px;
-    border-radius: 9px;
-    background: #faf6ef;
-    border: 1px solid #ece4d6;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 4px 0 4px;
-    overflow: hidden;
-  }
-  .card-vis svg { height: 78px; width: auto; max-width: 92%; display: block; }
-
-  .quotes-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  @media (max-width: 680px) { .quotes-list { grid-template-columns: 1fr; } }
-  .quote-btn {
-    border: 1.5px solid var(--border);
-    border-radius: 10px; padding: 11px 13px;
-    background: #fff; cursor: pointer;
-    text-align: left; font: inherit; color: inherit;
-  }
-  .quote-btn:hover { border-color: #d6c8b6; }
-  .quote-btn.active { border-color: var(--accent); background: #fffbeb; }
-  .quote-en { font-weight: 700; font-size: 13.5px; margin-bottom: 2px; }
-  .quote-nl { font-size: 12px; color: var(--muted); }
-
-  .card-preview {
-    margin-top: 14px; padding: 14px 16px; border-radius: 12px;
-    background: #fdfbf7; border: 1px solid #e5dccb;
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 14px; flex-wrap: wrap;
-  }
-  .cp-left { flex: 1; min-width: 200px; }
-  .cp-brand { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--accent-dark); text-transform: uppercase; }
-  .cp-quote { font-size: 15px; font-weight: 700; margin: 4px 0; }
-  .cp-foot { font-size: 12px; color: var(--muted); }
-  .cp-qr {
-    width: 54px; height: 54px; border: 1px solid #ddd; border-radius: 6px;
-    background: #fff; display: grid; place-items: center;
-    font-size: 10px; font-weight: 700; color: #555; flex-shrink: 0;
-  }
-
-  .qty-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-  .qty-pill {
-    padding: 8px 16px; border-radius: 999px;
-    border: 1.5px solid var(--border); background: #fff;
-    font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; color: inherit;
-  }
-  .qty-pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-
-  .summary-box {
-    background: #1c1917; color: #faf8f5;
-    border-radius: var(--radius); padding: 20px; margin-top: 18px;
-  }
-  .sum-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; align-items: start; }
-  @media (max-width: 680px) { .sum-grid { grid-template-columns: 1fr; } }
-  .sum-row {
-    display: flex; justify-content: space-between; font-size: 14px;
-    padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.1);
-  }
-  .sum-row:last-child { border-bottom: none; }
-  .sum-label { color: #a8a29e; }
-  .sum-total { font-size: 24px; font-weight: 800; color: #fbbf24; margin-top: 4px; }
-  .sum-per-unit { font-size: 13px; color: #d6d3d1; }
-  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
-  .btn-primary {
-    background: #25d366; color: #052e16; border: none;
-    padding: 12px 18px; border-radius: 10px;
-    font: inherit; font-weight: 800; font-size: 14.5px;
-    cursor: pointer; text-decoration: none;
-    display: inline-flex; align-items: center; gap: 8px;
-  }
-  .btn-secondary {
-    background: rgba(255,255,255,0.12); color: #fff;
-    border: 1px solid rgba(255,255,255,0.2);
-    padding: 12px 16px; border-radius: 10px;
-    font: inherit; font-weight: 600; font-size: 14px; cursor: pointer;
-  }
-  .toast { display: none; margin-top: 10px; font-size: 13px; color: #86efac; font-weight: 600; }
-  .note { font-size: 12px; color: #a8a29e; margin-top: 10px; }
+#measurements {margin-top:-9px}
+#pan-area {overflow:auto;border-radius:12px;overscroll-behavior:contain}
+#pan-area.magnified {max-height:430px;scrollbar-color:#897a67 #f0ece4}
+#pan-area.magnified .art {width:200%}
+#magnify {display:block;min-height:38px;margin-inline:auto;font-size:14px}
+.dialog-copy {padding-top:2px}
+@media (max-width:610px) {#pan-area.magnified {max-height:295px}}
+@media (max-width:385px) {
+  #models-grid .pick b {font-size:15px}
+  .pick .price {font-size:11.5px}
+  #models-grid .info {min-width:0}
+  .size-note {font-size:12px}
+}
 </style>
 </head>
 <body>
-<div class="container">
-  <header>
-    <div class="badge">Fruit Logistica Berlijn · 3–5 feb 2027</div>
-    <h1>Wisse Onions — Beursgimmick Kiezen</h1>
-    <p class="intro">Draai hieronder het echte 3D-printmodel rond, open hem om het doolhof te bekijken en kies het kaartje, de tekst en het pepermuntje.</p>
-  </header>
-
-  <!-- STAP 1: ECHTE 3D VIEWER + 3 ONTWERPEN -->
-  <section>
-    <div class="sec-head">
-      <div class="step-num">1</div>
-      <h2>Bekijk het echte 3D-model &amp; kies het formaat</h2>
-    </div>
-    <p class="sec-sub">Dit is exact het 3D-bestand (STL) dat naar de 3D-printer gaat. Klik op <strong>Openmaken</strong> om het doolhof van binnen te zien.</p>
-
-    <div class="viewer-wrap">
-      <canvas id="viewer-canvas"></canvas>
-      <div class="viewer-hint" id="viewer-label">Sleep om 360° te draaien · Scroll om te zoomen</div>
-      <div class="viewer-loading" id="viewer-loading">3D-model laden…</div>
-    </div>
-
-    <div class="viewer-controls">
-      <div class="ctrl-group">
-        <button type="button" class="ctrl-btn active" id="btn-open" onclick="toggleOpen()">Openmaken (bekijk doolhof)</button>
-      </div>
-      <div class="ctrl-group">
-        <button type="button" class="ctrl-btn active" id="col-geel" onclick="setColor('geel')">
-          <span class="swatch" style="background:#c58632"></span>Gele ui
-        </button>
-        <button type="button" class="ctrl-btn" id="col-rood" onclick="setColor('rood')">
-          <span class="swatch" style="background:#7a2338"></span>Rode ui
-        </button>
-        <button type="button" class="ctrl-btn" id="col-wit" onclick="setColor('wit')">
-          <span class="swatch" style="background:#e8dfd1"></span>Witte ui
-        </button>
-      </div>
-    </div>
-
-    <div class="grid-3" id="models-grid"></div>
-  </section>
-
-  <!-- STAP 2: KAARTJE -->
-  <section>
-    <div class="sec-head">
-      <div class="step-num">2</div>
-      <h2>Kies het papiertje / kaartje erin</h2>
-    </div>
-    <p class="sec-sub">Elk kaartje bevat de gekozen uitspraak, een QR-code (direct naar WhatsApp + contact opslaan) en onze gegevens.</p>
-    <div class="grid-2" id="cards-grid"></div>
-  </section>
-
-  <!-- STAP 3: UITSPRAKEN -->
-  <section>
-    <div class="sec-head">
-      <div class="step-num">3</div>
-      <h2>Kies de uitspraak op het kaartje (10 opties)</h2>
-    </div>
-    <div class="quotes-list" id="quotes-grid"></div>
-    <div class="card-preview">
-      <div class="cp-left">
-        <div class="cp-brand">Wisse Onions · Voorbeeld kaartje</div>
-        <div class="cp-quote" id="preview-quote"></div>
-        <div class="cp-foot" id="preview-card-type"></div>
-      </div>
-      <div class="cp-qr">QR-CODE</div>
-    </div>
-  </section>
-
-  <!-- STAP 4: PEPERMUNT & OPLAGE -->
-  <section>
-    <div class="sec-head">
-      <div class="step-num">4</div>
-      <h2>Pepermuntje &amp; aantal stuks</h2>
-    </div>
-    <div class="grid-3" id="mints-grid"></div>
-    <div style="margin-top: 16px;">
-      <div style="font-size: 13.5px; font-weight: 700; margin-bottom: 4px;">Aantal stuks (advies voor Hal 3.2: 300 stuks):</div>
-      <div class="qty-row" id="qty-row"></div>
-    </div>
-  </section>
-
-  <!-- SAMENVATTING & KOSTEN -->
-  <div class="summary-box">
-    <h2 style="margin-bottom: 12px; font-size: 18px;">Jouw keuze &amp; verwachte kosten</h2>
-    <div class="sum-grid">
-      <div>
-        <div class="sum-row"><span class="sum-label">3D-ontwerp</span><strong id="s-model"></strong></div>
-        <div class="sum-row"><span class="sum-label">Kleur filament</span><strong id="s-color"></strong></div>
-        <div class="sum-row"><span class="sum-label">Kaartje</span><strong id="s-card"></strong></div>
-        <div class="sum-row"><span class="sum-label">Pepermunt</span><strong id="s-mint"></strong></div>
-        <div class="sum-row"><span class="sum-label">Aantal</span><strong id="s-qty"></strong></div>
-        <div class="sum-row"><span class="sum-label">Uitspraak</span><strong id="s-quote" style="text-align:right; max-width:62%;"></strong></div>
-      </div>
-      <div style="background: rgba(255,255,255,0.06); padding: 14px 16px; border-radius: 10px;">
-        <div class="sum-row"><span class="sum-label">3D-print (NL farm)</span><span id="c-print"></span></div>
-        <div class="sum-row"><span class="sum-label">Kaartjes drukken</span><span id="c-card"></span></div>
-        <div class="sum-row"><span class="sum-label">Pepermuntjes</span><span id="c-mint"></span></div>
-        <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.18);">
-          <div style="font-size: 12px; color: #a8a29e;">Verwacht totaal (excl. btw)</div>
-          <div class="sum-total" id="c-total"></div>
-          <div class="sum-per-unit" id="c-unit"></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="actions">
-      <a id="wa-btn" class="btn-primary" target="_blank" rel="noopener">Stuur keuze via WhatsApp naar Mark</a>
-      <button id="copy-btn" class="btn-secondary" type="button">Kopieer keuze als tekst</button>
-    </div>
-    <div id="toast" class="toast">Gekopieerd! Je kunt het nu plakken in WhatsApp of mail.</div>
-    <p class="note">* Richtprijzen op basis van Nederlandse 3D-print farms (snelle levering vóór 3 feb, geen risico op Chinees Nieuwjaar). Definitieve prijs volgt direct uit de offerte.</p>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;overflow:hidden"><defs>
+  <symbol id="wisse-logo" viewBox="629 170 648 269"><path fill="#171813" d="M988.28 245.67L966.45 245.67L966.45 291.74L945.99 260.38L945.53 260.38L924.97 291.86L924.97 245.67L902.79 245.67L902.79 326.10L926.35 326.10L945.53 294.96L964.72 326.10L988.28 326.10L988.28 245.67Z"/><path fill="#171813" d="M1007.22 245.35H1029.51V325.78H1007.22ZZ"/><path fill="#171813" d="M1114.07 300.96L1114.07 300.73C1114.07 285.68 1102.58 279.70 1084.20 275.68C1072.94 273.16 1070.18 271.55 1070.18 267.87L1070.18 267.64C1070.18 264.65 1072.82 262.47 1078.23 262.47C1085.35 262.47 1093.39 265.11 1100.74 270.40L1111.89 254.66C1103.16 247.65 1092.47 243.97 1078.80 243.97C1059.50 243.97 1047.66 254.77 1047.66 269.71L1047.66 269.94C1047.66 286.37 1060.88 291.19 1077.99 295.10C1089.03 297.74 1091.67 299.47 1091.67 302.91L1091.67 303.14C1091.67 306.59 1088.45 308.66 1082.36 308.66C1073.05 308.66 1064.32 305.33 1056.28 299.01L1043.87 313.83C1053.87 322.68 1067.31 327.16 1081.56 327.16C1101.09 327.16 1114.07 317.39 1114.07 300.96Z"/><path fill="#171813" d="M1193.58 300.96L1193.58 300.73C1193.58 285.68 1182.09 279.70 1163.71 275.68C1152.45 273.16 1149.69 271.55 1149.69 267.87L1149.69 267.64C1149.69 264.65 1152.33 262.47 1157.73 262.47C1164.86 262.47 1172.90 265.11 1180.25 270.40L1191.40 254.66C1182.67 247.65 1171.98 243.97 1158.31 243.97C1139.01 243.97 1127.17 254.77 1127.17 269.71L1127.17 269.94C1127.17 286.37 1140.39 291.19 1157.50 295.10C1168.53 297.74 1171.18 299.47 1171.18 302.91L1171.18 303.14C1171.18 306.59 1167.96 308.66 1161.87 308.66C1152.56 308.66 1143.83 305.33 1135.79 299.01L1123.38 313.83C1133.38 322.68 1146.82 327.16 1161.07 327.16C1180.60 327.16 1193.58 317.39 1193.58 300.96Z"/><path fill="#171813" d="M1275.39 306.82L1232.19 306.82L1232.19 294.07L1270.79 294.07L1270.79 276.49L1232.19 276.49L1232.19 264.19L1274.81 264.19L1274.81 245.35L1210.13 245.35L1210.13 325.78L1275.39 325.78L1275.39 306.82Z"/><path fill="#f38222" d="M948.05 372.99C948.05 384.12 940.12 393.20 928.74 393.20C917.37 393.20 909.27 383.96 909.27 372.83L909.27 372.67C909.27 361.54 917.21 352.46 928.58 352.46C939.95 352.46 948.05 361.70 948.05 372.83L948.05 372.99ZM928.74 343.21C911.15 343.21 898.71 356.71 898.71 372.83L898.71 372.99C898.71 389.11 910.99 402.45 928.58 402.45C946.17 402.45 958.61 388.95 958.61 372.83L958.61 372.67C958.61 356.55 946.34 343.21 928.74 343.21Z"/><path fill="#f38222" d="M1018.99 383.79L988.31 344.19L978.98 344.19L978.98 401.47L988.88 401.47L988.88 360.72L1020.46 401.47L1028.89 401.47L1028.89 344.19L1018.99 344.19L1018.99 383.79Z"/><path fill="#f38222" d="M1052.37 344.19H1062.44V401.47H1052.37ZZ"/><path fill="#f38222" d="M1132.72 372.99C1132.72 384.12 1124.78 393.20 1113.41 393.20C1102.04 393.20 1093.94 383.96 1093.94 372.83L1093.94 372.67C1093.94 361.54 1101.87 352.46 1113.25 352.46C1124.62 352.46 1132.72 361.70 1132.72 372.83L1132.72 372.99ZM1113.41 343.21C1095.82 343.21 1083.38 356.71 1083.38 372.83L1083.38 372.99C1083.38 389.11 1095.65 402.45 1113.25 402.45C1130.84 402.45 1143.27 388.95 1143.27 372.83L1143.27 372.67C1143.27 356.55 1131.00 343.21 1113.41 343.21Z"/><path fill="#f38222" d="M1203.66 383.79L1172.97 344.19L1163.65 344.19L1163.65 401.47L1173.55 401.47L1173.55 360.72L1205.13 401.47L1213.56 401.47L1213.56 344.19L1203.66 344.19L1203.66 383.79Z"/><path fill="#f38222" d="M1258.56 368.25C1247.59 365.63 1244.98 363.67 1244.98 359.25L1244.98 359.08C1244.98 355.32 1248.41 352.29 1254.30 352.29C1259.54 352.29 1264.69 354.34 1269.85 358.18L1275.25 350.58C1269.44 345.91 1262.81 343.37 1254.47 343.37C1243.09 343.37 1234.91 350.17 1234.91 359.98L1234.91 360.15C1234.91 370.70 1241.79 374.30 1253.98 377.25C1264.61 379.70 1266.90 381.91 1266.90 386.00L1266.90 386.17C1266.90 390.50 1262.98 393.37 1256.76 393.37C1249.64 393.37 1244.16 390.67 1238.67 385.92L1232.62 393.12C1239.49 399.26 1247.76 402.29 1256.51 402.29C1268.54 402.29 1276.97 395.90 1276.97 385.19L1276.97 385.02C1276.97 375.53 1270.67 371.19 1258.56 368.25Z"/><path fill="#f38222" d="M689.24 278.95C693.08 274.86 697.16 270.72 701.11 266.72C713.38 254.27 726.08 241.40 735.97 225.80C747.41 207.75 752.86 188.09 751.88 170.08L725.20 179.88C724.14 190.04 720.20 200.93 713.59 211.36C705.24 224.54 694.09 235.84 682.28 247.82C678.22 251.93 674.03 256.19 669.96 260.52C664.33 266.51 656.14 276.23 650.55 283.90L671.48 301.27C676.62 293.98 683.88 284.65 689.24 278.95Z"/><path fill="#171813" d="M845.11 325.66C844.04 319.63 842.36 313.89 840.23 308.42L818.19 326.70C818.49 327.92 818.75 329.15 818.97 330.39C821.23 343.06 819.23 357.16 813.18 371.16C809.32 380.12 803.80 388.64 796.79 396.50L792.32 401.51L738.80 357.10L685.80 401.51L681.41 397.09C681.04 396.73 680.69 396.35 680.35 395.96C673.55 388.26 668.19 379.92 664.41 371.16C658.36 357.16 656.36 343.06 658.62 330.39C658.84 329.15 659.10 327.91 659.40 326.68L659.40 326.70L637.37 308.43C635.24 313.89 633.55 319.63 632.48 325.66C629.29 343.56 631.91 362.99 640.06 381.86C645.08 393.51 652.18 404.49 661.16 414.51L682.62 439.17L738.80 392.48L794.97 439.17L816.52 414.43C825.45 404.43 832.52 393.47 837.53 381.86C845.68 362.99 848.30 343.56 845.11 325.66Z"/><path fill="#171813" d="M788.35 278.95C794.32 285.31 800.82 292.75 806.36 301.06L826.97 283.97C820.81 275.09 813.97 267.27 807.63 260.52C803.56 256.19 799.37 251.93 795.31 247.82C786.82 239.21 778.68 230.95 771.67 222.09C770.39 224.85 768.98 227.52 767.41 230.07C764.06 235.53 760.43 240.71 756.63 245.69C763.02 253.07 769.81 259.96 776.48 266.72C780.43 270.72 784.51 274.86 788.35 278.95Z"/></symbol>
+  <symbol id="light-logo" viewBox="629 170 648 269"><path fill="#fffdf7" d="M988.28 245.67L966.45 245.67L966.45 291.74L945.99 260.38L945.53 260.38L924.97 291.86L924.97 245.67L902.79 245.67L902.79 326.10L926.35 326.10L945.53 294.96L964.72 326.10L988.28 326.10L988.28 245.67Z"/><path fill="#fffdf7" d="M1007.22 245.35H1029.51V325.78H1007.22ZZ"/><path fill="#fffdf7" d="M1114.07 300.96L1114.07 300.73C1114.07 285.68 1102.58 279.70 1084.20 275.68C1072.94 273.16 1070.18 271.55 1070.18 267.87L1070.18 267.64C1070.18 264.65 1072.82 262.47 1078.23 262.47C1085.35 262.47 1093.39 265.11 1100.74 270.40L1111.89 254.66C1103.16 247.65 1092.47 243.97 1078.80 243.97C1059.50 243.97 1047.66 254.77 1047.66 269.71L1047.66 269.94C1047.66 286.37 1060.88 291.19 1077.99 295.10C1089.03 297.74 1091.67 299.47 1091.67 302.91L1091.67 303.14C1091.67 306.59 1088.45 308.66 1082.36 308.66C1073.05 308.66 1064.32 305.33 1056.28 299.01L1043.87 313.83C1053.87 322.68 1067.31 327.16 1081.56 327.16C1101.09 327.16 1114.07 317.39 1114.07 300.96Z"/><path fill="#fffdf7" d="M1193.58 300.96L1193.58 300.73C1193.58 285.68 1182.09 279.70 1163.71 275.68C1152.45 273.16 1149.69 271.55 1149.69 267.87L1149.69 267.64C1149.69 264.65 1152.33 262.47 1157.73 262.47C1164.86 262.47 1172.90 265.11 1180.25 270.40L1191.40 254.66C1182.67 247.65 1171.98 243.97 1158.31 243.97C1139.01 243.97 1127.17 254.77 1127.17 269.71L1127.17 269.94C1127.17 286.37 1140.39 291.19 1157.50 295.10C1168.53 297.74 1171.18 299.47 1171.18 302.91L1171.18 303.14C1171.18 306.59 1167.96 308.66 1161.87 308.66C1152.56 308.66 1143.83 305.33 1135.79 299.01L1123.38 313.83C1133.38 322.68 1146.82 327.16 1161.07 327.16C1180.60 327.16 1193.58 317.39 1193.58 300.96Z"/><path fill="#fffdf7" d="M1275.39 306.82L1232.19 306.82L1232.19 294.07L1270.79 294.07L1270.79 276.49L1232.19 276.49L1232.19 264.19L1274.81 264.19L1274.81 245.35L1210.13 245.35L1210.13 325.78L1275.39 325.78L1275.39 306.82Z"/><path fill="#ff9e4d" d="M948.05 372.99C948.05 384.12 940.12 393.20 928.74 393.20C917.37 393.20 909.27 383.96 909.27 372.83L909.27 372.67C909.27 361.54 917.21 352.46 928.58 352.46C939.95 352.46 948.05 361.70 948.05 372.83L948.05 372.99ZM928.74 343.21C911.15 343.21 898.71 356.71 898.71 372.83L898.71 372.99C898.71 389.11 910.99 402.45 928.58 402.45C946.17 402.45 958.61 388.95 958.61 372.83L958.61 372.67C958.61 356.55 946.34 343.21 928.74 343.21Z"/><path fill="#ff9e4d" d="M1018.99 383.79L988.31 344.19L978.98 344.19L978.98 401.47L988.88 401.47L988.88 360.72L1020.46 401.47L1028.89 401.47L1028.89 344.19L1018.99 344.19L1018.99 383.79Z"/><path fill="#ff9e4d" d="M1052.37 344.19H1062.44V401.47H1052.37ZZ"/><path fill="#ff9e4d" d="M1132.72 372.99C1132.72 384.12 1124.78 393.20 1113.41 393.20C1102.04 393.20 1093.94 383.96 1093.94 372.83L1093.94 372.67C1093.94 361.54 1101.87 352.46 1113.25 352.46C1124.62 352.46 1132.72 361.70 1132.72 372.83L1132.72 372.99ZM1113.41 343.21C1095.82 343.21 1083.38 356.71 1083.38 372.83L1083.38 372.99C1083.38 389.11 1095.65 402.45 1113.25 402.45C1130.84 402.45 1143.27 388.95 1143.27 372.83L1143.27 372.67C1143.27 356.55 1131.00 343.21 1113.41 343.21Z"/><path fill="#ff9e4d" d="M1203.66 383.79L1172.97 344.19L1163.65 344.19L1163.65 401.47L1173.55 401.47L1173.55 360.72L1205.13 401.47L1213.56 401.47L1213.56 344.19L1203.66 344.19L1203.66 383.79Z"/><path fill="#ff9e4d" d="M1258.56 368.25C1247.59 365.63 1244.98 363.67 1244.98 359.25L1244.98 359.08C1244.98 355.32 1248.41 352.29 1254.30 352.29C1259.54 352.29 1264.69 354.34 1269.85 358.18L1275.25 350.58C1269.44 345.91 1262.81 343.37 1254.47 343.37C1243.09 343.37 1234.91 350.17 1234.91 359.98L1234.91 360.15C1234.91 370.70 1241.79 374.30 1253.98 377.25C1264.61 379.70 1266.90 381.91 1266.90 386.00L1266.90 386.17C1266.90 390.50 1262.98 393.37 1256.76 393.37C1249.64 393.37 1244.16 390.67 1238.67 385.92L1232.62 393.12C1239.49 399.26 1247.76 402.29 1256.51 402.29C1268.54 402.29 1276.97 395.90 1276.97 385.19L1276.97 385.02C1276.97 375.53 1270.67 371.19 1258.56 368.25Z"/><path fill="#ff9e4d" d="M689.24 278.95C693.08 274.86 697.16 270.72 701.11 266.72C713.38 254.27 726.08 241.40 735.97 225.80C747.41 207.75 752.86 188.09 751.88 170.08L725.20 179.88C724.14 190.04 720.20 200.93 713.59 211.36C705.24 224.54 694.09 235.84 682.28 247.82C678.22 251.93 674.03 256.19 669.96 260.52C664.33 266.51 656.14 276.23 650.55 283.90L671.48 301.27C676.62 293.98 683.88 284.65 689.24 278.95Z"/><path fill="#fffdf7" d="M845.11 325.66C844.04 319.63 842.36 313.89 840.23 308.42L818.19 326.70C818.49 327.92 818.75 329.15 818.97 330.39C821.23 343.06 819.23 357.16 813.18 371.16C809.32 380.12 803.80 388.64 796.79 396.50L792.32 401.51L738.80 357.10L685.80 401.51L681.41 397.09C681.04 396.73 680.69 396.35 680.35 395.96C673.55 388.26 668.19 379.92 664.41 371.16C658.36 357.16 656.36 343.06 658.62 330.39C658.84 329.15 659.10 327.91 659.40 326.68L659.40 326.70L637.37 308.43C635.24 313.89 633.55 319.63 632.48 325.66C629.29 343.56 631.91 362.99 640.06 381.86C645.08 393.51 652.18 404.49 661.16 414.51L682.62 439.17L738.80 392.48L794.97 439.17L816.52 414.43C825.45 404.43 832.52 393.47 837.53 381.86C845.68 362.99 848.30 343.56 845.11 325.66Z"/><path fill="#fffdf7" d="M788.35 278.95C794.32 285.31 800.82 292.75 806.36 301.06L826.97 283.97C820.81 275.09 813.97 267.27 807.63 260.52C803.56 256.19 799.37 251.93 795.31 247.82C786.82 239.21 778.68 230.95 771.67 222.09C770.39 224.85 768.98 227.52 767.41 230.07C764.06 235.53 760.43 240.71 756.63 245.69C763.02 253.07 769.81 259.96 776.48 266.72C780.43 270.72 784.51 274.86 788.35 278.95Z"/></symbol>
+  <symbol id="light-mark" viewBox="629 170 219 269"><path fill="#fffef9" d="M689.24 278.95C693.08 274.86 697.16 270.72 701.11 266.72C713.38 254.27 726.08 241.40 735.97 225.80C747.41 207.75 752.86 188.09 751.88 170.08L725.20 179.88C724.14 190.04 720.20 200.93 713.59 211.36C705.24 224.54 694.09 235.84 682.28 247.82C678.22 251.93 674.03 256.19 669.96 260.52C664.33 266.51 656.14 276.23 650.55 283.90L671.48 301.27C676.62 293.98 683.88 284.65 689.24 278.95Z"/><path fill="#fffef9" d="M845.11 325.66C844.04 319.63 842.36 313.89 840.23 308.42L818.19 326.70C818.49 327.92 818.75 329.15 818.97 330.39C821.23 343.06 819.23 357.16 813.18 371.16C809.32 380.12 803.80 388.64 796.79 396.50L792.32 401.51L738.80 357.10L685.80 401.51L681.41 397.09C681.04 396.73 680.69 396.35 680.35 395.96C673.55 388.26 668.19 379.92 664.41 371.16C658.36 357.16 656.36 343.06 658.62 330.39C658.84 329.15 659.10 327.91 659.40 326.68L659.40 326.70L637.37 308.43C635.24 313.89 633.55 319.63 632.48 325.66C629.29 343.56 631.91 362.99 640.06 381.86C645.08 393.51 652.18 404.49 661.16 414.51L682.62 439.17L738.80 392.48L794.97 439.17L816.52 414.43C825.45 404.43 832.52 393.47 837.53 381.86C845.68 362.99 848.30 343.56 845.11 325.66Z"/><path fill="#fffef9" d="M788.35 278.95C794.32 285.31 800.82 292.75 806.36 301.06L826.97 283.97C820.81 275.09 813.97 267.27 807.63 260.52C803.56 256.19 799.37 251.93 795.31 247.82C786.82 239.21 778.68 230.95 771.67 222.09C770.39 224.85 768.98 227.52 767.41 230.07C764.06 235.53 760.43 240.71 756.63 245.69C763.02 253.07 769.81 259.96 776.48 266.72C780.43 270.72 784.51 274.86 788.35 278.95Z"/></symbol>
+  <symbol id="ink-mark" viewBox="629 170 219 269"><path fill="#402610" d="M689.24 278.95C693.08 274.86 697.16 270.72 701.11 266.72C713.38 254.27 726.08 241.40 735.97 225.80C747.41 207.75 752.86 188.09 751.88 170.08L725.20 179.88C724.14 190.04 720.20 200.93 713.59 211.36C705.24 224.54 694.09 235.84 682.28 247.82C678.22 251.93 674.03 256.19 669.96 260.52C664.33 266.51 656.14 276.23 650.55 283.90L671.48 301.27C676.62 293.98 683.88 284.65 689.24 278.95Z"/><path fill="#402610" d="M845.11 325.66C844.04 319.63 842.36 313.89 840.23 308.42L818.19 326.70C818.49 327.92 818.75 329.15 818.97 330.39C821.23 343.06 819.23 357.16 813.18 371.16C809.32 380.12 803.80 388.64 796.79 396.50L792.32 401.51L738.80 357.10L685.80 401.51L681.41 397.09C681.04 396.73 680.69 396.35 680.35 395.96C673.55 388.26 668.19 379.92 664.41 371.16C658.36 357.16 656.36 343.06 658.62 330.39C658.84 329.15 659.10 327.91 659.40 326.68L659.40 326.70L637.37 308.43C635.24 313.89 633.55 319.63 632.48 325.66C629.29 343.56 631.91 362.99 640.06 381.86C645.08 393.51 652.18 404.49 661.16 414.51L682.62 439.17L738.80 392.48L794.97 439.17L816.52 414.43C825.45 404.43 832.52 393.47 837.53 381.86C845.68 362.99 848.30 343.56 845.11 325.66Z"/><path fill="#402610" d="M788.35 278.95C794.32 285.31 800.82 292.75 806.36 301.06L826.97 283.97C820.81 275.09 813.97 267.27 807.63 260.52C803.56 256.19 799.37 251.93 795.31 247.82C786.82 239.21 778.68 230.95 771.67 222.09C770.39 224.85 768.98 227.52 767.41 230.07C764.06 235.53 760.43 240.71 756.63 245.69C763.02 253.07 769.81 259.96 776.48 266.72C780.43 270.72 784.51 274.86 788.35 278.95Z"/></symbol>
+  <symbol id="contact-qr" viewBox="0 0 37 37">
+    <rect width="37" height="37" fill="#fff"/><path d="M4 4h7v1h-7zM12 4h4v1h-4zM17 4h3v1h-3zM21 4h4v1h-4zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM17 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM16 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM18 7h2v1h-2zM21 7h1v1h-1zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM14 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM23 8h1v1h-1zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM16 9h2v1h-2zM19 9h2v1h-2zM22 9h2v1h-2zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM12 11h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM19 11h5v1h-5zM4 12h1v1h-1zM6 12h2v1h-2zM9 12h3v1h-3zM13 12h1v1h-1zM15 12h3v1h-3zM19 12h1v1h-1zM21 12h1v1h-1zM26 12h1v1h-1zM29 12h1v1h-1zM31 12h2v1h-2zM5 13h5v1h-5zM14 13h1v1h-1zM17 13h3v1h-3zM21 13h3v1h-3zM26 13h3v1h-3zM32 13h1v1h-1zM7 14h1v1h-1zM10 14h2v1h-2zM13 14h1v1h-1zM17 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM24 14h2v1h-2zM27 14h2v1h-2zM30 14h2v1h-2zM7 15h2v1h-2zM12 15h1v1h-1zM14 15h3v1h-3zM20 15h1v1h-1zM22 15h2v1h-2zM25 15h1v1h-1zM27 15h2v1h-2zM32 15h1v1h-1zM4 16h2v1h-2zM7 16h1v1h-1zM10 16h1v1h-1zM15 16h1v1h-1zM18 16h2v1h-2zM21 16h1v1h-1zM23 16h2v1h-2zM29 16h2v1h-2zM6 17h4v1h-4zM11 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM20 17h2v1h-2zM23 17h1v1h-1zM26 17h2v1h-2zM30 17h3v1h-3zM5 18h3v1h-3zM10 18h1v1h-1zM14 18h1v1h-1zM16 18h2v1h-2zM19 18h3v1h-3zM23 18h2v1h-2zM27 18h2v1h-2zM30 18h3v1h-3zM4 19h1v1h-1zM8 19h1v1h-1zM11 19h4v1h-4zM16 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM24 19h1v1h-1zM27 19h2v1h-2zM31 19h1v1h-1zM5 20h3v1h-3zM10 20h1v1h-1zM13 20h1v1h-1zM15 20h2v1h-2zM18 20h2v1h-2zM22 20h1v1h-1zM24 20h2v1h-2zM28 20h2v1h-2zM31 20h1v1h-1zM5 21h1v1h-1zM8 21h1v1h-1zM12 21h2v1h-2zM18 21h1v1h-1zM20 21h2v1h-2zM24 21h2v1h-2zM27 21h1v1h-1zM29 21h3v1h-3zM4 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM15 22h5v1h-5zM21 22h1v1h-1zM24 22h2v1h-2zM27 22h1v1h-1zM30 22h1v1h-1zM6 23h3v1h-3zM13 23h6v1h-6zM20 23h3v1h-3zM25 23h2v1h-2zM30 23h1v1h-1zM5 24h2v1h-2zM10 24h4v1h-4zM16 24h3v1h-3zM21 24h2v1h-2zM24 24h7v1h-7zM12 25h2v1h-2zM15 25h1v1h-1zM20 25h3v1h-3zM24 25h1v1h-1zM28 25h5v1h-5zM4 26h7v1h-7zM12 26h4v1h-4zM18 26h1v1h-1zM20 26h1v1h-1zM22 26h3v1h-3zM26 26h1v1h-1zM28 26h2v1h-2zM31 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h9v1h-9zM24 27h1v1h-1zM28 27h2v1h-2zM32 27h1v1h-1zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM14 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM24 28h5v1h-5zM30 28h2v1h-2zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM12 29h1v1h-1zM14 29h3v1h-3zM19 29h5v1h-5zM25 29h1v1h-1zM28 29h2v1h-2zM32 29h1v1h-1zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM12 30h6v1h-6zM22 30h1v1h-1zM24 30h1v1h-1zM27 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM13 31h1v1h-1zM16 31h4v1h-4zM22 31h1v1h-1zM24 31h2v1h-2zM27 31h1v1h-1zM29 31h1v1h-1zM31 31h1v1h-1zM4 32h7v1h-7zM12 32h2v1h-2zM15 32h1v1h-1zM18 32h1v1h-1zM22 32h5v1h-5zM29 32h1v1h-1zM31 32h1v1h-1z" fill="#141619"/>
+  </symbol>
+  <filter id="shadow-paper" x="-35%" y="-40%" width="180%" height="205%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="3" dy="11" stdDeviation="9" flood-color="#4f391e" flood-opacity=".20"/>
+    <feDropShadow dx="0" dy="2" stdDeviation="1.8" flood-color="#3d240a" flood-opacity=".17"/>
+  </filter>
+  <linearGradient id="sheet" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#f5ecde" stop-opacity="1"/><stop offset="40%" stop-color="#fffefc" stop-opacity="1"/><stop offset="100%" stop-color="#f9f4e9" stop-opacity="1"/></linearGradient>
+  <linearGradient id="curl" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#8d7150" stop-opacity="0.29"/><stop offset="14%" stop-color="#f9f5ee" stop-opacity="0.06"/><stop offset="56%" stop-color="#ffffff" stop-opacity="0.12"/><stop offset="84%" stop-color="#ffffff" stop-opacity="0.02"/><stop offset="100%" stop-color="#b89e79" stop-opacity="0.08"/></linearGradient>
+  <linearGradient id="rolled" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#baa88c" stop-opacity="1"/><stop offset="9%" stop-color="#e4d8c6" stop-opacity="1"/><stop offset="40%" stop-color="#fffffd" stop-opacity="1"/><stop offset="71%" stop-color="#f5efe6" stop-opacity="1"/><stop offset="97%" stop-color="#cabaa0" stop-opacity="1"/><stop offset="100%" stop-color="#ad9571" stop-opacity="1"/></linearGradient>
+  <linearGradient id="tunnel" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#aa916d" stop-opacity="1"/><stop offset="31%" stop-color="#6f5334" stop-opacity="1"/><stop offset="67%" stop-color="#9f8054" stop-opacity="1"/><stop offset="100%" stop-color="#e7d4be" stop-opacity="1"/></linearGradient>
+  <linearGradient id="sleeve" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#aa400f" stop-opacity="1"/><stop offset="16%" stop-color="#dd6015" stop-opacity="1"/><stop offset="46%" stop-color="#ff9537" stop-opacity="1"/><stop offset="77%" stop-color="#f27a1b" stop-opacity="1"/><stop offset="100%" stop-color="#b54208" stop-opacity="1"/></linearGradient>
+  <linearGradient id="fold-left" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#fffffc" stop-opacity="1"/><stop offset="55%" stop-color="#fdfaf4" stop-opacity="1"/><stop offset="92%" stop-color="#eee5d9" stop-opacity="1"/><stop offset="100%" stop-color="#d0c3b0" stop-opacity="1"/></linearGradient>
+  <linearGradient id="fold-orange" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#c7510b" stop-opacity="1"/><stop offset="8%" stop-color="#e76b10" stop-opacity="1"/><stop offset="76%" stop-color="#f58220" stop-opacity="1"/><stop offset="100%" stop-color="#ffa757" stop-opacity="1"/></linearGradient>
+  <linearGradient id="fold-right" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#cebfaa" stop-opacity="1"/><stop offset="8%" stop-color="#ece3d5" stop-opacity="1"/><stop offset="29%" stop-color="#fcf9f1" stop-opacity="1"/><stop offset="90%" stop-color="#fffefb" stop-opacity="1"/><stop offset="100%" stop-color="#f8f2e7" stop-opacity="1"/></linearGradient>
+  <linearGradient id="fold-ink" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#3a3532" stop-opacity="1"/><stop offset="58%" stop-color="#211e1d" stop-opacity="1"/><stop offset="97%" stop-color="#181514" stop-opacity="1"/><stop offset="100%" stop-color="#322e29" stop-opacity="1"/></linearGradient>
+  <linearGradient id="foil" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#b87922" stop-opacity="1"/><stop offset="12%" stop-color="#e3b457" stop-opacity="1"/><stop offset="28%" stop-color="#fff3be" stop-opacity="1"/><stop offset="42%" stop-color="#edc673" stop-opacity="1"/><stop offset="65%" stop-color="#ebc36a" stop-opacity="1"/><stop offset="76%" stop-color="#ffe8a0" stop-opacity="1"/><stop offset="90%" stop-color="#d6a245" stop-opacity="1"/><stop offset="100%" stop-color="#b0842e" stop-opacity="1"/></linearGradient>
+</defs></svg>
+<header class="wrap masthead">
+  <a href="#ui" aria-label="Wisse Onions" class="brand"><svg viewBox="0 0 648 269" aria-hidden="true"><use href="#wisse-logo" width="648" height="269"/></svg></a>
+  <div class="fair"><b>Fruit Logistica</b><span>Berlijn · 3–5 februari 2027</span></div>
+</header>
+<main class="wrap">
+  <div class="lead">
+    <h1>Stel je puzzelui samen<span>.</span></h1>
+    <a class="skip" href="#kaartjes">Bekijk de 5 kaartjes ↓</a>
   </div>
-</div>
-
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-  }
-}
-</script>
-<script type="module">
-import * as THREE from "three";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { STLLoader } from "three/addons/loaders/STLLoader.js";
-
-const MODELS = [
-  {
-    id: "optie1_compact",
-    name: "Optie 1 — Compact (Maat 55)",
-    tag: "",
-    dims: "Ø 58 × 58 mm",
-    cavity: "Kamer Ø 21 × 33 mm",
-    maze: "26 stappen · 8 bochten · 2 doodlopend",
-    time: "30–45 sec oplostijd",
-    H_seam: 18.0,
-    H_core: 18.0,
-    desc: "Handzaam zakformaat, echte uienvorm, al merkbaar lastiger dan standaard.",
-    priceLow: 2.10,
-    priceHigh: 2.90
-  },
-  {
-    id: "optie2_standaard",
-    name: "Optie 2 — Standaard (Maat 65)",
-    tag: "Aanrader",
-    dims: "Ø 68 × 68 mm",
-    cavity: "Kamer Ø 25 × 40 mm",
-    maze: "44 stappen · 16 bochten · 4 doodlopend",
-    time: "45–75 sec oplostijd",
-    H_seam: 21.0,
-    H_core: 21.5,
-    desc: "Echte Nederlandse uienmaat (60/80), ligt perfect in de hand, past kaartje + pepermuntje in.",
-    priceLow: 2.60,
-    priceHigh: 3.50
-  },
-  {
-    id: "optie3_deluxe",
-    name: "Optie 3 — Deluxe (Maat 75)",
-    tag: "Extra lastig",
-    dims: "Ø 78 × 78 mm",
-    cavity: "Kamer Ø 30 × 46 mm",
-    maze: "52 stappen · 16 bochten · 7 doodlopend",
-    time: "1,5–2,5 min oplostijd",
-    H_seam: 24.0,
-    H_core: 25.0,
-    desc: "Grote blikvanger op de beurstafel met 7 doodlopende gangen — bezoekers blijven langer hangen.",
-    priceLow: 3.40,
-    priceHigh: 4.60
-  }
-];
-
-const COLORS = {
-  geel: { label: "Gele ui (Mat Goud-Oker PLA)", hex: 0xc88835 },
-  rood: { label: "Rode ui (Mat Bordeaux PLA)", hex: 0x7a2338 },
-  wit:  { label: "Witte ui (Mat Ivoor PLA)", hex: 0xe6ddd0 }
-};
-
-const CARDS = [
-  { id: "rolletje", name: "1. Opgerold Mini-Rolletje", tag: "Aanrader", desc: "Klassiek opgerold kaartje (85 × 55 mm) met grote QR-code + uitspraak. Snel te vullen.", unitCost: 0.14 },
-  { id: "harmonica", name: "2. Harmonica / Z-Vouw (3 luikjes)", tag: "", desc: "Uitvouwbaar mini-foldertje: 1. Catchphrase, 2. Zelf sorteren & verpakken (Kapelle), 3. QR + contact.", unitCost: 0.24 },
-  { id: "golden", name: "3. “Golden Onion” Win-actie Mix", tag: "Meeste aandacht", desc: "Rolletje, maar 10 van de 300 zijn goud: “Claim een Zeeuwse fles op Hal 3.2”. Direct openen op de beurs!", unitCost: 0.19 },
-  { id: "gevouwen", name: "4. Dubbelgevouwen Mini-Visitekaartje", tag: "", desc: "Stevig 300g karton (gevouwen 22 × 45 mm). Makkelijk te bewaren in jaszak of portemonnee.", unitCost: 0.16 },
-  { id: "medaillon", name: "5. Rond Medaillon-Schijfje", tag: "", desc: "Rond kaartje (Ø 26 mm) plat op de bodem: voorkant tekst, achterkant QR. Past ideaal met pepermuntje.", unitCost: 0.20 }
-];
-
-const QUOTES = [
-  { en: "You solved the puzzle. With us, you never have to.", nl: "Jij loste de puzzel op. Bij ons hoeft dat nooit." },
-  { en: "The hardest part of buying onions should be opening this one.", nl: "Het moeilijkste aan uien kopen zou deze openmaken moeten zijn." },
-  { en: "Sorting onions shouldn’t be a maze — we now do it in-house.", nl: "Uien sorteren hoort geen doolhof te zijn — wij doen het nu zelf." },
-  { en: "We love a good puzzle. Just not in your supply chain.", nl: "We houden van een goede puzzel. Alleen niet in jouw keten." },
-  { en: "Layers of quality. Zero layers of hassle.", nl: "Lagen van kwaliteit. Nul lagen gedoe." },
-  { en: "No more puzzling over supply. Sorted, packed & exported by Wisse Onions.", nl: "Geen gepuzzel meer over levering. Gesorteerd, verpakt & geëxporteerd." },
-  { en: "Took you 30 seconds to crack. Our sorting & packing takes zero guesswork.", nl: "Kostte je 30 sec. Ons sorteren & verpakken kent nul giswerk." },
-  { en: "You found the core. Meet ours: in-house sorting & packing in the Netherlands.", nl: "Je vond de kern. Maak kennis met de onze: zelf sorteren & verpakken." },
-  { en: "Twist, slide, done. That’s how easy ordering Dutch onions should be.", nl: "Draaien, schuiven, klaar. Zo makkelijk hoort uien bestellen te zijn." },
-  { en: "Every layer counts. Now sorted and packed under our own roof.", nl: "Elke laag telt. Nu gesorteerd en verpakt onder ons eigen dak." }
-];
-
-const MINTS = [
-  { id: "geen", name: "Geen pepermuntje", desc: "Alleen het kaartje met QR-code in de ui.", unitCost: 0, fixedNote: "€0,00" },
-  { id: "king", name: "King Pepermunt (per stuk verpakt)", tag: "Aanrader", desc: "A-merk, hygiënisch per stuk verpakt. Doos van 500 stuks kost ca. €26 excl. btw (~€0,05 p/st).", unitCost: 0.06, fixedNote: "+€0,05–€0,06 / st" },
-  { id: "bedrukt", name: "Pepermunt met Wisse Onions-wikkel", desc: "Eigen logo op het zakje. Mooi detail, let wel op levertijd (±2 weken).", unitCost: 0.22, fixedNote: "+€0,20–€0,25 / st" }
-];
-
-const QTYS = [200, 300, 400, 500];
-
-const state = {
-  model: "optie2_standaard",
-  color: "geel",
-  isOpen: false,
-  card: "rolletje",
-  quoteIdx: 0,
-  mint: "king",
-  qty: 300
-};
-
-// ---------------- Three.js Real STL Viewer ----------------
-const canvas = document.getElementById("viewer-canvas");
-let renderer, scene, camera, controls, onionMaterial, loader;
-const cache = {};
-let baseMesh = null;
-let capMesh = null;
-let currentLift = 0;
-let targetLift = 0;
-let capBaseY = 21.0;
-
-try {
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
-
-  scene = new THREE.Scene();
-  camera = new THREE.PerspectiveCamera(32, 1, 1, 700);
-  camera.position.set(135, 72, 145);
-
-  controls = new OrbitControls(camera, canvas);
-  controls.enableDamping = true;
-  controls.dampingFactor = 0.07;
-  controls.target.set(0, 34, 0);
-  controls.minDistance = 75;
-  controls.maxDistance = 260;
-  controls.maxPolarAngle = Math.PI * 0.49;
-
-  scene.add(new THREE.HemisphereLight(0xfff9f0, 0x8a7968, 0.85));
-  const keyLight = new THREE.DirectionalLight(0xfff5e6, 1.85);
-  keyLight.position.set(90, 140, 100);
-  keyLight.castShadow = true;
-  keyLight.shadow.mapSize.set(1024, 1024);
-  keyLight.shadow.camera.near = 20;
-  keyLight.shadow.camera.far = 350;
-  keyLight.shadow.camera.left = -80;
-  keyLight.shadow.camera.right = 80;
-  keyLight.shadow.camera.top = 120;
-  keyLight.shadow.camera.bottom = -40;
-  keyLight.shadow.bias = -0.0005;
-  scene.add(keyLight);
-
-  const rimLight = new THREE.DirectionalLight(0xffe0b2, 0.85);
-  rimLight.position.set(-100, 70, -80);
-  scene.add(rimLight);
-
-  const floor = new THREE.Mesh(
-    new THREE.PlaneGeometry(400, 400),
-    new THREE.ShadowMaterial({ opacity: 0.22 })
-  );
-  floor.rotation.x = -Math.PI / 2;
-  floor.receiveShadow = true;
-  scene.add(floor);
-
-  onionMaterial = new THREE.MeshStandardMaterial({
-    color: COLORS.geel.hex,
-    roughness: 0.44,
-    metalness: 0.03
-  });
-
-  loader = new STLLoader();
-  const resize = () => {
-    const rect = canvas.parentElement.getBoundingClientRect();
-    renderer.setSize(rect.width, rect.height, false);
-    camera.aspect = rect.width / rect.height;
-    camera.updateProjectionMatrix();
-  };
-  window.addEventListener("resize", resize);
-  resize();
-
-  const animate = () => {
-    requestAnimationFrame(animate);
-    if (capMesh) {
-      currentLift += (targetLift - currentLift) * 0.1;
-      capMesh.position.y = capBaseY + currentLift;
-      baseMesh.rotation.y += 0.0025;
-      capMesh.rotation.y = baseMesh.rotation.y + (currentLift * 0.015);
-    }
-    controls.update();
-    renderer.render(scene, camera);
-  };
-  animate();
-} catch (e) {
-  document.getElementById("viewer-loading").textContent = "3D-weergave vereist WebGL (open in Safari/Chrome).";
-}
-
-function loadSTL(url) {
-  if (!loader) return Promise.reject(new Error("no-webgl"));
-  if (cache[url]) return Promise.resolve(cache[url]);
-  return new Promise((resolve, reject) => {
-    loader.load(url, (geo) => {
-      geo.computeVertexNormals();
-      geo.rotateX(-Math.PI / 2);
-      cache[url] = geo;
-      resolve(geo);
-    }, undefined, reject);
-  });
-}
-
-async function loadModel(modelId) {
-  if (!scene) return;
-  const m = MODELS.find(x => x.id === modelId);
-  const loadingEl = document.getElementById("viewer-loading");
-  loadingEl.style.display = "grid";
-  try {
-    const [geoBase, geoCap] = await Promise.all([
-      loadSTL(`./stl/${modelId}_onderkant.stl?v=4`),
-      loadSTL(`./stl/${modelId}_bovenkap.stl?v=4`)
-    ]);
-    if (baseMesh) scene.remove(baseMesh);
-    if (capMesh) scene.remove(capMesh);
-
-    baseMesh = new THREE.Mesh(geoBase, onionMaterial);
-    baseMesh.castShadow = true;
-    baseMesh.receiveShadow = true;
-    scene.add(baseMesh);
-
-    capMesh = new THREE.Mesh(geoCap, onionMaterial);
-    capMesh.castShadow = true;
-    capMesh.receiveShadow = true;
-    capBaseY = m.H_seam;
-    targetLift = state.isOpen ? m.H_core + 12 : 0;
-    currentLift = targetLift;
-    capMesh.position.y = capBaseY + currentLift;
-    scene.add(capMesh);
-
-    controls.target.set(0, state.isOpen ? (m.H_seam + m.H_core * 0.7) : (m.H_seam + 12), 0);
-  } catch (err) {
-    loadingEl.textContent = "Open via de online link om het 3D-model interactief te laden.";
-    return;
-  }
-  loadingEl.style.display = "none";
-}
-
-// ---------------- UI Logic ----------------
-function eur(n) { return "€" + Math.round(n).toLocaleString("nl-NL"); }
-function eurExact(n) { return "€" + n.toFixed(2).replace(".", ","); }
-
-window.toggleOpen = () => {
-  state.isOpen = !state.isOpen;
-  const m = MODELS.find(x => x.id === state.model);
-  targetLift = state.isOpen ? m.H_core + 12 : 0;
-  controls.target.set(0, state.isOpen ? (m.H_seam + m.H_core * 0.7) : (m.H_seam + 12), 0);
-  const btn = document.getElementById("btn-open");
-  btn.textContent = state.isOpen ? "Dichtdoen (gesloten ui)" : "Openmaken (bekijk doolhof)";
-  btn.classList.toggle("active", state.isOpen);
-};
-
-window.setColor = (col) => {
-  state.color = col;
-  if (onionMaterial) onionMaterial.color.setHex(COLORS[col].hex);
-  ["geel", "rood", "wit"].forEach(k => {
-    document.getElementById("col-" + k).classList.toggle("active", k === col);
-  });
-  renderSummary();
-};
-
-window.pick = (key, val) => {
-  state[key] = val;
-  if (key === "model") loadModel(val);
-  render();
-};
-
-function renderSummary() {
-  const m = MODELS.find(x => x.id === state.model);
-  const c = CARDS.find(x => x.id === state.card);
-  const mt = MINTS.find(x => x.id === state.mint);
-  const q = QUOTES[state.quoteIdx];
-
-  const volFactor = state.qty >= 500 ? 0.90 : state.qty >= 400 ? 0.95 : 1.0;
-  const printLow = m.priceLow * volFactor * state.qty;
-  const printHigh = m.priceHigh * volFactor * state.qty;
-  const cardCost = Math.max(35, c.unitCost * state.qty);
-  const mintCost = mt.id === "king" ? 27 : mt.unitCost * state.qty;
-  const totalLow = printLow + cardCost + mintCost;
-  const totalHigh = printHigh + cardCost + mintCost;
-
-  document.getElementById("preview-quote").textContent = `“${q.en}”`;
-  document.getElementById("preview-card-type").textContent = `${c.name} · Scan QR → WhatsApp & Contact · Wisse Onions (NL)`;
-
-  document.getElementById("s-model").textContent = `${m.name} (${m.dims})`;
-  document.getElementById("s-color").textContent = COLORS[state.color].label;
-  document.getElementById("s-card").textContent = c.name;
-  document.getElementById("s-mint").textContent = mt.name;
-  document.getElementById("s-qty").textContent = `${state.qty} stuks`;
-  document.getElementById("s-quote").textContent = `“${q.en}”`;
-
-  document.getElementById("c-print").textContent = `${eur(printLow)} – ${eur(printHigh)}`;
-  document.getElementById("c-card").textContent = `~${eur(cardCost)}`;
-  document.getElementById("c-mint").textContent = mintCost === 0 ? "€0" : `~${eur(mintCost)}`;
-  document.getElementById("c-total").textContent = `${eur(totalLow)} – ${eur(totalHigh)}`;
-  document.getElementById("c-unit").textContent = `(${eurExact(totalLow / state.qty)} – ${eurExact(totalHigh / state.qty)} per stuk all-in)`;
-
-  const msg = [
-    "Keuze Wisse Onions beursgimmick (Berlijn):",
-    `- 3D-ontwerp: ${m.name} (${m.dims})`,
-    `- Kleur: ${COLORS[state.color].label}`,
-    `- Kaartje: ${c.name}`,
-    `- Uitspraak #${state.quoteIdx + 1}: "${q.en}"`,
-    `- Pepermunt: ${mt.name}`,
-    `- Oplage: ${state.qty} stuks`,
-    `- Verwachte kosten: ${eur(totalLow)} - ${eur(totalHigh)} excl. btw`
-  ].join("\n");
-
-  document.getElementById("wa-btn").href = "https://wa.me/?text=" + encodeURIComponent(msg);
-  document.getElementById("copy-btn").onclick = () => {
-    navigator.clipboard.writeText(msg).then(() => {
-      const t = document.getElementById("toast");
-      t.style.display = "block";
-      setTimeout(() => (t.style.display = "none"), 3000);
-    });
-  };
-}
-
-function cardSvg(id) {
-  if (id === "rolletje") {
-    return `<svg viewBox="0 0 180 86" aria-hidden="true">
-      <!-- Rolled tube on left -->
-      <ellipse cx="36" cy="43" rx="11" ry="26" fill="#f3ead8" stroke="#b48a4e" stroke-width="1.4"/>
-      <ellipse cx="36" cy="43" rx="6" ry="15" fill="#d9c6a3" stroke="#b48a4e" stroke-width="1"/>
-      <path d="M36,17 L70,17 A11,26 0 0,1 70,69 L36,69" fill="#fffdf8" stroke="#b48a4e" stroke-width="1.4"/>
-      <path d="M50,17 L50,69" stroke="#d97706" stroke-width="3" stroke-opacity="0.7"/>
-      <!-- Arrow -->
-      <path d="M84,43 L98,43" stroke="#9ca3af" stroke-width="1.6" stroke-linecap="round"/>
-      <polygon points="101,43 95,39 95,47" fill="#9ca3af"/>
-      <!-- Unrolled sheet on right -->
-      <rect x="108" y="16" width="62" height="54" rx="4" fill="#fffdf8" stroke="#c8b99e" stroke-width="1.4"/>
-      <rect x="108" y="16" width="62" height="11" rx="3" fill="#d97706"/>
-      <text x="139" y="24" text-anchor="middle" font-size="6" font-weight="800" fill="#fff">WISSE ONIONS</text>
-      <rect x="114" y="32" width="26" height="3.5" rx="1.5" fill="#374151"/>
-      <rect x="114" y="38" width="22" height="3" rx="1.5" fill="#9ca3af"/>
-      <rect x="114" y="46" width="18" height="2.5" rx="1" fill="#d97706"/>
-      <rect x="145" y="32" width="19" height="19" rx="2" fill="#1f2937"/>
-      <rect x="148" y="35" width="5" height="5" fill="#fff"/>
-      <rect x="156" y="35" width="5" height="5" fill="#fff"/>
-      <rect x="148" y="43" width="5" height="5" fill="#fff"/>
-      <text x="139" y="64" text-anchor="middle" font-size="5.5" fill="#6b7280">85 × 55 mm</text>
-    </svg>`;
-  }
-  if (id === "harmonica") {
-    return `<svg viewBox="0 0 180 86" aria-hidden="true">
-      <!-- 3-panel Z-fold -->
-      <polygon points="18,18 64,12 64,68 18,74" fill="#fffdf8" stroke="#c8b99e" stroke-width="1.4"/>
-      <polygon points="64,12 114,20 114,76 64,68" fill="#f7f1e3" stroke="#c8b99e" stroke-width="1.4"/>
-      <polygon points="114,20 162,12 162,68 114,76" fill="#fffdf8" stroke="#c8b99e" stroke-width="1.4"/>
-      <!-- Panel 1: Quote -->
-      <rect x="24" y="24" width="32" height="5" rx="2" fill="#d97706"/>
-      <rect x="24" y="35" width="30" height="3.5" rx="1.5" fill="#374151"/>
-      <rect x="24" y="42" width="24" height="3.5" rx="1.5" fill="#6b7280"/>
-      <text x="41" y="62" text-anchor="middle" font-size="6" font-weight="700" fill="#9ca3af">1. TEKST</text>
-      <!-- Panel 2: Packing line -->
-      <circle cx="89" cy="36" r="10" fill="#fde68a" stroke="#d97706" stroke-width="1.2"/>
-      <text x="89" y="39" text-anchor="middle" font-size="7" font-weight="800" fill="#b45309">NL</text>
-      <text x="89" y="61" text-anchor="middle" font-size="5.5" font-weight="700" fill="#6b7280">2. PAKLIJN</text>
-      <!-- Panel 3: QR -->
-      <rect x="128" y="25" width="21" height="21" rx="2" fill="#1f2937"/>
-      <rect x="131" y="28" width="5" height="5" fill="#fff"/>
-      <rect x="141" y="28" width="5" height="5" fill="#fff"/>
-      <rect x="131" y="38" width="5" height="5" fill="#fff"/>
-      <text x="138" y="60" text-anchor="middle" font-size="6" font-weight="700" fill="#374151">3. QR</text>
-    </svg>`;
-  }
-  if (id === "golden") {
-    return `<svg viewBox="0 0 180 86" aria-hidden="true">
-      <defs>
-        <linearGradient id="goldCard" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#f59e0b"/>
-          <stop offset="50%" stop-color="#fde047"/>
-          <stop offset="100%" stop-color="#d97706"/>
-        </linearGradient>
-      </defs>
-      <!-- Regular cards behind -->
-      <rect x="20" y="20" width="58" height="48" rx="5" fill="#fffdf8" stroke="#c8b99e" stroke-width="1.3" transform="rotate(-7 49 44)"/>
-      <rect x="34" y="18" width="58" height="48" rx="5" fill="#fffdf8" stroke="#c8b99e" stroke-width="1.3"/>
-      <text x="63" y="45" text-anchor="middle" font-size="7" font-weight="700" fill="#9ca3af">290× Normaal</text>
-      <!-- Golden winning ticket -->
-      <rect x="92" y="14" width="74" height="58" rx="6" fill="url(#goldCard)" stroke="#92400e" stroke-width="1.5"/>
-      <text x="129" y="32" text-anchor="middle" font-size="8" font-weight="900" fill="#78350f">★ GOLDEN ★</text>
-      <text x="129" y="44" text-anchor="middle" font-size="7.5" font-weight="800" fill="#451a03">ONION WINNER</text>
-      <rect x="104" y="51" width="50" height="12" rx="6" fill="#78350f"/>
-      <text x="129" y="59.5" text-anchor="middle" font-size="6.2" font-weight="700" fill="#fef3c7">10× HAL 3.2</text>
-    </svg>`;
-  }
-  if (id === "gevouwen") {
-    return `<svg viewBox="0 0 180 86" aria-hidden="true">
-      <!-- Folded tent / bifolding mini business card -->
-      <polygon points="28,68 48,18 96,18 76,68" fill="#f5ede0" stroke="#b48a4e" stroke-width="1.4"/>
-      <polygon points="96,18 144,18 156,68 76,68" fill="#fffdf8" stroke="#b48a4e" stroke-width="1.4"/>
-      <!-- Crease line -->
-      <line x1="96" y1="18" x2="76" y2="68" stroke="#d97706" stroke-width="1.4" stroke-dasharray="3 2"/>
-      <!-- Left inside -->
-      <text x="61" y="38" text-anchor="middle" font-size="6.5" font-weight="800" fill="#d97706">WISSE</text>
-      <text x="60" y="47" text-anchor="middle" font-size="6.5" font-weight="800" fill="#1f2937">ONIONS</text>
-      <rect x="46" y="53" width="24" height="3" rx="1.5" fill="#9ca3af"/>
-      <!-- Right inside QR -->
-      <rect x="104" y="27" width="24" height="24" rx="2" fill="#1f2937"/>
-      <rect x="107" y="30" width="6" height="6" fill="#fff"/>
-      <rect x="119" y="30" width="6" height="6" fill="#fff"/>
-      <rect x="107" y="42" width="6" height="6" fill="#fff"/>
-      <text x="116" y="61" text-anchor="middle" font-size="5.8" font-weight="700" fill="#6b7280">300g karton</text>
-    </svg>`;
-  }
-  // medaillon
-  return `<svg viewBox="0 0 180 86" aria-hidden="true">
-    <!-- Front coin -->
-    <circle cx="58" cy="43" r="30" fill="#fffdf8" stroke="#d97706" stroke-width="2"/>
-    <circle cx="58" cy="43" r="25" fill="none" stroke="#f59e0b" stroke-width="0.9" stroke-dasharray="2 2"/>
-    <text x="58" y="38" text-anchor="middle" font-size="6.8" font-weight="800" fill="#d97706">WISSE ONIONS</text>
-    <text x="58" y="48" text-anchor="middle" font-size="5.8" font-weight="700" fill="#374151">“No puzzles.”</text>
-    <text x="58" y="57" text-anchor="middle" font-size="5" fill="#9ca3af">VOORKANT</text>
-    <!-- Back coin with QR -->
-    <circle cx="124" cy="43" r="30" fill="#fffdf8" stroke="#b48a4e" stroke-width="1.6"/>
-    <rect x="111" y="27" width="26" height="26" rx="2" fill="#1f2937"/>
-    <rect x="114" y="30" width="6" height="6" fill="#fff"/>
-    <rect x="128" y="30" width="6" height="6" fill="#fff"/>
-    <rect x="114" y="44" width="6" height="6" fill="#fff"/>
-    <text x="124" y="63" text-anchor="middle" font-size="5" font-weight="700" fill="#6b7280">ACHTERKANT QR</text>
-  </svg>`;
-}
-
-function render() {
-  document.getElementById("models-grid").innerHTML = MODELS.map(m => `
-    <button type="button" class="opt-card ${state.model === m.id ? "active" : ""}" onclick="pick('model','${m.id}')">
-      ${m.tag ? `<span class="rec-tag">${m.tag}</span>` : ""}
-      <div class="opt-title">${m.name}</div>
-      <div class="opt-desc">${m.desc}</div>
-      <div class="opt-meta">
-        <span><strong>Maat:</strong> ${m.dims}</span>
-        <span><strong>Binnenin:</strong> ${m.cavity}</span>
-        <span><strong>Doolhof:</strong> ${m.maze}</span>
-        <span><strong>Puzzeltijd:</strong> ${m.time}</span>
-        <div class="opt-price">${eurExact(m.priceLow)} – ${eurExact(m.priceHigh)} / stuk</div>
+  <noscript>Je ziet de standaarduitvoering. Schakel JavaScript in om je keuze te veranderen.</noscript>
+  <section id="ui" aria-labelledby="ui-title">
+    <h2 id="ui-title"><span>1</span>Kies de ui</h2>
+    <div class="config">
+      <div class="product">
+        <div class="stage" id="stage">
+          <div class="switch" aria-label="Weergave" role="group">
+            <button type="button" data-mode="skin" aria-pressed="true">Uienschil</button>
+            <button type="button" data-mode="print" aria-pressed="false">3D-print</button>
+          </div>
+          <div class="viewport" id="viewport">
+            <img id="product-image" data-source="assets/views/geel-skin.webp" fetchpriority="high" src="assets/views/geel-skin.webp" width="880" height="880" alt="Gesloten puzzelui met de structuur van een gele ui">
+            <canvas id="model" hidden aria-label="Draaibaar model van de puzzelui" tabindex="0"></canvas>
+          </div>
+          <div class="stage-actions">
+            <button type="button" id="turn" class="subtle">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7c-4 .7-6 2.5-6 5 0 3 4.5 5.5 10 5.5s10-2.5 10-5.5S17.5 6.5 12 6.5L15 3M12 6.5l3 3.2"/></svg><span>Draai 360°</span>
+            </button>
+            <button type="button" id="open" aria-pressed="false" class="dark-button">Open de ui</button>
+          </div>
+        </div>
+        <p id="material-note" class="small">De schil is een kleurvoorbeeld. Kies <b>3D-print</b> voor het effect van effen kunststof.</p>
+        <p id="viewer-status" class="small" role="status"></p>
       </div>
+      <div class="config-options">
+        <div class="colors" id="colors" role="group" aria-label="Kleur van de ui"><button type="button" aria-pressed="true" data-color="geel"><span class="swatch"></span>Geel</button><button type="button" aria-pressed="false" data-color="rood"><span class="swatch"></span>Rood</button><button type="button" aria-pressed="false" data-color="wit"><span class="swatch"></span>Wit</button></div>
+        <div class="options" id="models-grid" role="group" aria-label="Formaat en doolhof"><button type="button" aria-pressed="false" data-model="0" class="pick">
+      <span class="info"><b>Compact · Ø 58 mm</b>
+      <span class="small">26 stappen · 8 bochten</span>
+      <span class="small">2 doodlopende gangen</span></span>
+      <span class="price"><strong>€ 2,10 – € 2,90</strong>per stuk</span>
+    </button><button type="button" aria-pressed="true" data-model="1" class="pick">
+      <span class="info"><b>Standaard · Ø 68 mm</b>
+      <span class="small">44 stappen · 16 bochten</span>
+      <span class="small">4 doodlopende gangen</span></span>
+      <span class="price"><strong>€ 2,60 – € 3,50</strong>per stuk</span>
+    </button><button type="button" aria-pressed="false" data-model="2" class="pick">
+      <span class="info"><b>Deluxe · Ø 78 mm</b>
+      <span class="small">52 stappen · 16 bochten</span>
+      <span class="small">7 doodlopende gangen</span></span>
+      <span class="price"><strong>€ 3,40 – € 4,60</strong>per stuk</span>
+    </button></div>
+        <div class="size-note"><span id="chamber">Binnenruimte Ø 25,4 × 43,7 mm</span>
+          <details class="stls">
+            <summary>Printbestanden</summary>
+            <div><a id="base" download href="stl/optie2_standaard_onderkant.stl">Onderkant</a><a id="cap" download href="stl/optie2_standaard_bovenkap.stl">Bovenkap</a></div>
+          </details>
+        </div>
+        <p id="measurements" class="small">Hoogte 67,8 mm · geschatte puzzeltijd 45–75 sec.</p>
+      </div>
+    </div>
+  </section>
+  <section id="kaartjes" aria-labelledby="paper-title">
+    <div class="section-top">
+      <h2 id="paper-title"><span>2</span>Kies het kaartje</h2>
+      <a class="skip" href="#tekst">Andere uitspraak ↓</a>
+    </div>
+    <p class="help">Tik op een kaartje om het te kiezen. Met het vergrootglas zie je de details.</p>
+    <div class="paper-grid" id="cards-grid" role="group" aria-label="Vijf verschillende papiertjes"><article class="paper selected">
+    <button type="button" aria-pressed="true" data-paper="0" class="paper-choice">
+      <span class="art"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Een rol met oranje wikkel naast het uitgerolde kaartje. You solved the puzzle. With us, you never have to." class="paper-art" viewBox="0 0 640 350" width="640" height="350">
+    <g transform="rotate(-5 340 177)">
+      <g filter="url(#shadow-paper)">
+        <path d="M120 59 Q146 69 242 68 H597 L597 273 H199 Q144 272 120 265Z" fill="url(#sheet)"/>
+        <path d="M120 59 Q146 69 242 68 H597" fill="none" stroke="#fff" stroke-width="2.5"/>
+        <path d="M120 59 Q146 69 242 68 H597 L597 273 H199 Q144 272 120 265Z" fill="url(#curl)"/>
+        <path d="M588 68h9v205h-9z" fill="#ed741a"/>
+      </g>
+      <use href="#wisse-logo" xlink:href="#wisse-logo" x="172" y="88" width="124" height="51.47530864197531"/>
+      <text font-family="Arial, Helvetica, sans-serif" font-weight="650" letter-spacing="1.8" font-size="12" fill="#946036" text-anchor="end" x="563" y="105">DUTCH ONIONS</text>
+      <text class="paper-copy" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="25" fill="#201d18" text-anchor="start"><tspan x="173" y="165.75">You solved the</tspan> <tspan x="173" y="194.25">puzzle. With us,</tspan> <tspan x="173" y="222.75">you never have to.</tspan></text>
+      <path d="M174 240 L240 240" fill="none" stroke="#ed741a" stroke-width="3"/>
+      <text font-family="Arial, Helvetica, sans-serif" font-weight="500" letter-spacing="0.1" font-size="14" fill="#635646" text-anchor="start" x="255" y="245">rinus@wiscomex.com</text>
+      <use href="#contact-qr" xlink:href="#contact-qr" x="458" y="122" width="109" height="109"/>
+      <text font-family="Arial, Helvetica, sans-serif" font-weight="650" letter-spacing="2" font-size="12" fill="#201d18" text-anchor="middle" x="512" y="249">CONTACT</text>
+    </g>
+    <g filter="url(#shadow-paper)" transform="rotate(10 100 171)">
+      <path d="M54 68 Q54 45 97 45 Q140 45 140 68 V272 C139 293 55 293 54 272Z" fill="url(#rolled)"/>
+      <ellipse cx="97" cy="65" rx="43" ry="17" fill="#fffdf7"/>
+      <ellipse cx="97" cy="66" rx="38.5" ry="14.4" fill="url(#tunnel)"/>
+      <path d="M135 65 C136 82 54 84 60 64 Q63 53 99 53 C145 53 144 77 94 77 C54 77 53 54 101 55 C142 56 135 75 93 75" stroke="#e9ddc9" stroke-width="1.7" fill="none"/>
+      <path d="M54 136 C55 155 139 155 140 136 V203 C139 222 55 222 54 203Z" fill="url(#sleeve)"/>
+      <use href="#light-mark" xlink:href="#light-mark" x="80" y="157" width="34" height="41"/>
+    </g></svg></span>
+      <span class="info"><span class="name-row"><b>Rolletje</b><span class="price">€ 0,14 / stuk</span></span>
+      <span class="desc">Dun papier met een oranje bandje. Rol het open om de tekst te lezen.</span><span class="size">85 × 34 mm</span></span>
     </button>
-  `).join("");
-
-  document.getElementById("cards-grid").innerHTML = CARDS.map(c => `
-    <button type="button" class="opt-card ${state.card === c.id ? "active" : ""}" onclick="pick('card','${c.id}')">
-      ${c.tag ? `<span class="rec-tag">${c.tag}</span>` : ""}
-      <div class="opt-title">${c.name}</div>
-      <div class="card-vis">${cardSvg(c.id)}</div>
-      <div class="opt-desc">${c.desc}</div>
-      <div class="opt-price">~${eurExact(c.unitCost)} / stuk</div>
+    <button type="button" class="zoom" data-zoom="0" aria-label="Rolletje vergroten" aria-haspopup="dialog"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></svg></button>
+  </article><article class="paper">
+    <button type="button" aria-pressed="false" data-paper="1" class="paper-choice">
+      <span class="art"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Drie panelen in een Z-vouw met oranje middenvlak. You solved the puzzle. With us, you never have to." class="paper-art" viewBox="0 0 640 350" width="640" height="350">
+  <g filter="url(#shadow-paper)">
+    <g transform="matrix(1 -.16 0 1 43 70)">
+      <path d="M0 0 H181 V237 H0Z" fill="url(#fold-left)"/>
+      <use href="#wisse-logo" xlink:href="#wisse-logo" x="18" y="19" width="119" height="49.39969135802469"/>
+      <path d="M19 87 L64 87" fill="none" stroke="#ed741a" stroke-width="3"/>
+      <text class="paper-copy" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="20" fill="#201d18" text-anchor="start"><tspan x="18" y="123.40">You solved</tspan> <tspan x="18" y="146.20">the puzzle.</tspan> <tspan x="18" y="169.00">With us, you</tspan> <tspan x="18" y="191.80">never have to.</tspan></text>
+      <text font-family="Arial, Helvetica, sans-serif" font-weight="650" letter-spacing="1.15" font-size="10" fill="#88552c" text-anchor="start" x="18" y="219">THE NETHERLANDS</text>
+    </g>
+    <g transform="matrix(1 .205 0 1 224 41.04)">
+      <path d="M0 0 H174 V237 H0Z" fill="url(#fold-orange)"/>
+      <use href="#light-mark" xlink:href="#light-mark" x="57" y="27" width="60" height="74"/>
+      <text font-family="Arial, Helvetica, sans-serif" font-weight="800" letter-spacing="0.5" font-size="20" fill="#fff" text-anchor="middle" x="87" y="143">SORTED &amp;</text>
+      <text font-family="Arial, Helvetica, sans-serif" font-weight="800" letter-spacing="0.5" font-size="20" fill="#fff" text-anchor="middle" x="87" y="167">PACKED</text>
+      <text font-family="Arial, Helvetica, sans-serif" font-weight="700" letter-spacing="1.7" font-size="12" fill="#fff" text-anchor="middle" x="87" y="206">IN KAPELLE</text>
+    </g>
+    <g transform="matrix(1 -.16 0 1 398 76.71)">
+      <path d="M0 0 H194 V237 H0Z" fill="url(#fold-right)"/>
+      <text font-family="Arial, Helvetica, sans-serif" font-weight="650" letter-spacing="1.6" font-size="14" fill="#201d18" text-anchor="middle" x="97" y="39">LET’S TALK</text>
+      <use href="#contact-qr" xlink:href="#contact-qr" x="36" y="51" width="122" height="122"/>
+      <text font-family="Arial, Helvetica, sans-serif" font-weight="650" letter-spacing="0" font-size="16" fill="#201d18" text-anchor="middle" x="97" y="194">Rinus Wisse</text>
+      <text font-family="Arial, Helvetica, sans-serif" font-weight="500" letter-spacing="0" font-size="13" fill="#201d18" text-anchor="middle" x="97" y="213">rinus@wiscomex.com</text>
+    </g>
+  </g></svg></span>
+      <span class="info"><span class="name-row"><b>Harmonica</b><span class="price">€ 0,24 / stuk</span></span>
+      <span class="desc">Drie luikjes met de uitspraak, de paklijn in Kapelle en de QR-code.</span><span class="size">22 × 34 mm gevouwen</span></span>
     </button>
-  `).join("");
-
-  document.getElementById("quotes-grid").innerHTML = QUOTES.map((q, i) => `
-    <button type="button" class="quote-btn ${state.quoteIdx === i ? "active" : ""}" onclick="pick('quoteIdx',${i})">
-      <div class="quote-en">${i + 1}. “${q.en}”</div>
-      <div class="quote-nl">${q.nl}</div>
+    <button type="button" class="zoom" data-zoom="1" aria-label="Harmonica vergroten" aria-haspopup="dialog"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></svg></button>
+  </article><article class="paper">
+    <button type="button" aria-pressed="false" data-paper="2" class="paper-choice">
+      <span class="art"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Een goudkleurig winkaartje boven op gewone kaartjes. You solved the puzzle. With us, you never have to." class="paper-art" viewBox="0 0 640 350" width="640" height="350">
+   <g transform="translate(68 68) rotate(-8 205 96)" filter="url(#shadow-paper)">
+     <rect x="0" y="0" width="460" height="197" fill="#f3ede1"/>
+     <rect x="0" y="0" width="460" height="197" fill="#fffefa" transform="rotate(5 81 200)"/>
+     <use href="#wisse-logo" xlink:href="#wisse-logo" x="14" y="20" width="115" height="47.739197530864196"/>
+     <path d="M451 0h9v197h-9z" fill="#ed741a"/>
+   </g>
+   <g transform="rotate(5 323 166)" filter="url(#shadow-paper)">
+     <rect x="87" y="65" width="480" height="203" rx="3" fill="url(#foil)"/>
+     <rect x="97" y="75" width="460" height="183" rx="1" fill="none" stroke="#845013" stroke-width="1.6"/>
+     <rect x="101" y="79" width="452" height="175" fill="none" stroke="#fffae5" stroke-width=".8"/>
+     <use href="#ink-mark" xlink:href="#ink-mark" x="117" y="92" width="32" height="39"/>
+     <text font-family="Arial, Helvetica, sans-serif" font-weight="900" letter-spacing="0.75" font-size="26" fill="#482b13" text-anchor="start" x="158" y="120">GOLDEN ONION</text>
+     <text class="paper-copy" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="19" fill="#472b18" text-anchor="start"><tspan x="119" y="161.44">You solved the puzzle.</tspan> <tspan x="119" y="183.10">With us, you never have to.</tspan></text>
+     <path d="M119 208 L382 208" fill="none" stroke="#95612c" stroke-width="1"/>
+     <text font-family="Arial, Helvetica, sans-serif" font-weight="800" letter-spacing="1.9" font-size="14" fill="#472b18" text-anchor="start" x="119" y="235">YOU WIN   /   HALL 3.2</text>
+     <path d="M406 82v171" stroke="#88521f" stroke-width="1.3" stroke-dasharray="4 5"/>
+     <use href="#contact-qr" xlink:href="#contact-qr" x="423" y="111" width="114" height="114"/>
+     <text font-family="Arial, Helvetica, sans-serif" font-weight="650" letter-spacing="1.2" font-size="10" fill="#472b18" text-anchor="middle" x="480" y="101">WISSE ONIONS</text>
+     <text font-family="Arial, Helvetica, sans-serif" font-weight="650" letter-spacing="1.2" font-size="11" fill="#472b18" text-anchor="middle" x="480" y="241">CONTACT</text>
+   </g></svg></span>
+      <span class="info"><span class="name-row"><b>Golden Onion</b><span class="price">€ 0,19 / stuk</span></span>
+      <span class="desc">Tien gouden winkaartjes tussen de gewone rolletjes. De prijs bepaal je zelf.</span><span class="size">85 × 34 mm</span></span>
     </button>
-  `).join("");
-
-  document.getElementById("mints-grid").innerHTML = MINTS.map(mt => `
-    <button type="button" class="opt-card ${state.mint === mt.id ? "active" : ""}" onclick="pick('mint','${mt.id}')">
-      ${mt.tag ? `<span class="rec-tag">${mt.tag}</span>` : ""}
-      <div class="opt-title">${mt.name}</div>
-      <div class="opt-desc">${mt.desc}</div>
-      <div class="opt-price">${mt.fixedNote}</div>
+    <button type="button" class="zoom" data-zoom="2" aria-label="Golden Onion vergroten" aria-haspopup="dialog"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></svg></button>
+  </article><article class="paper">
+    <button type="button" aria-pressed="false" data-paper="3" class="paper-choice">
+      <span class="art"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Een opengevouwen kaart met een donkere linkerhelft en een witte rechterhelft. You solved the puzzle. With us, you never have to." class="paper-art" viewBox="0 0 640 350" width="640" height="350">
+    <g filter="url(#shadow-paper)">
+      <path d="M116 57 L329 35 L490 243 L311 284 L145 291Z" fill="#aa9678"/>
+      <g transform="matrix(1 -.14 0 1 124 64)">
+        <path d="M0 0H198V247H0Z" fill="url(#fold-ink)"/>
+        <use href="#light-logo" xlink:href="#light-logo" x="21" y="24" width="138" height="57.28703703703704"/>
+        <path d="M22 99 L66 99" fill="none" stroke="#fc9139" stroke-width="3.3"/>
+        <text class="paper-copy" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="21" fill="#fffcf5" text-anchor="start"><tspan x="21" y="137.02">You solved</tspan> <tspan x="21" y="160.96">the puzzle.</tspan> <tspan x="21" y="184.90">With us, you</tspan> <tspan x="21" y="208.84">never have to.</tspan></text>
+      </g>
+      <g transform="matrix(1 .14 0 1 322 36.28)">
+        <path d="M0 0H198V247H0Z" fill="url(#fold-right)"/>
+        <path d="M0 235H198V247H0Z" fill="#ed741a"/>
+        <text font-family="Arial, Helvetica, sans-serif" font-weight="650" letter-spacing="0" font-size="21" fill="#201d18" text-anchor="middle" x="99" y="39">Rinus Wisse</text>
+        <text font-family="Arial, Helvetica, sans-serif" font-weight="500" letter-spacing="0" font-size="14" fill="#201d18" text-anchor="middle" x="99" y="60">rinus@wiscomex.com</text>
+        <use href="#contact-qr" xlink:href="#contact-qr" x="35" y="72" width="128" height="128"/>
+        <text font-family="Arial, Helvetica, sans-serif" font-weight="650" letter-spacing="1.6" font-size="12" fill="#78401d" text-anchor="middle" x="99" y="217">GET IN TOUCH</text>
+      </g>
+    </g></svg></span>
+      <span class="info"><span class="name-row"><b>Vouwkaartje</b><span class="price">€ 0,16 / stuk</span></span>
+      <span class="desc">Steviger papier met één vouw. Links de tekst, rechts de contactgegevens.</span><span class="size">22 × 34 mm gevouwen</span></span>
     </button>
-  `).join("");
-
-  document.getElementById("qty-row").innerHTML = QTYS.map(q => `
-    <button type="button" class="qty-pill ${state.qty === q ? "active" : ""}" onclick="pick('qty',${q})">
-      ${q} stuks${q === 300 ? " ★" : ""}
+    <button type="button" class="zoom" data-zoom="3" aria-label="Vouwkaartje vergroten" aria-haspopup="dialog"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></svg></button>
+  </article><article class="paper">
+    <button type="button" aria-pressed="false" data-paper="4" class="paper-choice">
+      <span class="art"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Voor- en achterkant van één rond kaartje. You solved the puzzle. With us, you never have to." class="paper-art" viewBox="0 0 640 350" width="640" height="350">
+    <g filter="url(#shadow-paper)">
+      <circle cx="441" cy="170" r="127" fill="#d6b98c"/>
+      <circle cx="441" cy="167" r="127" fill="url(#fold-ink)"/>
+      <circle cx="441" cy="167" r="118" fill="none" stroke="#d89152" stroke-width="1.6"/>
+      <text font-family="Arial, Helvetica, sans-serif" font-weight="650" letter-spacing="2.4" font-size="14" fill="#ffb476" text-anchor="middle" x="441" y="83">CONTACT</text>
+      <use href="#contact-qr" xlink:href="#contact-qr" x="374" y="99" width="134" height="134"/>
+      <text font-family="Arial, Helvetica, sans-serif" font-weight="650" letter-spacing="0.35" font-size="16" fill="#fff" text-anchor="middle" x="441" y="258">Rinus Wisse</text>
+    </g>
+    <g filter="url(#shadow-paper)" transform="rotate(-6 198 174)">
+      <circle cx="198" cy="177" r="127" fill="#c1a982"/>
+      <circle cx="198" cy="174" r="127" fill="url(#sheet)"/>
+      <circle cx="198" cy="174" r="117" stroke="#ec842f" stroke-width="2" fill="none"/>
+      <use href="#wisse-logo" xlink:href="#wisse-logo" x="134" y="81" width="128" height="53.135802469135804"/>
+      <text class="paper-copy" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="20" fill="#201d18" text-anchor="middle"><tspan x="198" y="173.80">You solved the</tspan> <tspan x="198" y="196.60">puzzle. With us,</tspan> <tspan x="198" y="219.40">you never have to.</tspan></text>
+      <path d="M174 254 L222 254" fill="none" stroke="#ed741a" stroke-width="3"/>
+    </g></svg></span>
+      <span class="info"><span class="name-row"><b>Rond kaartje</b><span class="price">€ 0,20 / stuk</span></span>
+      <span class="desc">Ligt plat op de bodem. De tekst staat voorop, de QR-code achterop.</span><span class="size">Ø 23 mm</span></span>
     </button>
-  `).join("");
-
-  document.getElementById("btn-open").textContent = state.isOpen ? "Dichtdoen (gesloten ui)" : "Openmaken (bekijk doolhof)";
-  renderSummary();
-}
-
-render();
-loadModel(state.model);
+    <button type="button" class="zoom" data-zoom="4" aria-label="Rond kaartje vergroten" aria-haspopup="dialog"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></svg></button>
+  </article></div>
+    <p class="small note">De maten passen zich aan de ui aan. De QR-code opent de <a href="https://www.wiscomex.com/contact" target="_blank" rel="noopener">contactpagina van Wiscomex</a>.</p>
+  </section>
+  <section id="tekst" aria-labelledby="text-title">
+    <h2 id="text-title"><span>3</span>Kies de uitspraak</h2>
+    <div class="statement">
+      <div class="proof">
+        <button type="button" id="chosen-art" class="art" aria-label="Gekozen kaartje vergroten"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Een rol met oranje wikkel naast het uitgerolde kaartje. You solved the puzzle. With us, you never have to." class="paper-art" viewBox="0 0 640 350" width="640" height="350">
+    <g transform="rotate(-5 340 177)">
+      <g filter="url(#shadow-paper)">
+        <path d="M120 59 Q146 69 242 68 H597 L597 273 H199 Q144 272 120 265Z" fill="url(#sheet)"/>
+        <path d="M120 59 Q146 69 242 68 H597" fill="none" stroke="#fff" stroke-width="2.5"/>
+        <path d="M120 59 Q146 69 242 68 H597 L597 273 H199 Q144 272 120 265Z" fill="url(#curl)"/>
+        <path d="M588 68h9v205h-9z" fill="#ed741a"/>
+      </g>
+      <use href="#wisse-logo" xlink:href="#wisse-logo" x="172" y="88" width="124" height="51.47530864197531"/>
+      <text font-family="Arial, Helvetica, sans-serif" font-weight="650" letter-spacing="1.8" font-size="12" fill="#946036" text-anchor="end" x="563" y="105">DUTCH ONIONS</text>
+      <text class="paper-copy" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="25" fill="#201d18" text-anchor="start"><tspan x="173" y="165.75">You solved the</tspan> <tspan x="173" y="194.25">puzzle. With us,</tspan> <tspan x="173" y="222.75">you never have to.</tspan></text>
+      <path d="M174 240 L240 240" fill="none" stroke="#ed741a" stroke-width="3"/>
+      <text font-family="Arial, Helvetica, sans-serif" font-weight="500" letter-spacing="0.1" font-size="14" fill="#635646" text-anchor="start" x="255" y="245">rinus@wiscomex.com</text>
+      <use href="#contact-qr" xlink:href="#contact-qr" x="458" y="122" width="109" height="109"/>
+      <text font-family="Arial, Helvetica, sans-serif" font-weight="650" letter-spacing="2" font-size="12" fill="#201d18" text-anchor="middle" x="512" y="249">CONTACT</text>
+    </g>
+    <g filter="url(#shadow-paper)" transform="rotate(10 100 171)">
+      <path d="M54 68 Q54 45 97 45 Q140 45 140 68 V272 C139 293 55 293 54 272Z" fill="url(#rolled)"/>
+      <ellipse cx="97" cy="65" rx="43" ry="17" fill="#fffdf7"/>
+      <ellipse cx="97" cy="66" rx="38.5" ry="14.4" fill="url(#tunnel)"/>
+      <path d="M135 65 C136 82 54 84 60 64 Q63 53 99 53 C145 53 144 77 94 77 C54 77 53 54 101 55 C142 56 135 75 93 75" stroke="#e9ddc9" stroke-width="1.7" fill="none"/>
+      <path d="M54 136 C55 155 139 155 140 136 V203 C139 222 55 222 54 203Z" fill="url(#sleeve)"/>
+      <use href="#light-mark" xlink:href="#light-mark" x="80" y="157" width="34" height="41"/>
+    </g></svg></button>
+        <div class="caption"><b id="chosen-title">Rolletje</b><span id="chosen-size">85 × 34 mm</span></div>
+      </div>
+      <div class="quote-controls">
+        <div class="pager">
+          <button type="button" data-cycle="-1" aria-label="Vorige uitspraak">←</button>
+          <b id="counter">Uitspraak 1 van 10</b>
+          <button type="button" data-cycle="1" aria-label="Volgende uitspraak">→</button>
+        </div>
+        <blockquote id="quote-en" lang="en" aria-live="polite">You solved the puzzle. With us, you never have to.</blockquote>
+        <p id="quote-nl">Jij loste de puzzel op. Bij ons hoeft dat nooit.</p>
+        <button type="button" class="text-btn" id="all-quotes" aria-expanded="false" aria-controls="quotes-grid">Toon alle 10 uitspraken ↓</button>
+      </div>
+    </div>
+    <div id="quotes-grid" hidden><button type="button" aria-pressed="true" data-quote="0" class="quote"><span class="index">01</span>
+    <span><b lang="en">You solved the puzzle. With us, you never have to.</b><span class="small">Jij loste de puzzel op. Bij ons hoeft dat nooit.</span></span>
+    </button><button type="button" aria-pressed="false" data-quote="1" class="quote"><span class="index">02</span>
+    <span><b lang="en">The hardest part of buying onions should be opening this one.</b><span class="small">Het moeilijkste aan uien kopen zou deze openmaken moeten zijn.</span></span>
+    </button><button type="button" aria-pressed="false" data-quote="2" class="quote"><span class="index">03</span>
+    <span><b lang="en">Sorting onions shouldn’t be a maze — we now do it in-house.</b><span class="small">Uien sorteren hoort geen doolhof te zijn — wij doen het nu zelf.</span></span>
+    </button><button type="button" aria-pressed="false" data-quote="3" class="quote"><span class="index">04</span>
+    <span><b lang="en">We love a good puzzle. Just not in your supply chain.</b><span class="small">We houden van een goede puzzel. Alleen niet in jouw keten.</span></span>
+    </button><button type="button" aria-pressed="false" data-quote="4" class="quote"><span class="index">05</span>
+    <span><b lang="en">Layers of quality. Zero layers of hassle.</b><span class="small">Lagen van kwaliteit. Nul lagen gedoe.</span></span>
+    </button><button type="button" aria-pressed="false" data-quote="5" class="quote"><span class="index">06</span>
+    <span><b lang="en">No more puzzling over supply. Sorted, packed &amp; exported by Wisse Onions.</b><span class="small">Geen gepuzzel meer over levering. Gesorteerd, verpakt &amp; geëxporteerd.</span></span>
+    </button><button type="button" aria-pressed="false" data-quote="6" class="quote"><span class="index">07</span>
+    <span><b lang="en">Took you 30 seconds to crack. Our sorting &amp; packing takes zero guesswork.</b><span class="small">Kostte je 30 sec. Ons sorteren &amp; verpakken kent nul giswerk.</span></span>
+    </button><button type="button" aria-pressed="false" data-quote="7" class="quote"><span class="index">08</span>
+    <span><b lang="en">You found the core. Meet ours: in-house sorting &amp; packing in the Netherlands.</b><span class="small">Je vond de kern. Maak kennis met de onze: zelf sorteren &amp; verpakken.</span></span>
+    </button><button type="button" aria-pressed="false" data-quote="8" class="quote"><span class="index">09</span>
+    <span><b lang="en">Twist, slide, done. That’s how easy ordering Dutch onions should be.</b><span class="small">Draaien, schuiven, klaar. Zo makkelijk hoort uien bestellen te zijn.</span></span>
+    </button><button type="button" aria-pressed="false" data-quote="9" class="quote"><span class="index">10</span>
+    <span><b lang="en">Every layer counts. Now sorted and packed under our own roof.</b><span class="small">Elke laag telt. Nu gesorteerd en verpakt onder ons eigen dak.</span></span>
+    </button></div>
+  </section>
+  <section id="oplage" aria-labelledby="quantity-title">
+    <h2 id="quantity-title"><span>4</span>Pepermunt en aantal</h2>
+    <div id="mints-grid" class="mints" role="group" aria-label="Pepermunt"><button type="button" aria-pressed="false" data-mint="0" class="pick"><span class="info"><b>Geen pepermunt</b><span class="small">Alleen het kaartje</span></span></button><button type="button" aria-pressed="true" data-mint="1" class="pick"><span class="info"><b>King</b><span class="small">Los verpakt · ca. € 27 per doos van 500</span></span></button><button type="button" aria-pressed="false" data-mint="2" class="pick"><span class="info"><b>Eigen wikkel</b><span class="small">Wisse Onions · ca. € 0,22 per stuk</span></span></button></div>
+    <p class="small" id="fit-note">Controleer bij de proefprint of de wikkel en het kaartje samen passen.</p>
+    <div id="qty-row" class="qty" role="group" aria-label="Aantal uien"><button type="button" aria-pressed="false" data-qty="200">200 stuks</button><button type="button" aria-pressed="true" data-qty="300">300 stuks</button><button type="button" aria-pressed="false" data-qty="400">400 stuks</button><button type="button" aria-pressed="false" data-qty="500">500 stuks</button></div>
+  </section>
+  <section id="prijs" class="summary" aria-labelledby="summary-title">
+    <div class="selected">
+      <h2 id="summary-title">Jouw keuze</h2>
+      <div id="selection" class="choice-text"></div>
+      <blockquote id="s-quote" lang="en"></blockquote>
+    </div>
+    <div class="totals">
+      <div><span>3D-print</span><strong id="c-print"></strong></div>
+      <div><span>Kaartjes</span><strong id="c-card"></strong></div>
+      <div><span>Pepermunt</span><strong id="c-mint"></strong></div>
+      <div class="total"><span>Raming excl. btw</span><strong id="c-total" aria-live="polite">€ 849 – € 1.119</strong></div>
+      <p class="small" id="c-unit"></p>
+    </div>
+    <div class="actions">
+      <a id="wa-btn" target="_blank" rel="noopener" class="orange-button">Deel keuze via WhatsApp</a>
+      <button id="copy-btn" type="button" class="light-btn">Kopieer keuze</button>
+      <span role="status" id="toast"></span>
+    </div>
+    <p class="small estimate">Richtprijzen op basis van de gekozen oplage. De offerte en proefprint moeten prijs, pasvorm en levertijd nog bevestigen.</p>
+  </section>
+</main>
+<footer class="wrap"><span>Wisse Onions · Fruit Logistica 2027</span><a href="#ui">Terug naar de ui ↑</a></footer>
+<dialog id="detail" aria-labelledby="detail-title">
+  <div class="dialog-body">
+    <div class="section-top"><h2 id="detail-title">Kaartje</h2><button class="close" type="button" aria-label="Sluiten" autofocus>×</button></div>
+    <div id="pan-area"><div id="detail-art" class="art"></div></div>
+    <button type="button" class="text-btn" id="magnify" aria-pressed="false">2× vergroten</button>
+    <div class="dialog-copy"><div class="pager">
+      <button type="button" data-cycle="-1" aria-label="Vorige uitspraak">←</button>
+      <b id="detail-count"></b>
+      <button type="button" data-cycle="1" aria-label="Volgende uitspraak">→</button>
+    </div>
+    <blockquote lang="en" id="detail-quote" aria-live="polite"></blockquote>
+    <p id="detail-size" class="small"></p>
+    <button class="dark-button" id="choose-detail" type="button">Kies dit kaartje</button></div>
+  </div>
+</dialog>
+<script>(()=>{var W=[{outer_diam_mm:58,size_mm:[58,55.3,57.8],total_height_mm:57.8,H_seam:19.4,H_core:18.65,cavity_diam_mm:21.4,cavity_height_mm:35.65,radial_gap_mm:.4,channel_height_mm:3.1,pin_height_mm:1.96,volume_cm3:72.87,maze:{rows:7,cols:12,shortest_steps:26,turns:8,dead_ends:2,start_col:8,exit_col:0},route:[[0,0],[0,3.1],[-30,3.1],[-60,3.1],[-90,3.1],[-120,3.1],[-120,5.425],[-120,7.75],[-120,10.075],[-120,12.4],[-150,12.4],[-180,12.4],[-180,10.075],[-180,7.75],[-180,5.425],[-180,3.1],[-210,3.1],[-240,3.1],[-270,3.1],[-300,3.1],[-300,5.425],[-300,7.75],[-300,10.075],[-300,12.4],[-270,12.4],[-240,12.4],[-240,15.025],[-240,19.15]],base_stl:"optie1_compact_onderkant.stl",cap_stl:"optie1_compact_bovenkap.stl",file:"./assets/optie1_compact.bin?v=5d1b12530b"},{outer_diam_mm:68,size_mm:[68,64.8,67.8],total_height_mm:67.8,H_seam:22.8,H_core:23.3,cavity_diam_mm:25.4,cavity_height_mm:43.7,radial_gap_mm:.4,channel_height_mm:3.1,pin_height_mm:1.96,volume_cm3:117.24,maze:{rows:9,cols:14,shortest_steps:44,turns:16,dead_ends:4,start_col:2,exit_col:2},route:[[0,0],[0,3.1],[25.7143,3.1],[51.4286,3.1],[77.1429,3.1],[102.8571,3.1],[128.5714,3.1],[154.2857,3.1],[154.2857,5.425],[154.2857,7.75],[180,7.75],[205.7143,7.75],[205.7143,5.425],[205.7143,3.1],[231.4286,3.1],[257.1429,3.1],[257.1429,5.425],[257.1429,7.75],[257.1429,10.075],[257.1429,12.4],[257.1429,14.725],[257.1429,17.05],[231.4286,17.05],[205.7143,17.05],[205.7143,14.725],[205.7143,12.4],[180,12.4],[154.2857,12.4],[154.2857,14.725],[154.2857,17.05],[128.5714,17.05],[102.8571,17.05],[77.1429,17.05],[51.4286,17.05],[51.4286,14.725],[51.4286,12.4],[25.7143,12.4],[0,12.4],[-25.7143,12.4],[-51.4286,12.4],[-51.4286,14.725],[-51.4286,17.05],[-25.7143,17.05],[0,17.05],[0,19.675],[0,23.8]],base_stl:"optie2_standaard_onderkant.stl",cap_stl:"optie2_standaard_bovenkap.stl",file:"./assets/optie2_standaard.bin?v=9159c9da83"},{outer_diam_mm:78,size_mm:[78,74.4,77.8],total_height_mm:77.8,H_seam:26.1,H_core:27.95,cavity_diam_mm:29.6,cavity_height_mm:51.65,radial_gap_mm:.4,channel_height_mm:3.1,pin_height_mm:1.96,volume_cm3:176.22,maze:{rows:11,cols:16,shortest_steps:52,turns:16,dead_ends:7,start_col:0,exit_col:14},route:[[0,0],[0,3.1],[22.5,3.1],[45,3.1],[67.5,3.1],[90,3.1],[90,5.425],[90,7.75],[112.5,7.75],[135,7.75],[135,5.425],[135,3.1],[157.5,3.1],[180,3.1],[202.5,3.1],[225,3.1],[247.5,3.1],[270,3.1],[292.5,3.1],[315,3.1],[315,5.425],[315,7.75],[315,10.075],[315,12.4],[292.5,12.4],[270,12.4],[270,14.725],[270,17.05],[270,19.375],[270,21.7],[247.5,21.7],[225,21.7],[225,19.375],[225,17.05],[202.5,17.05],[180,17.05],[157.5,17.05],[135,17.05],[135,14.725],[135,12.4],[112.5,12.4],[90,12.4],[90,14.725],[90,17.05],[90,19.375],[90,21.7],[67.5,21.7],[45,21.7],[22.5,21.7],[0,21.7],[-22.5,21.7],[-45,21.7],[-45,24.325],[-45,28.45]],base_stl:"optie3_deluxe_onderkant.stl",cap_stl:"optie3_deluxe_bovenkap.stl",file:"./assets/optie3_deluxe.bin?v=69bbb5c89d"}];var g=[{en:"You solved the puzzle. With us, you never have to.",nl:"Jij loste de puzzel op. Bij ons hoeft dat nooit."},{en:"The hardest part of buying onions should be opening this one.",nl:"Het moeilijkste aan uien kopen zou deze openmaken moeten zijn."},{en:"Sorting onions shouldn’t be a maze — we now do it in-house.",nl:"Uien sorteren hoort geen doolhof te zijn — wij doen het nu zelf."},{en:"We love a good puzzle. Just not in your supply chain.",nl:"We houden van een goede puzzel. Alleen niet in jouw keten."},{en:"Layers of quality. Zero layers of hassle.",nl:"Lagen van kwaliteit. Nul lagen gedoe."},{en:"No more puzzling over supply. Sorted, packed & exported by Wisse Onions.",nl:"Geen gepuzzel meer over levering. Gesorteerd, verpakt & geëxporteerd."},{en:"Took you 30 seconds to crack. Our sorting & packing takes zero guesswork.",nl:"Kostte je 30 sec. Ons sorteren & verpakken kent nul giswerk."},{en:"You found the core. Meet ours: in-house sorting & packing in the Netherlands.",nl:"Je vond de kern. Maak kennis met de onze: zelf sorteren & verpakken."},{en:"Twist, slide, done. That’s how easy ordering Dutch onions should be.",nl:"Draaien, schuiven, klaar. Zo makkelijk hoort uien bestellen te zijn."},{en:"Every layer counts. Now sorted and packed under our own roof.",nl:"Elke laag telt. Nu gesorteerd en verpakt onder ons eigen dak."}],k=[{id:"optie1_compact",name:"Compact",low:2.1,high:2.9,seconds:"30–45 sec",height:27,panel:19,disk:19},{id:"optie2_standaard",name:"Standaard",low:2.6,high:3.5,seconds:"45–75 sec",height:34,panel:22,disk:23},{id:"optie3_deluxe",name:"Deluxe",low:3.4,high:4.6,seconds:"1½–2½ min",height:40,panel:26,disk:27}],x=[{id:"rolletje",name:"Rolletje",cost:.14,desc:"Dun papier met een oranje bandje. Rol het open om de tekst te lezen.",alt:"Een rol met oranje wikkel naast het uitgerolde kaartje."},{id:"harmonica",name:"Harmonica",cost:.24,desc:"Drie luikjes met de uitspraak, de paklijn in Kapelle en de QR-code.",alt:"Drie panelen in een Z-vouw met oranje middenvlak."},{id:"golden",name:"Golden Onion",cost:.19,desc:"Tien gouden winkaartjes tussen de gewone rolletjes. De prijs bepaal je zelf.",alt:"Een goudkleurig winkaartje boven op gewone kaartjes."},{id:"gevouwen",name:"Vouwkaartje",cost:.16,desc:"Steviger papier met één vouw. Links de tekst, rechts de contactgegevens.",alt:"Een opengevouwen kaart met een donkere linkerhelft en een witte rechterhelft."},{id:"medaillon",name:"Rond kaartje",cost:.2,desc:"Ligt plat op de bodem. De tekst staat voorop, de QR-code achterop.",alt:"Voor- en achterkant van één rond kaartje."}],J=[{id:"geen",name:"Geen pepermunt",cost:0,label:"Alleen het kaartje"},{id:"king",name:"King",cost:27,label:"Los verpakt · ca. € 27 per doos van 500"},{id:"bedrukt",name:"Eigen wikkel",cost:.22,label:"Wisse Onions · ca. € 0,22 per stuk"}],F={geel:"Geel",rood:"Rood",wit:"Wit"};var ue={model:1,paper:0,quote:0,color:"geel",mint:1,qty:300};function T(e,t){let{panel:n,height:r,disk:s}=t;return e.id==="medaillon"?"Ø "+s+" mm":e.id==="harmonica"||e.id==="gevouwen"?n+" × "+r+" mm gevouwen":"85 × "+r+" mm"}var I=e=>"€ "+e.toFixed(2).replace(".",","),H=e=>"€ "+Math.round(e).toLocaleString("nl-NL");function he(e){let t=k[e.model],n=x[e.paper],r=J[e.mint],s=e.qty>=500?.9:e.qty>=400?.95:1,c=Math.max(35,n.cost*e.qty),d=r.id==="king"?r.cost:r.cost*e.qty,m=e.qty*s*t.low,p=e.qty*s*t.high;return{printMin:m,printMax:p,paper:c,mint:d,min:m+c+d,max:p+c+d}}var u="#201d18",qe="#fffcf5",b="#ed741a",X=e=>String(e).replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"})[t]),E=(e,t,n,r,s=r)=>`<use href="#${e}" xlink:href="#${e}" x="${t}" y="${n}" width="${r}" height="${s}"/>`,A=(e,t,n,r=!1)=>E(r?"light-logo":"wisse-logo",e,t,n,n*269/648),C=(e,t,n)=>E("contact-qr",e,t,n),l=(e,t,n,r,s=u,c="start",d=0,m=650)=>`<text font-family="Arial, Helvetica, sans-serif" font-weight="${m}" letter-spacing="${d}" font-size="${r}" fill="${s}" text-anchor="${c}" x="${t}" y="${n}">${X(e)}</text>`,O=(e,t,n,r,s,c=1)=>`<path d="M${e} ${t} L${n} ${r}" fill="none" stroke="${s}" stroke-width="${c}"/>`;function fe(e){return[...e].reduce((t,n)=>t+(/[ilIjt ,.:'’]/.test(n)?.3:/[mwMW@—]/.test(n)?.91:/[A-ZQO&]/.test(n)?.76:.565),0)}function N(e,t,n,r,s,c,d=u,m=!1){let p=e.split(" "),_=p.length,se=1/0,j,M;for(let h=c;h>=12;h-=.5){let Y=Math.floor(s/(h*1.14)),de=new Map([[0,{cost:0,lines:[]}]]);for(let R=1;R<=Y;R++){let y=new Map;for(let[$,L]of de)for(let f=$+1;f<=_;f++){let B=p.slice($,f).join(" "),me=fe(B)*h/r;if(me>1)break;let $e=f===_&&$===_-1,be=(1-me)**2+($e?.55:0)+(p[f-1]==="Wisse"?1:0)+(/[.,:]$/.test(B)?0:.075),pe=L.cost+be;(!y.has(f)||y.get(f).cost>pe)&&y.set(f,{cost:pe,lines:[...L.lines,B]})}if(y.has(_)){let $=y.get(_),L=(c-h)/c*2.35+$.cost/R+.08*R;L<se&&(se=L,j=$.lines,M=h)}de=y}}j||(j=[e],M=Math.min(12,r/fe(e)));let ce=M*1.14,ye=n-ce*(j.length-1)/2+M*.33;return`<text class="paper-copy" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="${M}" fill="${d}" text-anchor="${m?"middle":"start"}">${j.map((h,Y)=>`<tspan x="${t}" y="${(ye+Y*ce).toFixed(2)}">${X(h)}</tspan>`).join(" ")}</text>`}function Se(e){return`
+    <g transform="rotate(-5 340 177)">
+      <g filter="url(#shadow-paper)">
+        <path d="M120 59 Q146 69 242 68 H597 L597 273 H199 Q144 272 120 265Z" fill="url(#sheet)"/>
+        <path d="M120 59 Q146 69 242 68 H597" fill="none" stroke="#fff" stroke-width="2.5"/>
+        <path d="M120 59 Q146 69 242 68 H597 L597 273 H199 Q144 272 120 265Z" fill="url(#curl)"/>
+        <path d="M588 68h9v205h-9z" fill="${b}"/>
+      </g>
+      ${A(172,88,124)}
+      ${l("DUTCH ONIONS",563,105,12,"#946036","end",1.8)}
+      ${N(e,173,186,266,92,25)}
+      ${O(174,240,240,240,b,3)}
+      ${l("rinus@wiscomex.com",255,245,14,"#635646","start",.1,500)}
+      ${C(458,122,109)}
+      ${l("CONTACT",512,249,12,u,"middle",2)}
+    </g>
+    <g filter="url(#shadow-paper)" transform="rotate(10 100 171)">
+      <path d="M54 68 Q54 45 97 45 Q140 45 140 68 V272 C139 293 55 293 54 272Z" fill="url(#rolled)"/>
+      <ellipse cx="97" cy="65" rx="43" ry="17" fill="#fffdf7"/>
+      <ellipse cx="97" cy="66" rx="38.5" ry="14.4" fill="url(#tunnel)"/>
+      <path d="M135 65 C136 82 54 84 60 64 Q63 53 99 53 C145 53 144 77 94 77 C54 77 53 54 101 55 C142 56 135 75 93 75" stroke="#e9ddc9" stroke-width="1.7" fill="none"/>
+      <path d="M54 136 C55 155 139 155 140 136 V203 C139 222 55 222 54 203Z" fill="url(#sleeve)"/>
+      ${E("light-mark",80,157,34,41)}
+    </g>`}function je(e){return`
+  <g filter="url(#shadow-paper)">
+    <g transform="matrix(1 -.16 0 1 43 70)">
+      <path d="M0 0 H181 V237 H0Z" fill="url(#fold-left)"/>
+      ${A(18,19,119)}
+      ${O(19,87,64,87,b,3)}
+      ${N(e,18,151,141,108,20)}
+      ${l("THE NETHERLANDS",18,219,10,"#88552c","start",1.15)}
+    </g>
+    <g transform="matrix(1 .205 0 1 224 41.04)">
+      <path d="M0 0 H174 V237 H0Z" fill="url(#fold-orange)"/>
+      ${E("light-mark",57,27,60,74)}
+      ${l("SORTED &",87,143,20,"#fff","middle",.5,800)}
+      ${l("PACKED",87,167,20,"#fff","middle",.5,800)}
+      ${l("IN KAPELLE",87,206,12,"#fff","middle",1.7,700)}
+    </g>
+    <g transform="matrix(1 -.16 0 1 398 76.71)">
+      <path d="M0 0 H194 V237 H0Z" fill="url(#fold-right)"/>
+      ${l("LET’S TALK",97,39,14,u,"middle",1.6)}
+      ${C(36,51,122)}
+      ${l("Rinus Wisse",97,194,16,u,"middle")}
+      ${l("rinus@wiscomex.com",97,213,13,u,"middle",0,500)}
+    </g>
+  </g>`}function Me(e){return`
+   <g transform="translate(68 68) rotate(-8 205 96)" filter="url(#shadow-paper)">
+     <rect x="0" y="0" width="460" height="197" fill="#f3ede1"/>
+     <rect x="0" y="0" width="460" height="197" fill="#fffefa" transform="rotate(5 81 200)"/>
+     ${A(14,20,115)}
+     <path d="M451 0h9v197h-9z" fill="${b}"/>
+   </g>
+   <g transform="rotate(5 323 166)" filter="url(#shadow-paper)">
+     <rect x="87" y="65" width="480" height="203" rx="3" fill="url(#foil)"/>
+     <rect x="97" y="75" width="460" height="183" rx="1" fill="none" stroke="#845013" stroke-width="1.6"/>
+     <rect x="101" y="79" width="452" height="175" fill="none" stroke="#fffae5" stroke-width=".8"/>
+     ${E("ink-mark",117,92,32,39)}
+     ${l("GOLDEN ONION",158,120,26,"#482b13","start",.75,900)}
+     ${N(e,119,166,251,68,20,"#472b18")}
+     ${O(119,208,382,208,"#95612c",1)}
+     ${l("YOU WIN   /   HALL 3.2",119,235,14,"#472b18","start",1.9,800)}
+     <path d="M406 82v171" stroke="#88521f" stroke-width="1.3" stroke-dasharray="4 5"/>
+     ${C(423,111,114)}
+     ${l("WISSE ONIONS",480,101,10,"#472b18","middle",1.2)}
+     ${l("CONTACT",480,241,11,"#472b18","middle",1.2)}
+   </g>`}function Le(e){return`
+    <g filter="url(#shadow-paper)">
+      <path d="M116 57 L329 35 L490 243 L311 284 L145 291Z" fill="#aa9678"/>
+      <g transform="matrix(1 -.14 0 1 124 64)">
+        <path d="M0 0H198V247H0Z" fill="url(#fold-ink)"/>
+        ${A(21,24,138,!0)}
+        ${O(22,99,66,99,"#fc9139",3.3)}
+        ${N(e,21,166,149,117,21,qe)}
+      </g>
+      <g transform="matrix(1 .14 0 1 322 36.28)">
+        <path d="M0 0H198V247H0Z" fill="url(#fold-right)"/>
+        <path d="M0 235H198V247H0Z" fill="${b}"/>
+        ${l("Rinus Wisse",99,39,21,u,"middle")}
+        ${l("rinus@wiscomex.com",99,60,14,u,"middle",0,500)}
+        ${C(35,72,128)}
+        ${l("GET IN TOUCH",99,217,12,"#78401d","middle",1.6)}
+      </g>
+    </g>`}function Te(e){return`
+    <g filter="url(#shadow-paper)">
+      <circle cx="441" cy="170" r="127" fill="#d6b98c"/>
+      <circle cx="441" cy="167" r="127" fill="url(#fold-ink)"/>
+      <circle cx="441" cy="167" r="118" fill="none" stroke="#d89152" stroke-width="1.6"/>
+      ${l("CONTACT",441,83,14,"#ffb476","middle",2.4)}
+      ${C(374,99,134)}
+      ${l("Rinus Wisse",441,258,16,"#fff","middle",.35)}
+    </g>
+    <g filter="url(#shadow-paper)" transform="rotate(-6 198 174)">
+      <circle cx="198" cy="177" r="127" fill="#c1a982"/>
+      <circle cx="198" cy="174" r="127" fill="url(#sheet)"/>
+      <circle cx="198" cy="174" r="117" stroke="#ec842f" stroke-width="2" fill="none"/>
+      ${A(134,81,128)}
+      ${N(e,198,190,180,99,21,u,!0)}
+      ${O(174,254,222,254,b,3)}
+    </g>`}var He={rolletje:Se,harmonica:je,golden:Me,gevouwen:Le,medaillon:Te};function Q(e,t){return`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="${X(e.alt+" "+t)}" class="paper-art" viewBox="0 0 640 350" width="640" height="350">${He[e.id](t)}</svg>`}var o={...ue,mode:"skin",open:!1},oe=W,a=e=>document.getElementById(e),i=(e,t)=>{a(e).textContent=t},U=e=>e.toLocaleString("nl-NL",{maximumFractionDigits:2}),ee=(e,t)=>H(e)+" – "+H(t),w=a("detail"),G=o.paper,v=0,K="";function ne(){let e=he(o),t=k[o.model],n=oe[o.model],r=x[o.paper],s=J[o.mint],c=g[o.quote].en,d=t.name+" · "+F[o.color].toLowerCase()+" · Ø "+n.outer_diam_mm+" × "+U(n.total_height_mm)+" mm",m=r.name+" · "+T(r,t),p=o.qty+" stuks · "+s.name;i("selection",d+`
+`+m+`
+`+p),i("s-quote","“"+c+"”"),i("c-print",ee(e.printMin,e.printMax)),i("c-card",H(e.paper)),i("c-mint",H(e.mint)),i("c-total",ee(e.min,e.max)),i("c-unit",I(e.min/o.qty)+" – "+I(e.max/o.qty)+" per stuk");let _=o.model===0&&o.mint!==0;i("fit-note",o.mint===0?"Het kaartje wordt aangepast aan het gekozen formaat.":_?"Compact heeft weinig ruimte. Test de wikkel en het kaartje samen in de proefprint.":"Controleer bij de proefprint of de wikkel en het kaartje samen passen."),K=["Mijn keuze voor de Wisse Onions-puzzelui",d,m,"Uitspraak "+(o.quote+1)+" · “"+c+"”",p,"Raming "+ee(e.min,e.max)+" excl. btw"].join(`
+`),a("wa-btn").href="https://wa.me/?text="+encodeURIComponent(K),i("toast","")}function ie(e){document.querySelectorAll("[data-"+e+"]").forEach(t=>{let n=t.dataset[e]===String(o[e]);t.setAttribute("aria-pressed",String(n)),e==="paper"&&t.closest("article").classList.toggle("selected",n)})}function ke(){let e=x[o.paper],t=g[o.quote];i("chosen-title",e.name),i("chosen-size",T(e,k[o.model])),i("counter","Uitspraak "+(o.quote+1)+" van "+g.length),i("quote-en",t.en),i("quote-nl",t.nl),a("chosen-art").innerHTML=Q(e,t.en)}function ae(e){o.quote=e,ie("quote"),document.querySelectorAll("[data-paper] .art").forEach((t,n)=>{t.innerHTML=Q(x[n],g[e].en)}),ke(),ne()}function we(){let e=x[G],t=g[v];i("detail-title",e.name),a("detail-art").innerHTML=Q(e,t.en),i("detail-count","Uitspraak "+(v+1)+" van "+g.length),i("detail-quote",t.en),i("detail-size",T(e,k[o.model])+" · "+I(e.cost)+" per stuk"),i("choose-detail",G===o.paper&&v===o.quote?"Sluiten":"Kies dit kaartje met deze tekst")}function _e(e){let t=a("pan-area");t.classList.toggle("magnified",e),a("magnify").setAttribute("aria-pressed",String(e)),i("magnify",e?"Verkleinen":"2× vergroten"),t.scrollLeft=(t.scrollWidth-t.clientWidth)/2,t.scrollTop=(t.scrollHeight-t.clientHeight)/2}a("magnify").onclick=()=>_e(!a("pan-area").classList.contains("magnified"));function xe(e){G=e,v=o.quote,we(),w.showModal(),_e(!1)}a("chosen-art").onclick=()=>xe(o.paper);w.querySelector(".close").onclick=()=>w.close();w.onclick=e=>{e.target===w&&w.close()};a("choose-detail").onclick=()=>{o.paper=G,ie("paper"),ae(v),w.close()};document.querySelectorAll("[data-zoom]").forEach(e=>e.onclick=()=>xe(+e.dataset.zoom));document.querySelectorAll("[data-cycle]").forEach(e=>e.onclick=()=>{let t=+e.dataset.cycle,n=g.length;w.open?(v=(v+t+n)%n,we()):ae((o.quote+t+n)%n)});a("all-quotes").onclick=()=>{let e=a("quotes-grid");e.hidden=!e.hidden,a("all-quotes").setAttribute("aria-expanded",String(!e.hidden)),i("all-quotes",e.hidden?"Toon alle 10 uitspraken ↓":"Verberg de uitspraken ↑")};var z=a("product-image"),te=a("model"),P=a("viewport"),V,Z,S=!1,D=0;function ve(e=""){++D,S=!1,z.hidden=!1,te.hidden=!0,a("turn").setAttribute("aria-pressed","false"),a("turn").querySelector("span").textContent="Draai 360°",i("viewer-status",e)}var ge=()=>ve("Draaien is hier niet beschikbaar. Je kunt de ui wel openen en alle ontwerpen bekijken.");function re(){let e=oe[o.model],t="assets/views/"+o.color+"-"+o.mode+(o.open?"-"+(o.model+1):"")+".webp";z.dataset.source!==t&&(z.setAttribute("src",t),z.dataset.source=t),z.alt=(o.open?"Geopende":"Gesloten")+" puzzelui · "+k[o.model].name+" · "+F[o.color]+(o.mode==="skin"?" met schil":" in effen kunststof"),P.style.setProperty("--scale",String([.87,1,1.055][o.model])),i("open",o.open?"Sluit de ui":"Open de ui"),a("open").setAttribute("aria-pressed",String(o.open)),i("material-note",o.mode==="skin"?"De schil is een kleurvoorbeeld. Kies 3D-print voor het effect van effen kunststof.":"Effen kunststof in één kleur. De laagjes en de glans hangen af van de printer en het materiaal."),i("chamber","Binnenruimte Ø "+U(e.cavity_diam_mm)+" × "+U(e.cavity_height_mm)+" mm"),i("measurements","Hoogte "+U(e.total_height_mm)+" mm · geschatte puzzeltijd "+k[o.model].seconds+"."),a("base").href="stl/"+e.base_stl,a("cap").href="stl/"+e.cap_stl,S&&le()}async function le(e=!1){let t=++D;S=!0,V||i("viewer-status","3D-model laden…");try{if(Z??(Z=import("./assets/viewer.js?v=a8a4ebf5a2").then(s=>s.viewer(te,ge))),V=await Z,t!==D)return;let r=oe[o.model];if(await V.draw(r,{...o},e),t!==D)return;te.hidden=!1,V.resize(),z.hidden=!0,a("turn").setAttribute("aria-pressed","true"),a("turn").querySelector("span").textContent="Terug naar beeld",i("viewer-status","Sleep om te draaien. Gebruik twee vingers of het muiswiel om in te zoomen.")}catch{if(t!==D)return;Z=null,ge()}}a("turn").onclick=()=>{S?ve():le(!0)};var q;P.addEventListener("pointerdown",e=>{S||(q=[e.clientX,e.clientY])});P.addEventListener("pointermove",e=>{if(!q||S)return;let t=e.clientX-q[0],n=e.clientY-q[1];Math.abs(t)>10&&Math.abs(t)>Math.abs(n)&&(q=null,le(!0))});for(let e of["pointerup","pointercancel","pointerleave"])P.addEventListener(e,()=>{q=null});a("open").onclick=()=>{o.open=!o.open,re()};for(let e of["color","mode","model","paper","quote","mint","qty"])document.querySelectorAll("[data-"+e+"]").forEach(t=>t.onclick=()=>{if(e==="quote"){ae(+t.dataset.quote),a("tekst").scrollIntoView?.({block:"start"});return}o[e]=typeof o[e]=="number"?Number(t.dataset[e]):t.dataset[e],ie(e),["model","color","mode"].includes(e)&&re(),e==="model"&&document.querySelectorAll("[data-paper] .size").forEach((n,r)=>{n.textContent=T(x[r],k[o.model])}),(e==="paper"||e==="model")&&ke(),ne()});a("copy-btn").onclick=async()=>{try{await navigator.clipboard.writeText(K),i("toast","Keuze gekopieerd.")}catch{let e=document.createElement("textarea");e.value=K,e.setAttribute("aria-label","Kopieer deze keuze"),a("toast").replaceChildren(e),e.select(),document.execCommand?.("copy")&&i("toast","Keuze gekopieerd.")}};re();ne();})();
 </script>
 </body>
 </html>

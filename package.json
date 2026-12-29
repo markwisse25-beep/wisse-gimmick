@@ -1,0 +1,17 @@
+{
+  "name": "wisse-puzzel-ui",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node tools/test.mjs"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "esbuild": "0.28.2",
+    "jpeg-js": "0.4.4",
+    "jsdom": "26.1.0",
+    "jsqr": "1.4.0",
+    "qrcode-generator": "2.0.4"
+  }
+}

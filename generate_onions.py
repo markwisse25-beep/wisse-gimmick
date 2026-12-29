@@ -1,22 +1,24 @@
 #!/usr/bin/env python3
-"""
-Parametric, 100% watertight binary STL generator for Wisse Onions
-Authentic Dutch Yellow Onion 2-piece 3D-printed Maze Puzzle (Fruit Logistica Berlin 2027).
+"""Build the two puzzle parts and the identically triangulated viewer model, in mm.
 
-Pure, uninterrupted ogee onion silhouette (zero cylindrical clamping on the dome!),
-natural dry onion ribs, and 100% support-free 2-piece labyrinth mechanism.
+Outer surface adapted from Kuutti Siitonen's Yellow Onion (Poly Haven, CC0).
+The floor, trimmed neck, joint, sliding pin, chamber and maze are new geometry.
+No image or network access needed to generate the parts.
 """
 
+from pathlib import Path
+from collections import Counter, deque
 import json
 import math
-import os
 import random
 import struct
-from collections import Counter, deque
+import numpy as np
+import manifold3d as md
 
-OUT_DIR = os.path.dirname(os.path.abspath(__file__))
-STL_DIR = os.path.join(OUT_DIR, "stl")
-os.makedirs(STL_DIR, exist_ok=True)
+ROOT = Path(__file__).resolve().parent
+STL = ROOT / "stl"
+ASSETS = ROOT / "assets"
+M = md.Manifold
 
 
 def generate_cylindrical_maze(cell_rows, cell_cols, seed):
@@ -74,90 +76,6 @@ def generate_cylindrical_maze(cell_rows, cell_cols, seed):
     return ["".join(row) for row in reversed(g)]
 
 
-# Authentic Dutch yellow onion proportions (full rounded bulb + smooth ogee taper to dry neck)
-MAZES = {
-    "optie1_compact": {
-        "name": "Optie 1 — Compact (Maat 55)",
-        "subtitle": "Handzaam formaat, realistische kleine ui",
-        "R_bulb": 29.0,          # Ø 58 mm
-        "R_flat": 14.5,          # Natural small flat base
-        "H_seam": 18.0,          # Seam at widest belly
-        "H_core": 18.0,          # Maze barrel height above seam (fits cleanly inside dome!)
-        "H_cap_dome": 34.0,      # Upper rounded onion curve -> smooth ogee taper
-        "H_neck": 6.0,           # Short natural pinched top -> total 58 mm
-        "R_core": 14.5,
-        "groove_depth": 2.0,
-        "wall_inner": 1.8,       # Cavity Ø 21.4 mm
-        "clearance": 0.40,
-        "pin_z_from_seam": 3.4,
-        "ribs_major": 14,
-        "ribs_minor": 28,
-        "rib_amp": 0.08,
-        "grid": generate_cylindrical_maze(3, 6, seed=42),
-    },
-    "optie2_standaard": {
-        "name": "Optie 2 — Standaard (Maat 65)",
-        "subtitle": "Echte Nederlandse uienmaat, ruim voor kaartje + pepermuntje",
-        "R_bulb": 34.0,          # Ø 68 mm
-        "R_flat": 17.0,
-        "H_seam": 21.0,
-        "H_core": 21.5,
-        "H_cap_dome": 39.0,
-        "H_neck": 6.5,           # Total height 66.5 mm
-        "R_core": 16.8,
-        "groove_depth": 2.2,
-        "wall_inner": 1.9,       # Cavity Ø 25.4 mm
-        "clearance": 0.40,
-        "pin_z_from_seam": 3.6,
-        "ribs_major": 16,
-        "ribs_minor": 32,
-        "rib_amp": 0.10,
-        "grid": generate_cylindrical_maze(4, 7, seed=108),
-    },
-    "optie3_deluxe": {
-        "name": "Optie 3 — Deluxe (Maat 75)",
-        "subtitle": "Grote blikvanger op tafel, extra lastig doolhof met 7 valstrikken",
-        "R_bulb": 39.0,          # Ø 78 mm
-        "R_flat": 19.5,
-        "H_seam": 24.0,
-        "H_core": 25.0,
-        "H_cap_dome": 45.0,
-        "H_neck": 7.5,           # Total height 76.5 mm
-        "R_core": 19.2,
-        "groove_depth": 2.4,
-        "wall_inner": 2.0,       # Cavity Ø 29.6 mm
-        "clearance": 0.40,
-        "pin_z_from_seam": 3.8,
-        "ribs_major": 18,
-        "ribs_minor": 36,
-        "rib_amp": 0.12,
-        "grid": generate_cylindrical_maze(5, 8, seed=2027),
-    },
-}
-
-
-def upper_onion_radius(t, R_bulb, R_neck):
-    """
-    Smooth, authentic onion upper profile (t in [0, 1]):
-    - Starts at R_bulb with vertical tangent (dr/dt = 0 at t=0, seamless join with lower bulb!)
-    - Rounds full like a real onion dome through t=0.0..0.65
-    - Inflects smoothly (S-curve / ogee) into the pinched onion neck at t=1.0!
-    """
-    # Smooth cosine-bell + gentle ogee pinch near top
-    # cos^2(t * pi/2) has zero slope at both t=0 and t=1, creating a natural onion S-curve!
-    c = math.cos(t * math.pi * 0.5)
-    # Blend between full round dome (c^0.85) and smooth S-curve (c^1.65)
-    shape = 0.55 * (c ** 0.90) + 0.45 * (c ** 2.0)
-    return R_neck + (R_bulb - R_neck) * shape
-
-
-def onion_skin_ripple(th, cfg, fade):
-    m1 = math.cos(cfg["ribs_major"] * th)
-    m2 = 0.30 * math.cos(cfg["ribs_minor"] * th + 0.6)
-    m3 = 0.18 * math.sin(5 * th + 0.4)
-    return fade * cfg["rib_amp"] * (0.70 * m1 + m2 + m3)
-
-
 def verify_maze(grid_top_down):
     grid = list(reversed(grid_top_down))
     rows, cols = len(grid), len(grid[0])
@@ -173,7 +91,7 @@ def verify_maze(grid_top_down):
         (r, c), path = q.popleft()
         if (r, c) == goal:
             shortest = path
-            break
+            continue
         for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             nr, nc = r + dr, (c + dc) % cols
             if 0 <= nr < rows and grid[nr][nc] == "." and (nr, nc) not in seen:
@@ -195,319 +113,492 @@ def verify_maze(grid_top_down):
         if (r, c) in (start, goal):
             continue
         deg = sum(
-            1 for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1))
+            1
+            for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1))
             if 0 <= r + dr < rows and grid[r + dr][(c + dc) % cols] == "."
         )
         if deg == 1:
             dead_ends += 1
 
-    return grid, {
-        "rows": rows,
-        "cols": cols,
-        "shortest_steps": len(shortest) - 1,
-        "turns": turns,
-        "dead_ends": dead_ends,
-        "start_col": start[1],
-        "exit_col": goal[1],
-    }
+    return (
+        grid,
+        shortest,
+        {
+            "rows": rows,
+            "cols": cols,
+            "shortest_steps": len(shortest) - 1,
+            "turns": turns,
+            "dead_ends": dead_ends,
+            "start_col": start[1],
+            "exit_col": goal[1],
+        },
+    )
 
 
-def build_closed_revolved_mesh(rings, bottom_center_z, top_center_z):
-    n_theta = len(rings[0])
-    tris = []
-    p_bot = (0.0, 0.0, bottom_center_z)
-    p_top = (0.0, 0.0, top_center_z)
-
-    r0 = rings[0]
-    for j in range(n_theta):
-        jn = (j + 1) % n_theta
-        tris.append((p_bot, r0[jn], r0[j]))
-
-    for k in range(len(rings) - 1):
-        ra, rb = rings[k], rings[k + 1]
-        for j in range(n_theta):
-            jn = (j + 1) % n_theta
-            tris.append((ra[j], ra[jn], rb[jn]))
-            tris.append((ra[j], rb[jn], rb[j]))
-
-    rl = rings[-1]
-    for j in range(n_theta):
-        jn = (j + 1) % n_theta
-        tris.append((rl[j], rl[jn], p_top))
-
-    return tris
+# Width, chamber radius, depth of a track, wall under track, maze rows/columns, seed
+SIZES = {
+    "optie1_compact": (58, 10.7, 2.0, 1.8, 3, 6, 42),
+    "optie2_standaard": (68, 12.7, 2.1, 2.0, 4, 7, 108),
+    "optie3_deluxe": (78, 14.8, 2.2, 2.2, 5, 8, 2027),
+}
+RADIAL_PLAY = 0.40
+PIN_HEIGHT = 1.96
+PIN_CENTER = 2.55
+TRACK_HEIGHT = 3.10
+LAND_HEIGHT = 1.55
+SEAM_TRIM = 0.16  # stock removed at the joint, faces touch when closed
+SEGMENTS = 192
 
 
-def signed_volume(tris):
-    vol = 0.0
-    for a, b, c in tris:
-        vol += (
-            a[0] * (b[1] * c[2] - b[2] * c[1])
-            + a[1] * (b[2] * c[0] - b[0] * c[2])
-            + a[2] * (b[0] * c[1] - b[1] * c[0])
-        ) / 6.0
-    return vol
+def smoothstep(t):
+    t = np.clip(t, 0.0, 1.0)
+    return t * t * (3 - 2 * t)
 
 
-def verify_manifold(tris):
-    edge_counts = Counter()
-    def q(p):
-        return (round(p[0], 5), round(p[1], 5), round(p[2], 5))
-    degenerate = 0
-    for a, b, c in tris:
-        qa, qb, qc = q(a), q(b), q(c)
-        if qa == qb or qb == qc or qc == qa:
-            degenerate += 1
-            continue
-        for u, v in ((qa, qb), (qb, qc), (qc, qa)):
-            edge_counts[(u, v)] += 1
-    non_manifold = sum(1 for (u, v), cnt in edge_counts.items() if cnt != 1 or edge_counts.get((v, u), 0) != 1)
-    vol = signed_volume(tris)
-    xs = [p[0] for t in tris for p in t]
-    ys = [p[1] for t in tris for p in t]
-    zs = [p[2] for t in tris for p in t]
-    return {
-        "triangles": len(tris),
-        "degenerate": degenerate,
-        "non_manifold_edges": non_manifold,
-        "watertight": non_manifold == 0 and vol > 0,
-        "volume_cm3": round(vol / 1000.0, 2),
-        "size_mm": [round(max(xs) - min(xs), 1), round(max(ys) - min(ys), 1), round(max(zs) - min(zs), 1)],
-    }
+def folded_neck(surface):
+    """Continue the shoulder into a solid, tapered fold.
 
-
-def write_binary_stl(path, tris, header_text="Wisse Onions 3D Puzzle"):
-    header = header_text.encode("ascii", errors="ignore")[:80].ljust(80, b" ")
-    with open(path, "wb") as f:
-        f.write(header)
-        f.write(struct.pack("<I", len(tris)))
-        for a, b, c in tris:
-            ux, uy, uz = b[0] - a[0], b[1] - a[1], b[2] - a[2]
-            vx, vy, vz = c[0] - a[0], c[1] - a[1], c[2] - a[2]
-            nx = uy * vz - uz * vy
-            ny = uz * vx - ux * vz
-            nz = ux * vy - uy * vx
-            ln = math.sqrt(nx * nx + ny * ny + nz * nz)
-            if ln > 1e-12:
-                nx, ny, nz = nx / ln, ny / ln, nz / ln
-            else:
-                nx = ny = nz = 0.0
-            f.write(struct.pack("<12fH", nx, ny, nz, a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2], 0))
-
-
-def make_ring(z, r_func, n_theta):
-    return [
-        (r_func(2.0 * math.pi * j / n_theta) * math.cos(2.0 * math.pi * j / n_theta),
-         r_func(2.0 * math.pi * j / n_theta) * math.sin(2.0 * math.pi * j / n_theta),
-         z)
-        for j in range(n_theta)
+    A real dry stalk contains holes, flakes and paper-thin overhangs.
+    Join the scan at its last convex section, retaining the actual outline and
+    its UV edge. Narrow, twist, flatten and flare one continuous strip of skin.
+    """
+    top = 55.88
+    mesh = surface.trim_by_plane((0, 0, -1), -top).to_mesh()
+    p = mesh.vert_properties.copy()
+    faces = mesh.tri_verts.copy()
+    at_top = np.abs(p[:, 2] - top) < 0.00001
+    faces = faces[~at_top[faces].all(axis=1)]
+    # For each edge of the cut keep the real texture of the incident face.
+    edges = np.vstack([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]])
+    edges = edges[at_top[edges].all(axis=1)]
+    rim, inverse = np.unique(edges.ravel(), return_inverse=True)
+    links = inverse.reshape((-1, 2))
+    start = p[rim].astype(float)
+    outline = start[:, :2]
+    angles = np.arctan2(outline[:, 1], outline[:, 0])
+    radius = np.linalg.norm(outline, axis=1)
+    count = len(rim)
+    # Spread the clustered short edges of the scan for a regular top.
+    ordered, rank = np.unique(angles, return_inverse=True)
+    even = (rank + 0.5) * math.tau / len(ordered) - math.pi
+    phase = np.mean(
+        ordered - ((np.arange(len(ordered)) + 0.5) * math.tau / len(ordered) - math.pi)
+    )
+    delta = even + phase - angles
+    parts = [p]
+    quads = [faces]
+    edge = rim
+    # height, mean radius, aspect ratio, centre x and y, twist, fold strength
+    rings = [
+        (0.62, 14.58, 0.998, 0.06, 0.04, 0.00, 0.014),
+        (1.46, 12.36, 0.986, 0.21, 0.23, 0.012, 0.034),
+        (2.40, 9.43, 0.97, 0.40, 0.48, 0.029, 0.056),
+        (3.38, 6.98, 0.93, 0.70, 0.78, 0.073, 0.082),
+        (4.44, 5.25, 0.875, 1.0, 1.06, 0.17, 0.103),
+        (5.43, 4.42, 0.82, 1.40, 1.38, 0.29, 0.12),
+        (6.50, 4.02, 0.76, 1.91, 1.69, 0.44, 0.145),
+        (7.5, 3.92, 0.70, 2.74, 2.03, 0.72, 0.137),
+        (8.82, 4.11, 0.66, 3.25, 2.22, 0.84, 0.143),
+        (10.02, 4.36, 0.63, 3.76, 2.34, 0.92, 0.16),
+        (10.33, 4.15, 0.62, 3.84, 2.38, 0.95, 0.148),
+        (10.05, 3.42, 0.61, 3.84, 2.38, 0.95, 0.134),
+        (9.83, 2.99, 0.60, 3.84, 2.38, 0.95, 0.113),
+        (10.05, 2.43, 0.58, 3.84, 2.38, 0.95, 0.103),
+        (9.63, 1.56, 0.60, 3.84, 2.38, 0.95, 0.093),
+        (9.55, 0.97, 0.65, 3.84, 2.38, 0.95, 0.07),
     ]
-
-
-def build_base_and_maze(cfg, grid_bu, n_theta=192):
-    R_bulb, R_flat = cfg["R_bulb"], cfg["R_flat"]
-    H_seam, H_core = cfg["H_seam"], cfg["H_core"]
-    R_core, g_depth = cfg["R_core"], cfg["groove_depth"]
-    R_cavity = R_core - g_depth - cfg["wall_inner"]
-    rows, cols = len(grid_bu), len(grid_bu[0])
-
-    rings = []
-    # 1. Flat base (subtle chamfer)
-    rings.append(make_ring(0.0, lambda th: R_flat - 0.7, n_theta))
-    rings.append(make_ring(0.7, lambda th: R_flat, n_theta))
-
-    # 2. Plump rounded lower onion belly (z = 0.7 .. H_seam)
-    n_bulb = 24
-    for i in range(1, n_bulb + 1):
-        t = i / n_bulb
-        z = 0.7 + t * (H_seam - 0.7)
-        s = math.sin(t * math.pi * 0.5)
-        r_base = R_flat + (R_bulb - R_flat) * (s ** 0.74)
-        fade = math.sin(t * math.pi * 0.5)
-        rings.append(make_ring(z, lambda th, rb=r_base, fd=fade: rb + onion_skin_ripple(th, cfg, fd), n_theta))
-
-    # 3. Shoulder inward to maze cylinder
-    rings.append(make_ring(H_seam, lambda th: R_core + 0.9, n_theta))
-    rings.append(make_ring(H_seam + 0.5, lambda th: R_core, n_theta))
-
-    # 4. Maze cylinder
-    z_maze_bot = H_seam + cfg["pin_z_from_seam"] - 1.1
-    z_maze_top = H_seam + H_core
-    rings.append(make_ring(z_maze_bot - 0.4, lambda th: R_core, n_theta))
-
-    sub_z = 6
-    total_z = rows * sub_z
-    for iz in range(total_z + 1):
-        u = iz / total_z
-        z = z_maze_bot + u * (z_maze_top - z_maze_bot)
-        row_f = u * rows
-        r_i = min(int(row_f), rows - 1)
-        fr = row_f - r_i
-
-        def maze_radius(th, ri=r_i, fr_v=fr):
-            col_f = (th / (2.0 * math.pi)) * cols
-            ci = int(col_f) % cols
-            fc = col_f - math.floor(col_f)
-            if grid_bu[ri][ci] != ".":
-                return R_core
-            open_up = (ri == rows - 1) or (grid_bu[ri + 1][ci] == ".")
-            open_dn = (ri > 0) and (grid_bu[ri - 1][ci] == ".")
-            open_lt = grid_bu[ri][(ci - 1) % cols] == "."
-            open_rt = grid_bu[ri][(ci + 1) % cols] == "."
-            ds = 1.0
-            mz, mc = 0.22, 0.16
-            if not open_up and fr_v > 1.0 - mz:
-                ds = min(ds, max(0.0, (1.0 - fr_v) / mz))
-            if not open_dn and fr_v < mz:
-                ds = min(ds, max(0.0, fr_v / mz))
-            if not open_lt and fc < mc:
-                ds = min(ds, max(0.0, fc / mc))
-            if not open_rt and fc > 1.0 - mc:
-                ds = min(ds, max(0.0, (1.0 - fc) / mc))
-            return R_core - g_depth * ds
-
-        rings.append(make_ring(z, maze_radius, n_theta))
-
-    # 5. Inner hollow chamber
-    rings.append(make_ring(z_maze_top, lambda th: R_cavity + 0.7, n_theta))
-    rings.append(make_ring(z_maze_top - 0.5, lambda th: R_cavity, n_theta))
-    z_floor = 3.0
-    rings.append(make_ring(z_floor + 0.9, lambda th: R_cavity, n_theta))
-    rings.append(make_ring(z_floor, lambda th: R_cavity - 0.9, n_theta))
-
-    return build_closed_revolved_mesh(rings, bottom_center_z=0.0, top_center_z=z_floor)
-
-
-def build_cap_with_pin(cfg, grid_bu, n_theta=192):
-    R_bulb, R_core = cfg["R_bulb"], cfg["R_core"]
-    R_bore = R_core + cfg["clearance"]
-    g_depth = cfg["groove_depth"]
-    H_core, H_dome, H_neck = cfg["H_core"], cfg["H_cap_dome"], cfg["H_neck"]
-    rows, cols = len(grid_bu), len(grid_bu[0])
-
-    pin_z = cfg["pin_z_from_seam"]
-    cell_h = (H_core - pin_z + 1.1) / rows
-    pin_half_h = min(1.2, cell_h * 0.34)
-    pin_half_ang = (2.0 * math.pi / cols) * 0.28
-    pin_protrusion = g_depth + cfg["clearance"] - 0.42
-
-    rings = []
-    # Inner bore ceiling sits cleanly INSIDE the dome with zero outer bulge!
-    H_bore_top = H_core + 1.0
-    R_neck = R_bulb * 0.14  # Natural narrow pinched onion neck!
-
-    # Verify outer dome naturally clears the inner bore with >= 1.8 mm wall (NO clamping!)
-    t_check = H_bore_top / H_dome
-    r_at_bore_top = upper_onion_radius(t_check, R_bulb, R_neck)
-    assert r_at_bore_top >= R_bore + 1.6, (
-        f"Outer dome too tight at bore top: r_outer={r_at_bore_top:.2f} vs R_bore+1.6={R_bore+1.6:.2f}"
-    )
-
-    # 1. Inner dome ceiling (45 deg self-supporting cone inside the thick onion top)
-    rings.append(make_ring(H_bore_top + 4.5, lambda th: 2.0, n_theta))
-    rings.append(make_ring(H_bore_top + 2.0, lambda th: R_bore * 0.55, n_theta))
-    rings.append(make_ring(H_bore_top, lambda th: R_bore, n_theta))
-
-    # 2. Inner bore going down to z = 0.5 with integrated guide pin
-    z_samples = [H_bore_top - 0.5, pin_z + pin_half_h + 1.8]
-    for k in range(13):
-        t = k / 12.0
-        z_samples.append((pin_z + pin_half_h + 1.4) - t * (2 * pin_half_h + 2.8))
-    z_samples.append(0.5)
-
-    for z in z_samples:
-        dz = abs(z - pin_z)
-        def bore_radius(th, dz_v=dz):
-            dth = abs(((th + math.pi) % (2.0 * math.pi)) - math.pi)
-            if dz_v < pin_half_h + 1.3 and dth < pin_half_ang * 1.45:
-                fz = max(0.0, min(1.0, (pin_half_h + 1.1 - dz_v) / 1.1))
-                ft = max(0.0, min(1.0, (pin_half_ang * 1.35 - dth) / (pin_half_ang * 0.45)))
-                return R_bore - pin_protrusion * fz * ft
-            return R_bore
-        rings.append(make_ring(z, bore_radius, n_theta))
-
-    # 3. Bottom seam rim (flat on bed)
-    rings.append(make_ring(0.0, lambda th: R_bore + 0.4, n_theta))
-    rings.append(make_ring(0.0, lambda th: R_bulb - 0.4, n_theta))
-
-    # 4. PURE uninterrupted authentic onion upper dome (z = 0.5 .. H_dome)
-    n_dome = 34
-    for i in range(1, n_dome + 1):
-        t = i / n_dome
-        z = 0.5 + t * (H_dome - 0.5)
-        r_outer = upper_onion_radius(t, R_bulb, R_neck)
-        fade = 0.25 + 0.75 * math.cos(t * math.pi * 0.5)
-        rings.append(make_ring(z, lambda th, ro=r_outer, fd=fade: ro + onion_skin_ripple(th, cfg, fd), n_theta))
-
-    # 5. Smooth, natural tapered onion tip (no heavy flutes!)
-    n_neck = 10
-    for i in range(1, n_neck + 1):
-        t = i / n_neck
-        z = H_dome + t * H_neck
-        r_n = R_neck * (1.0 - 0.58 * (t ** 0.9))
-        flute = 0.04 * r_n
-        rings.append(
-            make_ring(
-                z,
-                lambda th, rn=r_n, fl=flute, tt=t: rn + fl * math.cos(5 * th + tt),
-                n_theta,
-            )
+    for i, (h, r, aspect, cx, cy, twist, fold) in enumerate(rings):
+        t = smoothstep(h / 6.80)
+        th = angles + t * delta
+        a = th + twist
+        waves = (
+            0.9 * np.cos(5 * th + 0.35)
+            + 0.55 * np.sin(8 * th + 0.2)
+            + 0.32 * np.cos(11 * th + 0.9)
         )
+        rr = r * (1 + fold * waves) + (radius - 16.10) * (1 - t) * r / 16.10
+        local_x, local_y = rr * np.cos(a), rr * np.sin(a) * aspect
+        tilt = 0.24
+        x = cx + local_x * np.cos(tilt) - local_y * np.sin(tilt)
+        y = cy + local_x * np.sin(tilt) + local_y * np.cos(tilt)
+        cut = (
+            0.50 * np.cos(4 * th + 0.6)
+            + 0.36 * np.sin(7 * th)
+            + 0.4 * np.sin(th)
+            - 0.22 * local_x
+        )
+        z = top + h + cut * smoothstep((h - 6) / 4) * min(1, r / 3.5)
+        ring = start.copy()
+        ring[:, :3] = np.column_stack([x, y, z])
+        # Colour on the cut fibres comes from a tawny patch in the same scan.
+        if i >= 5:
+            ring[:, 6] = 0.47 + 0.042 * np.cos(th) + 0.012 * np.sin(3 * th)
+            ring[:, 7] = 0.58 - 0.007 * (h - 5) + 0.028 * np.sin(th)
+        new = np.arange(count) + len(p) + i * count
+        left, right = edge[links].T
+        up_left, up_right = new[links].T
+        quads.extend(
+            [
+                np.column_stack([right, left, up_left]),
+                np.column_stack([right, up_left, up_right]),
+            ]
+        )
+        parts.append(ring)
+        edge = new
+    centre = parts[-1][0].copy()
+    centre[:3] = [3.84, 2.38, top + 9.1]
+    left, right = edge[links].T
+    quads.append(np.column_stack([right, left, np.full_like(left, new[-1] + 1)]))
+    data = np.vstack([*parts, centre]).astype("f")
+    faces = np.vstack(quads).astype("I")
+    # Fair the shoulder-to-stem transition across UV splits before making the solid.
+    coords, remap = np.unique(data[:, :3].astype(float), axis=0, return_inverse=True)
+    links = remap[faces]
+    aa, bb = links.ravel(), np.roll(links, 1, axis=1).ravel()
+    weight = smoothstep((coords[:, 2] - top + 3.9) / 3.3) * smoothstep(
+        (top + 4.9 - coords[:, 2]) / 4.0
+    )
+    degree = np.bincount(aa, minlength=len(weight)).clip(min=1)
+    for k in range(9):
+        delta = coords[bb] - coords[aa]
+        avg = np.column_stack(
+            [np.bincount(aa, v, minlength=len(weight)) / degree for v in delta.T]
+        )
+        coords += 0.48 * weight[:, None] * avg
+    data[:, :3] = coords[remap]
+    neck = md.Mesh(data, faces).merge()
+    return M(neck)
 
-    # Clean natural cut top of dried onion neck
-    rings.append(make_ring(H_dome + H_neck - 0.15, lambda th: R_neck * 0.32, n_theta))
-    return build_closed_revolved_mesh(
-        rings,
-        bottom_center_z=H_bore_top + 5.2,
-        top_center_z=H_dome + H_neck - 0.8,
+
+def read_scan():
+    # Keep the per-corner texture seams of the scan, including through booleans.
+    ref = ROOT / "design/scan/yellow_onion"
+    doc = json.loads(ref.with_suffix(".gltf").read_text())
+    buf = ref.with_suffix(".bin").read_bytes()
+
+    def attr(i, count):
+        a = doc["accessors"][i]
+        view = doc["bufferViews"][a["bufferView"]]
+        return np.frombuffer(
+            buf,
+            "<f4" if a["componentType"] == 5126 else "<u2",
+            count=a["count"] * count,
+            offset=view["byteOffset"],
+        ).reshape((-1, count))
+
+    # From Y-up in metres to Z-up in millimetres. Attributes 3:6 are reserved for normals.
+    p, n, uv, faces = attr(0, 3), attr(1, 3), attr(2, 2), attr(3, 1).reshape(-1, 3)
+    p = p[:, [0, 2, 1]] * [1000, -1000, 1000]
+    n = n[:, [0, 2, 1]] * [1, -1, 1]
+    mesh = md.Mesh(
+        np.column_stack([p, n, uv, np.ones(len(p))]).astype("f"), faces.astype("I")
+    ).merge()
+    raw = M(mesh)
+    assert raw.status() == md.Error.NoError
+    # The loose leaf and root filaments are too thin to print. Trim at one closed stalk.
+    scan = raw.calculate_normals(50).smooth_by_normals().refine_to_length(1.05)
+    scan = scan.trim_by_plane((0, 0, 1), 3.25).trim_by_plane((0, 0, -1), -68.15)
+    assert scan.genus() == 0 and len(scan.decompose()) == 1
+
+    def sculpt(points):
+        x, y, z = points.T.copy()
+        # Align the axis of the bulb, leaving the slight natural lean of the tied neck.
+        x -= np.interp(
+            z,
+            [3, 10, 20, 30, 46, 57, 60, 62, 64, 68.15],
+            [2.4, 2.1, 0.1, -0.35, -1.7, -2.8, -1.95, 0.25, 4.55, 5.6],
+        )
+        y -= np.interp(
+            z,
+            [3, 10, 20, 30, 46, 57, 60, 62, 64, 68.15],
+            [5.1, 4.8, 3.8, 3.2, 1.9, 1.5, 2.0, 3.1, 6.6, 8.0],
+        )
+        h = (z - 3.25) + 0.62 * smoothstep((z - 57) / 10)
+        # Very shallow, irregular vertical folds. Increase only near the stem.
+        r = np.hypot(x, y)
+        th = np.arctan2(
+            y - 2.8 * smoothstep((h - 41) / 19), x - 3.3 * smoothstep((h - 43) / 19)
+        )
+        ang = th + 0.030 * np.sin(3 * th + z * 0.098) + 0.0018 * (z - 30)
+        fold = (
+            0.11 * np.sin(11 * ang + 0.8)
+            + 0.065 * np.cos(23 * ang + 1.6)
+            - (0.33 + 0.135 * smoothstep((h - 29) / 13))
+            * ((0.5 + 0.5 * np.cos(17 * ang + 0.95 * np.sin(4 * ang))) ** 5)
+            - 0.105 * ((0.5 + 0.5 * np.sin(31 * ang + 0.31 * np.sin(th * 7))) ** 3)
+        )
+        strength = smoothstep(h / 6) * (
+            0.8 + 0.27 * smoothstep((h - 29) / 13) + 1.34 * smoothstep((h - 40) / 18)
+        )
+        # Fade at the axis to keep the surface regular.
+        relief = fold * strength * smoothstep(r / 8)
+        # Limit the first few layers of overhang and leave a stable flat base.
+        r2 = np.minimum(r + relief, 21.8 + 1.18 * h)
+        x *= r2 / np.maximum(r, 1e-6)
+        y *= r2 / np.maximum(r, 1e-6)
+        return np.column_stack((x, y, h))
+
+    bulb = folded_neck(scan.warp_batch(sculpt))
+    x0, y0, z0, x1, y1, z1 = bulb.bounding_box()
+    return bulb.translate((0, 0, -z0)).scale(
+        (1 / (x1 - x0), 1 / (x1 - x0), 1 / (z1 - z0))
     )
 
 
-def main():
-    summary = {}
-    for key, cfg in MAZES.items():
-        grid_bu, maze_stats = verify_maze(cfg["grid"])
-        tris_base = build_base_and_maze(cfg, grid_bu)
-        tris_cap = build_cap_with_pin(cfg, grid_bu)
-        stats_base = verify_manifold(tris_base)
-        stats_cap = verify_manifold(tris_cap)
-        assert stats_base["watertight"] and stats_cap["watertight"]
+def lathe(profile, n=SEGMENTS, arc=360.0):
+    return M.revolve(md.CrossSection([profile]), n, arc)
 
-        base_file = f"{key}_onderkant.stl"
-        cap_file = f"{key}_bovenkap.stl"
-        write_binary_stl(os.path.join(STL_DIR, base_file), tris_base, f"Wisse Onions {key} Base")
-        write_binary_stl(os.path.join(STL_DIR, cap_file), tris_cap, f"Wisse Onions {key} Cap")
 
-        total_vol = stats_base["volume_cm3"] + stats_cap["volume_cm3"]
-        est_g = round(total_vol * 1.24 * 0.60, 1)
-        total_h = round(cfg["H_seam"] + cfg["H_cap_dome"] + cfg["H_neck"], 1)
-        cav_d = round(2 * (cfg["R_core"] - cfg["groove_depth"] - cfg["wall_inner"]), 1)
-        cav_h = round(cfg["H_seam"] + cfg["H_core"] - 3.0, 1)
+def groove_grid(grid):
+    # Angular cell 0 is centred on the start of the wrapped maze before alignment.
+    heights = [
+        TRACK_HEIGHT if i == 0 or i % 2 else LAND_HEIGHT for i in range(len(grid))
+    ]
+    heights[-1] = 2.15
+    edges = np.cumsum([PIN_CENTER - TRACK_HEIGHT / 2] + heights)
+    return edges, 360.0 / len(grid[0])
 
-        summary[key] = {
-            "name": cfg["name"],
-            "subtitle": cfg["subtitle"],
-            "outer_diam_mm": round(cfg["R_bulb"] * 2, 1),
-            "total_height_mm": total_h,
-            "H_seam": cfg["H_seam"],
-            "H_core": cfg["H_core"],
-            "cavity_diam_mm": cav_d,
-            "cavity_height_mm": cav_h,
-            "est_weight_g": est_g,
-            "maze": maze_stats,
-            "base_stl": base_file,
-            "cap_stl": cap_file,
-        }
-        print(
-            f"[OK] {key}: Ø{summary[key]['outer_diam_mm']} × {total_h} mm | "
-            f"kamer Ø{cav_d}×{cav_h} mm | ~{est_g} g | "
-            f"doolhof: {maze_stats['shortest_steps']} stappen, {maze_stats['turns']} bochten, "
-            f"{maze_stats['dead_ends']} doodlopend (100% watertight, ZERO dome clamping)"
+
+def mechanism(grid, stats, chamber, depth, wall):
+    radius = chamber + wall + depth
+    bore = radius + RADIAL_PLAY
+    z, step = groove_grid(grid)
+    h = float(z[-1])
+    # Each row has an exact flat-bottom channel. Single sectors share vertices,
+    # including the transition across the 360° boundary.
+    cols = len(grid[0])
+    sub = 12
+    N = cols * sub
+    tris, verts, lookup = [], [], {}
+
+    def v(j, i, k):
+        key = (j % N, i, k)
+        if key not in lookup:
+            theta = math.tau * ((j % N) / N - (stats["start_col"] + 0.5) / cols)
+            r = [radius - depth, radius, chamber][k]
+            lookup[key] = len(verts)
+            verts.append((r * math.cos(theta), r * math.sin(theta), float(z[i])))
+        return lookup[key]
+
+    def quad(a, b, c, d):
+        tris.extend([(a, b, c), (a, c, d)])
+
+    for j in range(N):
+        for i, row in enumerate(grid):
+            k = int(row[j // sub] == "#")
+            left = int(row[((j - 1) % N) // sub] == "#")
+            below = int(grid[i - 1][j // sub] == "#") if i else 2
+            quad(v(j, i, k), v(j + 1, i, k), v(j + 1, i + 1, k), v(j, i + 1, k))
+            if left != k:
+                quad(v(j, i, left), v(j, i, k), v(j, i + 1, k), v(j, i + 1, left))
+            if i == 0:
+                quad(v(j, i, 2), v(j + 1, i, 2), v(j + 1, i, 0), v(j, i, 0))
+                below = 0
+            if below != k:
+                quad(v(j, i, below), v(j + 1, i, below), v(j + 1, i, k), v(j, i, k))
+            if i == len(grid) - 1:
+                if k:
+                    quad(
+                        v(j, i + 1, 1),
+                        v(j + 1, i + 1, 1),
+                        v(j + 1, i + 1, 0),
+                        v(j, i + 1, 0),
+                    )
+                quad(
+                    v(j, i + 1, 0),
+                    v(j + 1, i + 1, 0),
+                    v(j + 1, i + 1, 2),
+                    v(j, i + 1, 2),
+                )
+        quad(v(j, 0, 2), v(j, len(grid), 2), v(j + 1, len(grid), 2), v(j + 1, 0, 2))
+    sleeve = M(md.Mesh(np.array(verts, "f"), np.array(tris, "I")))
+    # Sleeve bottom and top need a split at groove depth beside each channel.
+    if sleeve.status() != md.Error.NoError:
+        raise ValueError(f"Maze shell: {sleeve.status()}")
+    socket = lathe(
+        [
+            (0, -2),
+            (bore + 0.55, -2),
+            (bore + 0.55, 0),
+            (bore, 0.55),
+            (bore, h + 1.0),
+            (4.0, h + 10.0),
+            (0, h + 10.0),
+        ]
+    )
+    # Chamfer all four edges of the guide. The body of the pin is 1.96 mm high,
+    # leaving 0.57 mm in either direction within a 3.10 mm channel.
+    lo, hi = PIN_CENTER - PIN_HEIGHT / 2, PIN_CENTER + PIN_HEIGHT / 2
+    tip = radius - depth + 0.53
+    pin = lathe(
+        [
+            (tip, lo + 0.27),
+            (tip + 0.38, lo),
+            (bore + 0.45, lo),
+            (bore + 0.45, hi),
+            (tip + 0.38, hi),
+            (tip, hi - 0.27),
+        ],
+        240,
+        14.0,
+    ).rotate((0, 0, -7.0))
+    return sleeve, socket, pin, radius, h
+
+
+def as_arrays(part):
+    # Same float32 coordinates for the STL and the indexed viewer mesh.
+    mesh = part.calculate_normals(37).to_mesh()
+    props = mesh.vert_properties.copy()
+    faces = mesh.tri_verts.copy()
+    assert np.isfinite(props).all() and np.all(faces < len(props))
+    skin = np.all(props[faces, 8] > 0.5, axis=1)
+    assert np.any(skin) and not np.all(skin)
+    return props[:, :8], np.vstack([faces[skin], faces[~skin]]), int(skin.sum())
+
+
+def store_part(name, part):
+    assert (
+        part.status() == md.Error.NoError
+        and part.genus() == 0
+        and len(part.decompose()) == 1
+    )
+    props, faces, skin_n = as_arrays(part)
+    triangles = props[faces, :3]
+    normals = np.cross(
+        triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0]
+    )
+    length = np.linalg.norm(normals, axis=1)
+    assert np.all(length > 0), (name, "degenerate triangles", np.sum(length == 0))
+    records = np.empty(
+        len(faces),
+        dtype=[("n", "<f4", (3,)), ("points", "<f4", (3, 3)), ("attr", "<u2")],
+    )
+    records["n"] = normals / length[:, None]
+    records["points"] = triangles
+    records["attr"] = 0
+
+    # A printable STL has paired, opposed edges after float32 serialization.
+    unique, idx = np.unique(props[:, :3], axis=0, return_inverse=True)
+    f = idx[faces]
+    edges = Counter(
+        (int(a), int(b)) for loop in f for a, b in zip(loop, loop[[1, 2, 0]])
+    )
+    assert all(n == 1 and edges[b, a] == 1 for (a, b), n in edges.items()), name
+    assert len(unique) - len(edges) // 2 + len(f) == 2
+    with (STL / (name + ".stl")).open("wb") as out:
+        out.write(("Wisse Onions | " + name + " | mm").encode("ascii").ljust(80))
+        out.write(struct.pack("<I", len(faces)))
+        out.write(records.tobytes())
+    assert len(props) < 65536
+    return (
+        struct.pack("<III", len(props), len(faces), skin_n)
+        + np.ascontiguousarray(props, dtype="<f4").tobytes()
+        + np.ascontiguousarray(faces, dtype="<u2").tobytes()
+    )
+
+
+def solution_path(route, grid):
+    z, step = groove_grid(grid)
+    result = []
+    angle = 0
+    prev_col = route[0][1]
+    cols = len(grid[0])
+    for row, col in route:
+        angle += ((col - prev_col + cols // 2) % cols - cols // 2) * step
+        prev_col = col
+        result.append(
+            [round(angle, 4), round(float((z[row] + z[row + 1]) / 2 - PIN_CENTER), 3)]
         )
+    result.append([round(angle, 4), round(float(z[-1] + 0.5), 3)])
+    return result
 
-    with open(os.path.join(OUT_DIR, "models_summary.json"), "w", encoding="utf-8") as f:
-        json.dump(summary, f, indent=2, ensure_ascii=False)
+
+def seam_bevel(solid, z, sign):
+    # Break the lower perimeter edge without rounding the inner socket.
+    def inset(p):
+        r = np.linalg.norm(p[:, :2], axis=1)
+        w = 0.205 * np.maximum(1.0 - (p[:, 2] - z) * sign / 0.73, 0.0) ** 2
+        p[:, :2] *= (1.0 - w / np.maximum(r, 1e-5))[:, None]
+        return p
+
+    return solid.warp_batch(inset)
+
+
+def build(which, bulb):
+    width, cavity, depth, wall, m, n, seed = SIZES[which]
+    seam = round(width * 0.335, 1)
+    grid, route, stats = verify_maze(generate_cylindrical_maze(m, n, seed))
+    sleeve, socket, pin, radius, height = mechanism(grid, stats, cavity, depth, wall)
+    shell = bulb.scale(width)
+    # The outer skin sweeps down to a tiny shadow line. Both pieces bear against
+    # a flat annulus just inside that lip, so the pin is centred when seated.
+    top = shell.trim_by_plane((0, 0, 1), seam + SEAM_TRIM).translate(
+        (0, 0, -seam - SEAM_TRIM)
+    )
+    bottom = shell.trim_by_plane((0, 0, -1), -seam)
+    bottom = seam_bevel(bottom, seam, -1)
+    spigot = lathe(
+        [(0, -0.8), (radius, -0.8), (radius, 1.0), (0, 1.0)], len(grid[0]) * 12
+    )
+    blank = bottom + ((spigot + sleeve).translate((0, 0, seam)))
+    floor = 2.4
+    cutter = lathe(
+        [
+            (0, floor),
+            (cavity - 0.55, floor),
+            (cavity, floor + 0.55),
+            (cavity, seam + height - 0.6),
+            (cavity + 0.55, seam + height),
+            (cavity + 0.55, seam + height + 1.0),
+            (0, seam + height + 1.0),
+        ],
+        len(grid[0]) * 12,
+    )
+    base = (blank - cutter).remove_degenerates()
+    cap = ((top - socket) + pin).remove_degenerates()
+    print(
+        which,
+        "shell",
+        shell.num_tri(),
+        "base",
+        base.num_tri(),
+        "cap",
+        cap.num_tri(),
+        "top margin",
+        round(width - seam - SEAM_TRIM - height - 10, 2),
+    )
+    assert (base ^ cap.translate((0, 0, seam))).volume() < 1e-5
+    assert (sleeve ^ pin).volume() < 1e-5
+    view = (
+        b"WUI1"
+        + store_part(which + "_onderkant", base)
+        + store_part(which + "_bovenkap", cap)
+    )
+    (ASSETS / (which + ".bin")).write_bytes(view)
+    dims = np.array([base.bounding_box(), cap.translate((0, 0, seam)).bounding_box()])
+    xyz = np.round(dims[:, 3:].max(0) - dims[:, :3].min(0), 1).tolist()
+    return dict(
+        outer_diam_mm=xyz[0],
+        size_mm=xyz,
+        total_height_mm=xyz[2],
+        H_seam=seam,
+        H_core=round(height, 2),
+        cavity_diam_mm=cavity * 2,
+        cavity_height_mm=round(seam + height - floor, 2),
+        radial_gap_mm=RADIAL_PLAY,
+        channel_height_mm=TRACK_HEIGHT,
+        pin_height_mm=PIN_HEIGHT,
+        volume_cm3=round((base.volume() + cap.volume()) / 1000.0, 2),
+        maze=stats,
+        route=solution_path(route, grid),
+        base_stl=which + "_onderkant.stl",
+        cap_stl=which + "_bovenkap.stl",
+    )
 
 
 if __name__ == "__main__":
-    main()
+    ASSETS.mkdir(exist_ok=True)
+    STL.mkdir(exist_ok=True)
+    scan = read_scan()
+    summary = {name: build(name, scan) for name in SIZES}
+    (ROOT / "models_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
