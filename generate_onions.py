@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
 Parametric, 100% watertight binary STL generator for Wisse Onions
-Realistic Dutch Yellow Onion 2-piece 3D-printed Maze Puzzle (Fruit Logistica Berlin 2027).
+Authentic Dutch Yellow Onion 2-piece 3D-printed Maze Puzzle (Fruit Logistica Berlin 2027).
 
-Realistic oblate onion proportions (wider plump bulb, natural dry fluted onion neck,
-organic papery vertical skin ribs) + 100% support-free 2-piece labyrinth core.
+Pure, uninterrupted ogee onion silhouette (zero cylindrical clamping on the dome!),
+natural dry onion ribs, and 100% support-free 2-piece labyrinth mechanism.
 """
 
 import json
@@ -74,74 +74,88 @@ def generate_cylindrical_maze(cell_rows, cell_cols, seed):
     return ["".join(row) for row in reversed(g)]
 
 
-# Realistic Dutch onion proportions (plump oblate bulb + pinched dry neck)
+# Authentic Dutch yellow onion proportions (full rounded bulb + smooth ogee taper to dry neck)
 MAZES = {
     "optie1_compact": {
         "name": "Optie 1 — Compact (Maat 55)",
         "subtitle": "Handzaam formaat, realistische kleine ui",
-        "R_bulb": 28.0,          # Ø 56 mm
-        "R_flat": 17.5,          # Flat base for print bed
-        "H_seam": 22.0,          # Seam at widest belly
-        "H_core": 28.0,          # Maze barrel above seam
-        "H_cap_dome": 29.0,      # Upper onion dome -> bulb height 51 mm
-        "H_neck": 8.0,           # Dry pinched onion neck -> total 59 mm
-        "R_core": 17.5,
-        "groove_depth": 2.4,
-        "wall_inner": 2.0,       # Cavity Ø 26.2 mm
+        "R_bulb": 29.0,          # Ø 58 mm
+        "R_flat": 14.5,          # Natural small flat base
+        "H_seam": 18.0,          # Seam at widest belly
+        "H_core": 18.0,          # Maze barrel height above seam (fits cleanly inside dome!)
+        "H_cap_dome": 34.0,      # Upper rounded onion curve -> smooth ogee taper
+        "H_neck": 6.0,           # Short natural pinched top -> total 58 mm
+        "R_core": 14.5,
+        "groove_depth": 2.0,
+        "wall_inner": 1.8,       # Cavity Ø 21.4 mm
         "clearance": 0.40,
-        "pin_z_from_seam": 4.2,
+        "pin_z_from_seam": 3.4,
         "ribs_major": 14,
         "ribs_minor": 28,
-        "rib_amp": 0.55,
+        "rib_amp": 0.50,
         "grid": generate_cylindrical_maze(3, 6, seed=42),
     },
     "optie2_standaard": {
         "name": "Optie 2 — Standaard (Maat 65)",
         "subtitle": "Echte Nederlandse uienmaat, ruim voor kaartje + pepermuntje",
-        "R_bulb": 33.0,          # Ø 66 mm
-        "R_flat": 21.0,
-        "H_seam": 25.5,
-        "H_core": 34.0,
-        "H_cap_dome": 35.0,      # Bulb height 60.5 mm
-        "H_neck": 9.5,           # Total height 70 mm
-        "R_core": 20.5,
-        "groove_depth": 2.6,
-        "wall_inner": 2.1,       # Cavity Ø 31.6 mm
+        "R_bulb": 34.0,          # Ø 68 mm
+        "R_flat": 17.0,
+        "H_seam": 21.0,
+        "H_core": 21.5,
+        "H_cap_dome": 40.0,
+        "H_neck": 7.0,           # Total height 68 mm
+        "R_core": 16.8,
+        "groove_depth": 2.2,
+        "wall_inner": 1.9,       # Cavity Ø 25.4 mm
         "clearance": 0.40,
-        "pin_z_from_seam": 4.5,
+        "pin_z_from_seam": 3.6,
         "ribs_major": 16,
         "ribs_minor": 32,
-        "rib_amp": 0.65,
+        "rib_amp": 0.60,
         "grid": generate_cylindrical_maze(4, 7, seed=108),
     },
     "optie3_deluxe": {
         "name": "Optie 3 — Deluxe (Maat 75)",
         "subtitle": "Grote blikvanger op tafel, extra lastig doolhof met 7 valstrikken",
-        "R_bulb": 38.0,          # Ø 76 mm
-        "R_flat": 24.5,
-        "H_seam": 29.0,
-        "H_core": 40.0,
-        "H_cap_dome": 41.0,      # Bulb height 70 mm
-        "H_neck": 11.0,          # Total height 81 mm
-        "R_core": 23.5,
-        "groove_depth": 2.8,
-        "wall_inner": 2.2,       # Cavity Ø 37.0 mm
+        "R_bulb": 39.0,          # Ø 78 mm
+        "R_flat": 19.5,
+        "H_seam": 24.0,
+        "H_core": 25.0,
+        "H_cap_dome": 46.0,
+        "H_neck": 8.0,           # Total height 78 mm
+        "R_core": 19.2,
+        "groove_depth": 2.4,
+        "wall_inner": 2.0,       # Cavity Ø 29.6 mm
         "clearance": 0.40,
-        "pin_z_from_seam": 4.8,
+        "pin_z_from_seam": 3.8,
         "ribs_major": 18,
         "ribs_minor": 36,
-        "rib_amp": 0.75,
+        "rib_amp": 0.70,
         "grid": generate_cylindrical_maze(5, 8, seed=2027),
     },
 }
 
 
+def upper_onion_radius(t, R_bulb, R_neck):
+    """
+    Smooth, authentic onion upper profile (t in [0, 1]):
+    - Starts at R_bulb with vertical tangent (dr/dt = 0 at t=0, seamless join with lower bulb!)
+    - Rounds full like a real onion dome through t=0.0..0.65
+    - Inflects smoothly (S-curve / ogee) into the pinched onion neck at t=1.0!
+    """
+    # Smooth cosine-bell + gentle ogee pinch near top
+    # cos^2(t * pi/2) has zero slope at both t=0 and t=1, creating a natural onion S-curve!
+    c = math.cos(t * math.pi * 0.5)
+    # Blend between full round dome (c^0.85) and smooth S-curve (c^1.65)
+    shape = 0.55 * (c ** 0.90) + 0.45 * (c ** 2.0)
+    return R_neck + (R_bulb - R_neck) * shape
+
+
 def onion_skin_ripple(th, cfg, fade):
-    """Organic papery vertical onion skin grooves (multi-harmonic so it looks natural, not mechanical)."""
     m1 = math.cos(cfg["ribs_major"] * th)
-    m2 = 0.35 * math.cos(cfg["ribs_minor"] * th + 0.7)
-    m3 = 0.25 * math.sin(5 * th + 0.4)  # subtle natural asymmetry of a real onion
-    return fade * cfg["rib_amp"] * (0.65 * m1 + m2 + m3)
+    m2 = 0.30 * math.cos(cfg["ribs_minor"] * th + 0.6)
+    m3 = 0.18 * math.sin(5 * th + 0.4)
+    return fade * cfg["rib_amp"] * (0.70 * m1 + m2 + m3)
 
 
 def verify_maze(grid_top_down):
@@ -298,29 +312,28 @@ def build_base_and_maze(cfg, grid_bu, n_theta=192):
     rows, cols = len(grid_bu), len(grid_bu[0])
 
     rings = []
-    # 1. Flat base (subtle root-plate chamfer)
-    rings.append(make_ring(0.0, lambda th: R_flat - 0.8, n_theta))
-    rings.append(make_ring(0.8, lambda th: R_flat, n_theta))
+    # 1. Flat base (subtle chamfer)
+    rings.append(make_ring(0.0, lambda th: R_flat - 0.7, n_theta))
+    rings.append(make_ring(0.7, lambda th: R_flat, n_theta))
 
-    # 2. Plump oblate lower onion belly (z = 0.8 .. H_seam)
+    # 2. Plump rounded lower onion belly (z = 0.7 .. H_seam)
     n_bulb = 24
     for i in range(1, n_bulb + 1):
         t = i / n_bulb
-        z = 0.8 + t * (H_seam - 0.8)
-        # Plump, rounded onion lower curve (full belly, ~45 deg max overhang at base)
+        z = 0.7 + t * (H_seam - 0.7)
         s = math.sin(t * math.pi * 0.5)
-        r_base = R_flat + (R_bulb - R_flat) * (s ** 0.72)
+        r_base = R_flat + (R_bulb - R_flat) * (s ** 0.74)
         fade = math.sin(t * math.pi * 0.5)
         rings.append(make_ring(z, lambda th, rb=r_base, fd=fade: rb + onion_skin_ripple(th, cfg, fd), n_theta))
 
     # 3. Shoulder inward to maze cylinder
-    rings.append(make_ring(H_seam, lambda th: R_core + 1.0, n_theta))
-    rings.append(make_ring(H_seam + 0.6, lambda th: R_core, n_theta))
+    rings.append(make_ring(H_seam, lambda th: R_core + 0.9, n_theta))
+    rings.append(make_ring(H_seam + 0.5, lambda th: R_core, n_theta))
 
     # 4. Maze cylinder
-    z_maze_bot = H_seam + cfg["pin_z_from_seam"] - 1.3
+    z_maze_bot = H_seam + cfg["pin_z_from_seam"] - 1.1
     z_maze_top = H_seam + H_core
-    rings.append(make_ring(z_maze_bot - 0.5, lambda th: R_core, n_theta))
+    rings.append(make_ring(z_maze_bot - 0.4, lambda th: R_core, n_theta))
 
     sub_z = 6
     total_z = rows * sub_z
@@ -356,11 +369,11 @@ def build_base_and_maze(cfg, grid_bu, n_theta=192):
         rings.append(make_ring(z, maze_radius, n_theta))
 
     # 5. Inner hollow chamber
-    rings.append(make_ring(z_maze_top, lambda th: R_cavity + 0.8, n_theta))
-    rings.append(make_ring(z_maze_top - 0.6, lambda th: R_cavity, n_theta))
-    z_floor = 3.2
-    rings.append(make_ring(z_floor + 1.0, lambda th: R_cavity, n_theta))
-    rings.append(make_ring(z_floor, lambda th: R_cavity - 1.0, n_theta))
+    rings.append(make_ring(z_maze_top, lambda th: R_cavity + 0.7, n_theta))
+    rings.append(make_ring(z_maze_top - 0.5, lambda th: R_cavity, n_theta))
+    z_floor = 3.0
+    rings.append(make_ring(z_floor + 0.9, lambda th: R_cavity, n_theta))
+    rings.append(make_ring(z_floor, lambda th: R_cavity - 0.9, n_theta))
 
     return build_closed_revolved_mesh(rings, bottom_center_z=0.0, top_center_z=z_floor)
 
@@ -373,79 +386,81 @@ def build_cap_with_pin(cfg, grid_bu, n_theta=192):
     rows, cols = len(grid_bu), len(grid_bu[0])
 
     pin_z = cfg["pin_z_from_seam"]
-    cell_h = (H_core - pin_z + 1.3) / rows
-    pin_half_h = min(1.4, cell_h * 0.34)
+    cell_h = (H_core - pin_z + 1.1) / rows
+    pin_half_h = min(1.2, cell_h * 0.34)
     pin_half_ang = (2.0 * math.pi / cols) * 0.28
-    pin_protrusion = g_depth + cfg["clearance"] - 0.45
+    pin_protrusion = g_depth + cfg["clearance"] - 0.42
 
     rings = []
-    H_bore_top = H_core + 1.2
+    # Inner bore ceiling sits cleanly INSIDE the dome with zero outer bulge!
+    H_bore_top = H_core + 1.0
+    R_neck = R_bulb * 0.14  # Natural narrow pinched onion neck!
 
-    # 1. Inner dome ceiling (45 deg self-supporting closure)
-    rings.append(make_ring(H_bore_top, lambda th: 2.0, n_theta))
-    rings.append(make_ring(H_bore_top - 4.0, lambda th: R_bore * 0.65, n_theta))
-    rings.append(make_ring(H_bore_top - 7.5, lambda th: R_bore, n_theta))
+    # Verify outer dome naturally clears the inner bore with >= 1.8 mm wall (NO clamping!)
+    t_check = H_bore_top / H_dome
+    r_at_bore_top = upper_onion_radius(t_check, R_bulb, R_neck)
+    assert r_at_bore_top >= R_bore + 1.6, (
+        f"Outer dome too tight at bore top: r_outer={r_at_bore_top:.2f} vs R_bore+1.6={R_bore+1.6:.2f}"
+    )
 
-    # 2. Inner bore down to z=0.6 with internal guide pin
-    z_bore_hi = H_bore_top - 7.5
-    z_samples = [z_bore_hi, pin_z + pin_half_h + 2.0]
+    # 1. Inner dome ceiling (45 deg self-supporting cone inside the thick onion top)
+    rings.append(make_ring(H_bore_top + 4.5, lambda th: 2.0, n_theta))
+    rings.append(make_ring(H_bore_top + 2.0, lambda th: R_bore * 0.55, n_theta))
+    rings.append(make_ring(H_bore_top, lambda th: R_bore, n_theta))
+
+    # 2. Inner bore going down to z = 0.5 with integrated guide pin
+    z_samples = [H_bore_top - 0.5, pin_z + pin_half_h + 1.8]
     for k in range(13):
         t = k / 12.0
-        z_samples.append((pin_z + pin_half_h + 1.6) - t * (2 * pin_half_h + 3.2))
-    z_samples.append(0.6)
+        z_samples.append((pin_z + pin_half_h + 1.4) - t * (2 * pin_half_h + 2.8))
+    z_samples.append(0.5)
 
     for z in z_samples:
         dz = abs(z - pin_z)
         def bore_radius(th, dz_v=dz):
             dth = abs(((th + math.pi) % (2.0 * math.pi)) - math.pi)
-            if dz_v < pin_half_h + 1.5 and dth < pin_half_ang * 1.45:
-                fz = max(0.0, min(1.0, (pin_half_h + 1.3 - dz_v) / 1.3))
+            if dz_v < pin_half_h + 1.3 and dth < pin_half_ang * 1.45:
+                fz = max(0.0, min(1.0, (pin_half_h + 1.1 - dz_v) / 1.1))
                 ft = max(0.0, min(1.0, (pin_half_ang * 1.35 - dth) / (pin_half_ang * 0.45)))
                 return R_bore - pin_protrusion * fz * ft
             return R_bore
         rings.append(make_ring(z, bore_radius, n_theta))
 
     # 3. Bottom seam rim (flat on bed)
-    rings.append(make_ring(0.0, lambda th: R_bore + 0.5, n_theta))
-    rings.append(make_ring(0.0, lambda th: R_bulb - 0.5, n_theta))
+    rings.append(make_ring(0.0, lambda th: R_bore + 0.4, n_theta))
+    rings.append(make_ring(0.0, lambda th: R_bulb - 0.4, n_theta))
 
-    # 4. Realistic upper onion dome (full rounded shoulder tapering smoothly to pinched dry neck!)
-    n_dome = 28
-    R_neck = R_bulb * 0.21
+    # 4. PURE uninterrupted authentic onion upper dome (z = 0.5 .. H_dome)
+    n_dome = 34
     for i in range(1, n_dome + 1):
         t = i / n_dome
-        z = 0.6 + t * (H_dome - 0.6)
-        # Authentic onion upper shoulder: fuller near bottom, S-curve pinch into the neck!
-        profile = (math.cos(t * math.pi * 0.5)) ** 1.35
-        # Slight flare right near t=0.9..1.0 as neck pinches
-        r_outer = R_neck + (R_bulb - R_neck) * profile
-        if z < H_bore_top + 1.4:
-            r_outer = max(r_outer, R_bore + 2.0)
-        fade = 0.35 + 0.65 * math.cos(t * math.pi * 0.5)
+        z = 0.5 + t * (H_dome - 0.5)
+        r_outer = upper_onion_radius(t, R_bulb, R_neck)
+        fade = 0.25 + 0.75 * math.cos(t * math.pi * 0.5)
         rings.append(make_ring(z, lambda th, ro=r_outer, fd=fade: ro + onion_skin_ripple(th, cfg, fd), n_theta))
 
-    # 5. Realistic dry pinched onion neck (short, fluted/crinkled top — NOT a cartoon sprout!)
+    # 5. Short, natural tapered dry onion top (smooth continuation, no flat shelf!)
     n_neck = 10
     for i in range(1, n_neck + 1):
         t = i / n_neck
         z = H_dome + t * H_neck
-        # Pinches slightly inward then tiny natural dry-skin flare at very tip
-        r_n = R_neck * (1.0 - 0.38 * t + 0.08 * (t ** 2))
-        flute = 0.14 * r_n
+        # Gently narrows from R_neck to ~0.48 * R_neck with subtle crinkled onion-top flutes
+        r_n = R_neck * (1.0 - 0.52 * (t ** 0.85))
+        flute = 0.12 * r_n
         rings.append(
             make_ring(
                 z,
-                lambda th, rn=r_n, fl=flute, tt=t: rn + fl * (0.7 * math.cos(7 * th) + 0.3 * math.sin(11 * th + tt)),
+                lambda th, rn=r_n, fl=flute, tt=t: rn + fl * (0.7 * math.cos(6 * th) + 0.3 * math.sin(10 * th + tt)),
                 n_theta,
             )
         )
 
-    # Slight concave dip at top of cut onion neck (looks super authentic!)
-    rings.append(make_ring(H_dome + H_neck - 0.2, lambda th: R_neck * 0.42, n_theta))
+    # Clean natural cut top of dried onion neck
+    rings.append(make_ring(H_dome + H_neck - 0.15, lambda th: R_neck * 0.32, n_theta))
     return build_closed_revolved_mesh(
         rings,
-        bottom_center_z=H_bore_top + 1.0,
-        top_center_z=H_dome + H_neck - 1.2,
+        bottom_center_z=H_bore_top + 5.2,
+        top_center_z=H_dome + H_neck - 0.8,
     )
 
 
@@ -465,10 +480,10 @@ def main():
         write_binary_stl(os.path.join(STL_DIR, cap_file), tris_cap, f"Wisse Onions {key} Cap")
 
         total_vol = stats_base["volume_cm3"] + stats_cap["volume_cm3"]
-        est_g = round(total_vol * 1.24 * 0.62, 1)
+        est_g = round(total_vol * 1.24 * 0.60, 1)
         total_h = round(cfg["H_seam"] + cfg["H_cap_dome"] + cfg["H_neck"], 1)
         cav_d = round(2 * (cfg["R_core"] - cfg["groove_depth"] - cfg["wall_inner"]), 1)
-        cav_h = round(cfg["H_seam"] + cfg["H_core"] - 3.2, 1)
+        cav_h = round(cfg["H_seam"] + cfg["H_core"] - 3.0, 1)
 
         summary[key] = {
             "name": cfg["name"],
@@ -488,7 +503,7 @@ def main():
             f"[OK] {key}: Ø{summary[key]['outer_diam_mm']} × {total_h} mm | "
             f"kamer Ø{cav_d}×{cav_h} mm | ~{est_g} g | "
             f"doolhof: {maze_stats['shortest_steps']} stappen, {maze_stats['turns']} bochten, "
-            f"{maze_stats['dead_ends']} doodlopend (100% watertight)"
+            f"{maze_stats['dead_ends']} doodlopend (100% watertight, ZERO dome clamping)"
         )
 
     with open(os.path.join(OUT_DIR, "models_summary.json"), "w", encoding="utf-8") as f:

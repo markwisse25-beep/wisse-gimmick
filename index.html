@@ -358,13 +358,13 @@ const MODELS = [
     id: "optie1_compact",
     name: "Optie 1 — Compact (Maat 55)",
     tag: "",
-    dims: "Ø 56 × 59 mm",
-    cavity: "Kamer Ø 26 × 47 mm",
+    dims: "Ø 58 × 58 mm",
+    cavity: "Kamer Ø 21 × 33 mm",
     maze: "26 stappen · 8 bochten · 2 doodlopend",
     time: "30–45 sec oplostijd",
-    H_seam: 22.0,
-    H_core: 28.0,
-    desc: "Handzaam zakformaat, realistische kleine ui, al merkbaar lastiger dan standaard.",
+    H_seam: 18.0,
+    H_core: 18.0,
+    desc: "Handzaam zakformaat, echte uienvorm, al merkbaar lastiger dan standaard.",
     priceLow: 2.10,
     priceHigh: 2.90
   },
@@ -372,13 +372,13 @@ const MODELS = [
     id: "optie2_standaard",
     name: "Optie 2 — Standaard (Maat 65)",
     tag: "Aanrader",
-    dims: "Ø 66 × 70 mm",
-    cavity: "Kamer Ø 32 × 56 mm",
+    dims: "Ø 68 × 68 mm",
+    cavity: "Kamer Ø 25 × 40 mm",
     maze: "44 stappen · 16 bochten · 4 doodlopend",
     time: "45–75 sec oplostijd",
-    H_seam: 25.5,
-    H_core: 34.0,
-    desc: "Echte Nederlandse uienmaat (60/80), ligt perfect in de hand, ruim voor kaartje + pepermuntje.",
+    H_seam: 21.0,
+    H_core: 21.5,
+    desc: "Echte Nederlandse uienmaat (60/80), ligt perfect in de hand, past kaartje + pepermuntje in.",
     priceLow: 2.60,
     priceHigh: 3.50
   },
@@ -386,12 +386,12 @@ const MODELS = [
     id: "optie3_deluxe",
     name: "Optie 3 — Deluxe (Maat 75)",
     tag: "Extra lastig",
-    dims: "Ø 76 × 81 mm",
-    cavity: "Kamer Ø 37 × 66 mm",
+    dims: "Ø 78 × 78 mm",
+    cavity: "Kamer Ø 30 × 46 mm",
     maze: "52 stappen · 16 bochten · 7 doodlopend",
     time: "1,5–2,5 min oplostijd",
-    H_seam: 29.0,
-    H_core: 40.0,
+    H_seam: 24.0,
+    H_core: 25.0,
     desc: "Grote blikvanger op de beurstafel met 7 doodlopende gangen — bezoekers blijven langer hangen.",
     priceLow: 3.40,
     priceHigh: 4.60
@@ -436,7 +436,7 @@ const QTYS = [200, 300, 400, 500];
 const state = {
   model: "optie2_standaard",
   color: "geel",
-  isOpen: true,
+  isOpen: false,
   card: "rolletje",
   quoteIdx: 0,
   mint: "king",
@@ -534,8 +534,8 @@ async function loadModel(modelId) {
   loadingEl.style.display = "grid";
   try {
     const [geoBase, geoCap] = await Promise.all([
-      loadSTL(`./stl/${modelId}_onderkant.stl`),
-      loadSTL(`./stl/${modelId}_bovenkap.stl`)
+      loadSTL(`./stl/${modelId}_onderkant.stl?v=3`),
+      loadSTL(`./stl/${modelId}_bovenkap.stl?v=3`)
     ]);
     if (baseMesh) scene.remove(baseMesh);
     if (capMesh) scene.remove(capMesh);
