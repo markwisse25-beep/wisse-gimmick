@@ -18,6 +18,8 @@ async function loadTexture(color) {
   if(!original) {
     original=(async()=>{
       const img=new Image();
+      // The texture is also readable from an embedded preview on another origin.
+      img.crossOrigin='anonymous';
       img.src='./assets/skin.jpg';
       await img.decode();
       const c=document.createElement('canvas');
