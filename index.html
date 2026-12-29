@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Wisse Onions — Keuzepagina Beursgimmick Berlijn</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --card: #ffffff;
+    --text: #1c1917;
+    --muted: #6b645c;
+    --border: #e7e2da;
+    --accent: #d97706;
+    --accent-dark: #b45309;
+    --accent-soft: #fef3c7;
+    --green: #3f7d20;
+    --green-soft: #ecfdf5;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 20px 16px 120px;
+  }
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  header {
+    margin-bottom: 24px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: clamp(22px, 4vw, 30px);
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .intro {
+    color: var(--muted);
+    font-size: 15px;
+  }
+  section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .step-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 800;
+    font-size: 14px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  h2 {
+    font-size: 18px;
+    letter-spacing: -0.01em;
+  }
+  .sec-sub {
+    color: var(--muted);
+    font-size: 13.5px;
+    margin-bottom: 14px;
+  }
+
+  /* Grid of selectable cards */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 680px) {
+    .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  }
+
+  .opt-card {
+    position: relative;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    background: #fff;
+    text-align: left;
+    width: 100%;
+    font: inherit;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .opt-card:hover {
+    border-color: #d6c8b6;
+  }
+  .opt-card.active {
+    border-color: var(--accent);
+    background: #fffbeb;
+  }
+  .rec-tag {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--green);
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .opt-title {
+    font-weight: 700;
+    font-size: 15px;
+    padding-right: 68px;
+  }
+  .opt-desc {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .opt-meta {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    font-size: 12.5px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .opt-price {
+    font-weight: 700;
+    color: var(--accent-dark);
+    font-size: 13.5px;
+    margin-top: 4px;
+  }
+  .onion-svg-wrap {
+    height: 118px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    margin: 4px 0 6px;
+  }
+
+  /* Quotes list */
+  .quotes-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (max-width: 680px) {
+    .quotes-list { grid-template-columns: 1fr; }
+  }
+  .quote-btn {
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 13px;
+    background: #fff;
+    cursor: pointer;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .quote-btn:hover { border-color: #d6c8b6; }
+  .quote-btn.active {
+    border-color: var(--accent);
+    background: #fffbeb;
+  }
+  .quote-en {
+    font-weight: 700;
+    font-size: 13.5px;
+    margin-bottom: 2px;
+  }
+  .quote-nl {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* Live mini card preview */
+  .card-preview {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #fdfbf7;
+    border: 1px solid #e5dccb;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .cp-left { flex: 1; min-width: 200px; }
+  .cp-brand {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--accent-dark);
+    text-transform: uppercase;
+  }
+  .cp-quote {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 4px 0;
+  }
+  .cp-foot { font-size: 12px; color: var(--muted); }
+  .cp-qr {
+    width: 54px;
+    height: 54px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: #555;
+    flex-shrink: 0;
+  }
+
+  /* Quantity pills */
+  .qty-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  .qty-pill {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    color: inherit;
+  }
+  .qty-pill.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  /* Summary box */
+  .summary-box {
+    background: #1c1917;
+    color: #faf8f5;
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-top: 18px;
+  }
+  .sum-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 680px) {
+    .sum-grid { grid-template-columns: 1fr; }
+  }
+  .sum-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .sum-row:last-child { border-bottom: none; }
+  .sum-label { color: #a8a29e; }
+  .sum-total {
+    font-size: 24px;
+    font-weight: 800;
+    color: #fbbf24;
+    margin-top: 4px;
+  }
+  .sum-per-unit {
+    font-size: 13px;
+    color: #d6d3d1;
+  }
+  .actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .btn-primary {
+    background: #25d366;
+    color: #052e16;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 800;
+    font-size: 14.5px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-secondary {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 12px 16px;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .toast {
+    display: none;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #86efac;
+    font-weight: 600;
+  }
+  .note {
+    font-size: 12px;
+    color: #a8a29e;
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="badge">Fruit Logistica Berlijn · 3–5 feb 2027</div>
+    <h1>Wisse Onions — Beursgimmick Kiezen</h1>
+    <p class="intro">Kies hieronder het 3D-ontwerp, het kaartje, de tekst en of er een pepermuntje in gaat. Onderaan staan direct de verwachte kosten.</p>
+  </header>
+
+  <!-- STAP 1: 3D ONTWERP -->
+  <section>
+    <div class="sec-head">
+      <div class="step-num">1</div>
+      <h2>Kies het 3D-ontwerp (puzzel-ui)</h2>
+    </div>
+    <p class="sec-sub">Alle 3 de modellen zijn 2-delige doolhof-uien zonder lijm of magneten, klaar voor de 3D-printer. Hoe groter de ui, hoe uitdagender het doolhof.</p>
+    <div class="grid-3" id="models-grid"></div>
+  </section>
+
+  <!-- STAP 2: KAARTJE -->
+  <section>
+    <div class="sec-head">
+      <div class="step-num">2</div>
+      <h2>Kies het papiertje / kaartje erin</h2>
+    </div>
+    <p class="sec-sub">Elk kaartje bevat de gekozen uitspraak, een QR-code (direct naar WhatsApp + contact opslaan) en onze gegevens.</p>
+    <div class="grid-2" id="cards-grid"></div>
+  </section>
+
+  <!-- STAP 3: UITSPRAKEN -->
+  <section>
+    <div class="sec-head">
+      <div class="step-num">3</div>
+      <h2>Kies de uitspraak op het kaartje (10 opties)</h2>
+    </div>
+    <div class="quotes-list" id="quotes-grid"></div>
+    <div class="card-preview">
+      <div class="cp-left">
+        <div class="cp-brand">Wisse Onions · Voorbeeld kaartje</div>
+        <div class="cp-quote" id="preview-quote"></div>
+        <div class="cp-foot" id="preview-card-type"></div>
+      </div>
+      <div class="cp-qr">QR-CODE</div>
+    </div>
+  </section>
+
+  <!-- STAP 4: PEPERMUNT & OPLAGE -->
+  <section>
+    <div class="sec-head">
+      <div class="step-num">4</div>
+      <h2>Pepermuntje &amp; aantal stuks</h2>
+    </div>
+    <div class="grid-3" id="mints-grid"></div>
+    <div style="margin-top: 16px;">
+      <div style="font-size: 13.5px; font-weight: 700; margin-bottom: 4px;">Aantal stuks (advies voor Hal 3.2: 300 stuks):</div>
+      <div class="qty-row" id="qty-row"></div>
+    </div>
+  </section>
+
+  <!-- SAMENVATTING & KOSTEN -->
+  <div class="summary-box">
+    <h2 style="margin-bottom: 12px; font-size: 18px;">Jouw keuze &amp; verwachte kosten</h2>
+    <div class="sum-grid">
+      <div>
+        <div class="sum-row"><span class="sum-label">3D-ontwerp</span><strong id="s-model"></strong></div>
+        <div class="sum-row"><span class="sum-label">Kaartje</span><strong id="s-card"></strong></div>
+        <div class="sum-row"><span class="sum-label">Pepermunt</span><strong id="s-mint"></strong></div>
+        <div class="sum-row"><span class="sum-label">Aantal</span><strong id="s-qty"></strong></div>
+        <div class="sum-row"><span class="sum-label">Uitspraak</span><strong id="s-quote" style="text-align:right; max-width:65%;"></strong></div>
+      </div>
+      <div style="background: rgba(255,255,255,0.06); padding: 14px 16px; border-radius: 10px;">
+        <div class="sum-row"><span class="sum-label">3D-print (NL farm)</span><span id="c-print"></span></div>
+        <div class="sum-row"><span class="sum-label">Kaartjes drukken</span><span id="c-card"></span></div>
+        <div class="sum-row"><span class="sum-label">Pepermuntjes</span><span id="c-mint"></span></div>
+        <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.18);">
+          <div style="font-size: 12px; color: #a8a29e;">Verwacht totaal (excl. btw)</div>
+          <div class="sum-total" id="c-total"></div>
+          <div class="sum-per-unit" id="c-unit"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a id="wa-btn" class="btn-primary" target="_blank" rel="noopener">Stuur keuze via WhatsApp naar Mark</a>
+      <button id="copy-btn" class="btn-secondary" type="button">Kopieer keuze als tekst</button>
+    </div>
+    <div id="toast" class="toast">Gekopieerd! Je kunt het nu plakken in WhatsApp of mail.</div>
+    <p class="note">* Richtprijzen op basis van Nederlandse 3D-print farms (snelle levering vóór 3 feb, geen risico op Chinees Nieuwjaar). Definitieve prijs volgt direct uit de offerte.</p>
+  </div>
+</div>
+
+<script>
+const MODELS = [
+  {
+    id: "optie1_compact",
+    name: "Optie 1 — Compact",
+    tag: "",
+    dims: "Ø 52 × 62 mm",
+    cavity: "Kamer Ø 24 × 49 mm",
+    maze: "26 stappen · 8 bochten · 2 doodlopend",
+    time: "30–45 sec oplostijd",
+    weight: "~48 g PLA",
+    desc: "Handzaam zakformaat, merkbaar uitdagender dan een simpele draaidop.",
+    priceLow: 2.10,
+    priceHigh: 2.90,
+    scale: 0.76
+  },
+  {
+    id: "optie2_standaard",
+    name: "Optie 2 — Standaard",
+    tag: "Aanrader",
+    dims: "Ø 60 × 72 mm",
+    cavity: "Kamer Ø 30 × 59 mm",
+    maze: "44 stappen · 16 bochten · 4 doodlopend",
+    time: "45–75 sec oplostijd",
+    weight: "~70 g PLA",
+    desc: "Beste balans: voelt stevig aan, lastig genoeg en ruim voor kaartje + pepermuntje.",
+    priceLow: 2.60,
+    priceHigh: 3.50,
+    scale: 0.88
+  },
+  {
+    id: "optie3_deluxe",
+    name: "Optie 3 — Deluxe",
+    tag: "Extra lastig",
+    dims: "Ø 68 × 82 mm",
+    cavity: "Kamer Ø 34 × 68 mm",
+    maze: "52 stappen · 16 bochten · 7 doodlopend",
+    time: "1,5–2,5 min oplostijd",
+    weight: "~99 g PLA",
+    desc: "Echte blikvanger op de statafel met 7 valstrikken — bezoekers blijven langer hangen.",
+    priceLow: 3.40,
+    priceHigh: 4.60,
+    scale: 1.0
+  }
+];
+
+const CARDS = [
+  {
+    id: "rolletje",
+    name: "1. Opgerold Mini-Rolletje",
+    tag: "Aanrader",
+    desc: "Klassiek opgerold kaartje (85 × 55 mm) met grote QR-code + uitspraak. Snel te vullen en blijft netjes zitten.",
+    unitCost: 0.14
+  },
+  {
+    id: "harmonica",
+    name: "2. Harmonica / Z-Vouw (3 luikjes)",
+    tag: "",
+    desc: "Uitvouwbaar mini-foldertje: 1. Catchphrase, 2. Zelf sorteren & verpakken (Kapelle), 3. QR + contact.",
+    unitCost: 0.24
+  },
+  {
+    id: "golden",
+    name: "3. “Golden Onion” Win-actie Mix",
+    tag: "Meeste aandacht",
+    desc: "Rolletje, maar 10 van de 300 zijn goud: “Claim een Zeeuwse fles op Hal 3.2”. Mensen maken hem direct op de beurs open!",
+    unitCost: 0.19
+  },
+  {
+    id: "gevouwen",
+    name: "4. Dubbelgevouwen Mini-Visitekaartje",
+    tag: "",
+    desc: "Stevig 300g karton (gevouwen 22 × 45 mm). Makkelijk te bewaren in jaszak of portemonnee.",
+    unitCost: 0.16
+  },
+  {
+    id: "medaillon",
+    name: "5. Rond Medaillon-Schijfje",
+    tag: "",
+    desc: "Rond kaartje (Ø 24 mm) plat op de bodem: voorkant tekst, achterkant QR. Past ideaal samen met een pepermuntje.",
+    unitCost: 0.20
+  }
+];
+
+const QUOTES = [
+  { en: "You solved the puzzle. With us, you never have to.", nl: "Jij loste de puzzel op. Bij ons hoeft dat nooit." },
+  { en: "The hardest part of buying onions should be opening this one.", nl: "Het moeilijkste aan uien kopen zou deze openmaken moeten zijn." },
+  { en: "Sorting onions shouldn’t be a maze — we now do it in-house.", nl: "Uien sorteren hoort geen doolhof te zijn — wij doen het nu zelf." },
+  { en: "We love a good puzzle. Just not in your supply chain.", nl: "We houden van een goede puzzel. Alleen niet in jouw keten." },
+  { en: "Layers of quality. Zero layers of hassle.", nl: "Lagen van kwaliteit. Nul lagen gedoe." },
+  { en: "No more puzzling over supply. Sorted, packed & exported by Wisse Onions.", nl: "Geen gepuzzel meer over levering. Gesorteerd, verpakt & geëxporteerd." },
+  { en: "Took you 30 seconds to crack. Our sorting & packing takes zero guesswork.", nl: "Kostte je 30 sec. Ons sorteren & verpakken kent nul giswerk." },
+  { en: "You found the core. Meet ours: in-house sorting & packing in the Netherlands.", nl: "Je vond de kern. Maak kennis met de onze: zelf sorteren & verpakken." },
+  { en: "Twist, slide, done. That’s how easy ordering Dutch onions should be.", nl: "Draaien, schuiven, klaar. Zo makkelijk hoort uien bestellen te zijn." },
+  { en: "Every layer counts. Now sorted and packed under our own roof.", nl: "Elke laag telt. Nu gesorteerd en verpakt onder ons eigen dak." }
+];
+
+const MINTS = [
+  {
+    id: "geen",
+    name: "Geen pepermuntje",
+    desc: "Alleen het kaartje met QR-code in de ui.",
+    unitCost: 0,
+    fixedNote: "€0,00"
+  },
+  {
+    id: "king",
+    name: "King Pepermunt (per stuk verpakt)",
+    tag: "Aanrader",
+    desc: "A-merk, hygiënisch per stuk verpakt. Doos van 500 stuks kost ca. €26 excl. btw (~€0,05 p/st).",
+    unitCost: 0.06,
+    fixedNote: "+€0,05–€0,06 / st"
+  },
+  {
+    id: "bedrukt",
+    name: "Pepermunt met Wisse Onions-wikkel",
+    desc: "Eigen logo op het zakje. Mooi detail, let wel op levertijd (±2 weken).",
+    unitCost: 0.22,
+    fixedNote: "+€0,20–€0,25 / st"
+  }
+];
+
+const QTYS = [200, 300, 400, 500];
+
+const state = {
+  model: "optie2_standaard",
+  card: "rolletje",
+  quoteIdx: 0,
+  mint: "king",
+  qty: 300
+};
+
+function onionSvg(scale) {
+  const h = Math.round(108 * scale);
+  const w = Math.round(84 * scale);
+  return `
+    <svg width="${w}" height="${h}" viewBox="0 0 84 108" aria-hidden="true">
+      <defs>
+        <linearGradient id="og" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#b4691e"/>
+          <stop offset="45%" stop-color="#eab552"/>
+          <stop offset="100%" stop-color="#9a5314"/>
+        </linearGradient>
+      </defs>
+      <path d="M37,24 C36,12 34,6 37,3 C40,8 41,14 42,20 C44,12 46,6 49,3 C49,11 47,18 47,24 Z" fill="#4f8537"/>
+      <path d="M33,24 C17,33 9,53 10,73 C12,92 26,104 42,104 C58,104 72,92 74,73 C75,53 67,33 51,24 Z" fill="url(#og)" stroke="#8c4b12" stroke-width="1.3"/>
+      <path d="M12,64 Q42,72 72,64" fill="none" stroke="#5e3009" stroke-width="1.5" stroke-dasharray="3 2"/>
+      <path d="M29,26 C21,44 19,70 25,96" fill="none" stroke="#8c4b12" stroke-opacity="0.35" stroke-width="1"/>
+      <path d="M55,26 C63,44 65,70 59,96" fill="none" stroke="#8c4b12" stroke-opacity="0.35" stroke-width="1"/>
+    </svg>
+  `;
+}
+
+function eur(n) {
+  return "€" + Math.round(n).toLocaleString("nl-NL");
+}
+function eurExact(n) {
+  return "€" + n.toFixed(2).replace(".", ",");
+}
+
+function render() {
+  // Models
+  document.getElementById("models-grid").innerHTML = MODELS.map(m => `
+    <button type="button" class="opt-card ${state.model === m.id ? "active" : ""}" onclick="pick('model','${m.id}')">
+      ${m.tag ? `<span class="rec-tag">${m.tag}</span>` : ""}
+      <div class="opt-title">${m.name}</div>
+      <div class="onion-svg-wrap">${onionSvg(m.scale)}</div>
+      <div class="opt-desc">${m.desc}</div>
+      <div class="opt-meta">
+        <span><strong>Maat:</strong> ${m.dims}</span>
+        <span><strong>Binnenin:</strong> ${m.cavity}</span>
+        <span><strong>Doolhof:</strong> ${m.maze}</span>
+        <span><strong>Puzzeltijd:</strong> ${m.time}</span>
+        <div class="opt-price">${eurExact(m.priceLow)} – ${eurExact(m.priceHigh)} / stuk</div>
+      </div>
+    </button>
+  `).join("");
+
+  // Cards
+  document.getElementById("cards-grid").innerHTML = CARDS.map(c => `
+    <button type="button" class="opt-card ${state.card === c.id ? "active" : ""}" onclick="pick('card','${c.id}')">
+      ${c.tag ? `<span class="rec-tag">${c.tag}</span>` : ""}
+      <div class="opt-title">${c.name}</div>
+      <div class="opt-desc">${c.desc}</div>
+      <div class="opt-price">~${eurExact(c.unitCost)} / stuk</div>
+    </button>
+  `).join("");
+
+  // Quotes
+  document.getElementById("quotes-grid").innerHTML = QUOTES.map((q, i) => `
+    <button type="button" class="quote-btn ${state.quoteIdx === i ? "active" : ""}" onclick="pick('quoteIdx',${i})">
+      <div class="quote-en">${i + 1}. “${q.en}”</div>
+      <div class="quote-nl">${q.nl}</div>
+    </button>
+  `).join("");
+
+  // Mints
+  document.getElementById("mints-grid").innerHTML = MINTS.map(mt => `
+    <button type="button" class="opt-card ${state.mint === mt.id ? "active" : ""}" onclick="pick('mint','${mt.id}')">
+      ${mt.tag ? `<span class="rec-tag">${mt.tag}</span>` : ""}
+      <div class="opt-title">${mt.name}</div>
+      <div class="opt-desc">${mt.desc}</div>
+      <div class="opt-price">${mt.fixedNote}</div>
+    </button>
+  `).join("");
+
+  // Qty
+  document.getElementById("qty-row").innerHTML = QTYS.map(q => `
+    <button type="button" class="qty-pill ${state.qty === q ? "active" : ""}" onclick="pick('qty',${q})">
+      ${q} stuks${q === 300 ? " ★" : ""}
+    </button>
+  `).join("");
+
+  // Calculations
+  const m = MODELS.find(x => x.id === state.model);
+  const c = CARDS.find(x => x.id === state.card);
+  const mt = MINTS.find(x => x.id === state.mint);
+  const q = QUOTES[state.quoteIdx];
+
+  // Small volume discount for 400/500 pcs
+  const volFactor = state.qty >= 500 ? 0.90 : state.qty >= 400 ? 0.95 : 1.0;
+  const printLow = m.priceLow * volFactor * state.qty;
+  const printHigh = m.priceHigh * volFactor * state.qty;
+  const cardCost = Math.max(35, c.unitCost * state.qty);
+  const mintCost = mt.id === "king" ? 27 : mt.unitCost * state.qty;
+
+  const totalLow = printLow + cardCost + mintCost;
+  const totalHigh = printHigh + cardCost + mintCost;
+
+  document.getElementById("preview-quote").textContent = `“${q.en}”`;
+  document.getElementById("preview-card-type").textContent = `${c.name} · Scan QR → WhatsApp & Contact · Wisse Onions (NL)`;
+
+  document.getElementById("s-model").textContent = `${m.name} (${m.dims})`;
+  document.getElementById("s-card").textContent = c.name;
+  document.getElementById("s-mint").textContent = mt.name;
+  document.getElementById("s-qty").textContent = `${state.qty} stuks`;
+  document.getElementById("s-quote").textContent = `“${q.en}”`;
+
+  document.getElementById("c-print").textContent = `${eur(printLow)} – ${eur(printHigh)}`;
+  document.getElementById("c-card").textContent = `~${eur(cardCost)}`;
+  document.getElementById("c-mint").textContent = mintCost === 0 ? "€0" : `~${eur(mintCost)}`;
+  document.getElementById("c-total").textContent = `${eur(totalLow)} – ${eur(totalHigh)}`;
+  document.getElementById("c-unit").textContent = `(${eurExact(totalLow / state.qty)} – ${eurExact(totalHigh / state.qty)} per stuk all-in)`;
+
+  const msg = [
+    "Keuze Wisse Onions beursgimmick (Berlijn):",
+    `- 3D-ontwerp: ${m.name} (${m.dims})`,
+    `- Kaartje: ${c.name}`,
+    `- Uitspraak #${state.quoteIdx + 1}: "${q.en}"`,
+    `- Pepermunt: ${mt.name}`,
+    `- Oplage: ${state.qty} stuks`,
+    `- Verwachte kosten: ${eur(totalLow)} - ${eur(totalHigh)} excl. btw`
+  ].join("\n");
+
+  document.getElementById("wa-btn").href = "https://wa.me/?text=" + encodeURIComponent(msg);
+  document.getElementById("copy-btn").onclick = () => {
+    navigator.clipboard.writeText(msg).then(() => {
+      const t = document.getElementById("toast");
+      t.style.display = "block";
+      setTimeout(() => (t.style.display = "none"), 3000);
+    });
+  };
+}
+
+function pick(key, val) {
+  state[key] = val;
+  render();
+}
+
+render();
+</script>
+</body>
+</html>

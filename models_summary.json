@@ -1,0 +1,134 @@
+{
+  "optie1_compact": {
+    "name": "Optie 1 — Compact (Pocket)",
+    "subtitle": "Handzaam zakformaat, merkbaar uitdagender dan basis",
+    "outer_diam_mm": 52.0,
+    "total_height_mm": 62.0,
+    "cavity_diam_mm": 24.2,
+    "cavity_height_mm": 48.8,
+    "est_weight_g": 47.8,
+    "maze": {
+      "rows": 7,
+      "cols": 12,
+      "shortest_steps": 26,
+      "turns": 8,
+      "dead_ends": 2,
+      "start_col": 8,
+      "exit_col": 0
+    },
+    "base_stl": "optie1_compact_onderkant.stl",
+    "cap_stl": "optie1_compact_bovenkap.stl",
+    "base_mesh": {
+      "triangles": 28416,
+      "degenerate": 0,
+      "non_manifold_edges": 0,
+      "watertight": true,
+      "volume_cm3": 38.06,
+      "size_mm": [
+        53.3,
+        53.3,
+        52.0
+      ]
+    },
+    "cap_mesh": {
+      "triangles": 21120,
+      "degenerate": 384,
+      "non_manifold_edges": 0,
+      "watertight": true,
+      "volume_cm3": 24.08,
+      "size_mm": [
+        53.2,
+        53.2,
+        40.4
+      ]
+    }
+  },
+  "optie2_standaard": {
+    "name": "Optie 2 — Standaard (Beurs-favoriet)",
+    "subtitle": "Ideale balans: past kaartje + pepermuntje in, 45–75 sec puzzelen",
+    "outer_diam_mm": 60.0,
+    "total_height_mm": 72.0,
+    "cavity_diam_mm": 29.6,
+    "cavity_height_mm": 58.8,
+    "est_weight_g": 70.1,
+    "maze": {
+      "rows": 9,
+      "cols": 14,
+      "shortest_steps": 44,
+      "turns": 16,
+      "dead_ends": 4,
+      "start_col": 2,
+      "exit_col": 2
+    },
+    "base_stl": "optie2_standaard_onderkant.stl",
+    "cap_stl": "optie2_standaard_bovenkap.stl",
+    "base_mesh": {
+      "triangles": 33024,
+      "degenerate": 0,
+      "non_manifold_edges": 0,
+      "watertight": true,
+      "volume_cm3": 56.72,
+      "size_mm": [
+        61.5,
+        60.2,
+        62.0
+      ]
+    },
+    "cap_mesh": {
+      "triangles": 21120,
+      "degenerate": 384,
+      "non_manifold_edges": 0,
+      "watertight": true,
+      "volume_cm3": 34.45,
+      "size_mm": [
+        61.4,
+        60.1,
+        47.4
+      ]
+    }
+  },
+  "optie3_deluxe": {
+    "name": "Optie 3 — Deluxe (Master Puzzle)",
+    "subtitle": "Grotere blikvanger op tafel, extra lastig met veel valstrikken (1,5–2,5 min)",
+    "outer_diam_mm": 68.0,
+    "total_height_mm": 82.0,
+    "cavity_diam_mm": 34.0,
+    "cavity_height_mm": 67.8,
+    "est_weight_g": 99.4,
+    "maze": {
+      "rows": 11,
+      "cols": 16,
+      "shortest_steps": 52,
+      "turns": 16,
+      "dead_ends": 7,
+      "start_col": 0,
+      "exit_col": 14
+    },
+    "base_stl": "optie3_deluxe_onderkant.stl",
+    "cap_stl": "optie3_deluxe_bovenkap.stl",
+    "base_mesh": {
+      "triangles": 37632,
+      "degenerate": 0,
+      "non_manifold_edges": 0,
+      "watertight": true,
+      "volume_cm3": 80.61,
+      "size_mm": [
+        69.7,
+        69.7,
+        71.0
+      ]
+    },
+    "cap_mesh": {
+      "triangles": 21120,
+      "degenerate": 384,
+      "non_manifold_edges": 0,
+      "watertight": true,
+      "volume_cm3": 48.66,
+      "size_mm": [
+        69.6,
+        69.6,
+        54.4
+      ]
+    }
+  }
+}
