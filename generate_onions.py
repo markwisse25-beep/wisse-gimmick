@@ -92,7 +92,7 @@ MAZES = {
         "pin_z_from_seam": 3.4,
         "ribs_major": 14,
         "ribs_minor": 28,
-        "rib_amp": 0.50,
+        "rib_amp": 0.08,
         "grid": generate_cylindrical_maze(3, 6, seed=42),
     },
     "optie2_standaard": {
@@ -102,8 +102,8 @@ MAZES = {
         "R_flat": 17.0,
         "H_seam": 21.0,
         "H_core": 21.5,
-        "H_cap_dome": 40.0,
-        "H_neck": 7.0,           # Total height 68 mm
+        "H_cap_dome": 39.0,
+        "H_neck": 6.5,           # Total height 66.5 mm
         "R_core": 16.8,
         "groove_depth": 2.2,
         "wall_inner": 1.9,       # Cavity Ø 25.4 mm
@@ -111,7 +111,7 @@ MAZES = {
         "pin_z_from_seam": 3.6,
         "ribs_major": 16,
         "ribs_minor": 32,
-        "rib_amp": 0.60,
+        "rib_amp": 0.10,
         "grid": generate_cylindrical_maze(4, 7, seed=108),
     },
     "optie3_deluxe": {
@@ -121,8 +121,8 @@ MAZES = {
         "R_flat": 19.5,
         "H_seam": 24.0,
         "H_core": 25.0,
-        "H_cap_dome": 46.0,
-        "H_neck": 8.0,           # Total height 78 mm
+        "H_cap_dome": 45.0,
+        "H_neck": 7.5,           # Total height 76.5 mm
         "R_core": 19.2,
         "groove_depth": 2.4,
         "wall_inner": 2.0,       # Cavity Ø 29.6 mm
@@ -130,7 +130,7 @@ MAZES = {
         "pin_z_from_seam": 3.8,
         "ribs_major": 18,
         "ribs_minor": 36,
-        "rib_amp": 0.70,
+        "rib_amp": 0.12,
         "grid": generate_cylindrical_maze(5, 8, seed=2027),
     },
 }
@@ -439,18 +439,17 @@ def build_cap_with_pin(cfg, grid_bu, n_theta=192):
         fade = 0.25 + 0.75 * math.cos(t * math.pi * 0.5)
         rings.append(make_ring(z, lambda th, ro=r_outer, fd=fade: ro + onion_skin_ripple(th, cfg, fd), n_theta))
 
-    # 5. Short, natural tapered dry onion top (smooth continuation, no flat shelf!)
+    # 5. Smooth, natural tapered onion tip (no heavy flutes!)
     n_neck = 10
     for i in range(1, n_neck + 1):
         t = i / n_neck
         z = H_dome + t * H_neck
-        # Gently narrows from R_neck to ~0.48 * R_neck with subtle crinkled onion-top flutes
-        r_n = R_neck * (1.0 - 0.52 * (t ** 0.85))
-        flute = 0.12 * r_n
+        r_n = R_neck * (1.0 - 0.58 * (t ** 0.9))
+        flute = 0.04 * r_n
         rings.append(
             make_ring(
                 z,
-                lambda th, rn=r_n, fl=flute, tt=t: rn + fl * (0.7 * math.cos(6 * th) + 0.3 * math.sin(10 * th + tt)),
+                lambda th, rn=r_n, fl=flute, tt=t: rn + fl * math.cos(5 * th + tt),
                 n_theta,
             )
         )

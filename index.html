@@ -453,8 +453,8 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.08;
 
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(34, 1, 1, 600);
-camera.position.set(110, 78, 125);
+const camera = new THREE.PerspectiveCamera(32, 1, 1, 700);
+camera.position.set(135, 72, 145);
 
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true;
@@ -494,8 +494,8 @@ scene.add(floor);
 
 const onionMaterial = new THREE.MeshStandardMaterial({
   color: COLORS.geel.hex,
-  roughness: 0.58,
-  metalness: 0.04
+  roughness: 0.44,
+  metalness: 0.03
 });
 
 const loader = new STLLoader();
@@ -534,8 +534,8 @@ async function loadModel(modelId) {
   loadingEl.style.display = "grid";
   try {
     const [geoBase, geoCap] = await Promise.all([
-      loadSTL(`./stl/${modelId}_onderkant.stl?v=3`),
-      loadSTL(`./stl/${modelId}_bovenkap.stl?v=3`)
+      loadSTL(`./stl/${modelId}_onderkant.stl?v=4`),
+      loadSTL(`./stl/${modelId}_bovenkap.stl?v=4`)
     ]);
     if (baseMesh) scene.remove(baseMesh);
     if (capMesh) scene.remove(capMesh);
